@@ -391,7 +391,7 @@ function interiorCoord(i: number, variant: number, seed: number, margin = 3): nu
 // THE 10 ARTISANAL SAND CATEGORIES — CYCLE 3 (MUSEUM-GRADE ZERO-GRID POLISH!)
 // ============================================================================
 
-/** Category 1: Fine Natural Sand — silky, breathable, calm beach expanse with zero grid corridors */
+/** Category 1: Fine Natural Sand — silky, breathable, calm beach expanse with zero grid or 32px beat */
 function buildTileFineNatural(variant: number): TileCanvas {
   const P = V120_SAND_PALETTE;
   const ramp = [P.sandShade, P.sandMid, P.sandWarm, P.sandHi, P.sandCream] as const;
@@ -400,27 +400,29 @@ function buildTileFineNatural(variant: number): TileCanvas {
 
   for (let y = 0; y < 32; y++) {
     for (let x = 0; x < 32; x++) {
-      // Shared edge-continuous natural micro-undulation (gridCells 2 & 4) so ZERO border lanes appear!
+      // Shared edge field governs borders (1 - env*0.88) so cross-variant seams stay 0.00,
+      // while independent per-variant interior noise eliminates any 32px beat over 1000px flats!
       const shared =
-        periodicNoise(x, y, 2, 2, 32, 32, 1001) * 0.58 +
-        periodicNoise(x, y, 4, 4, 32, 32, 1013) * 0.42;
+        periodicNoise(x, y, 2, 2, 32, 32, 1001) * 0.55 +
+        periodicNoise(x, y, 4, 4, 32, 32, 1013) * 0.45;
       const local =
-        periodicNoise(x, y, 3, 3, 32, 32, varSeed) * 0.55 +
-        periodicNoise(x, y, 6, 6, 32, 32, varSeed + 19) * 0.45;
+        periodicNoise(x, y, 2, 2, 32, 32, varSeed) * 0.50 +
+        periodicNoise(x, y, 4, 4, 32, 32, varSeed + 19) * 0.32 +
+        periodicNoise(x, y, 8, 8, 32, 32, varSeed + 41) * 0.18;
       const env = interiorEnvelope(x, y, 4);
-      const t = 0.52 + (shared - 0.5) * 0.34 + (local - 0.5) * 0.40 * env;
+      const t = 0.52 + (shared - 0.5) * 0.24 * (1 - env * 0.88) + (local - 0.5) * 0.42 * env;
       tc.setClamp(x, y, sampleRamp(ramp, t, x, y, 0.20));
     }
   }
 
-  // Varied quiet-to-textured grain pillows across the 8 variants (breaks uniform visual cadence)
-  const count = 4 + (variant % 5);
+  // Subtle varied micro-grain pillows across the 8 variants (quiet variants keep calm walking rhythm!)
+  const count = 3 + (variant % 4);
   for (let i = 0; i < count; i++) {
     const gx = interiorCoord(i, variant, 1201, 2);
     const gy = interiorCoord(i, variant, 1217, 2);
     stampGrainPillow(tc, gx, gy, (i + variant) % 3, P.sandCream, P.sandHi, P.sandMid, true);
   }
-  if (variant % 2 === 0) {
+  if (variant % 3 === 0) {
     const dx = interiorCoord(variant, 1, 1237, 3);
     const dy = interiorCoord(variant, 2, 1249, 3);
     tc.setClamp(dx, dy, P.sandShade);
@@ -484,7 +486,7 @@ function buildTileCoarseGrain(variant: number): TileCanvas {
   return tc;
 }
 
-/** Category 3: Warm Golden Sand — luminous sun-drenched morning sand with zero seam */
+/** Category 3: Warm Golden Sand — luminous sun-drenched morning sand (zero grid frame & zero stripes!) */
 function buildTileWarmGolden(variant: number): TileCanvas {
   const P = V120_SAND_PALETTE;
   const ramp = [P.sandMid, P.sandWarm, P.sandHi, P.sandCream, P.sandPearl] as const;
@@ -493,25 +495,31 @@ function buildTileWarmGolden(variant: number): TileCanvas {
 
   for (let y = 0; y < 32; y++) {
     for (let x = 0; x < 32; x++) {
-      // Strictly integer-periodic oblique golden sun swell (wraps cleanly on BOTH X and Y!)
-      const sunSwell = Math.sin(((x + y) / 32) * Math.PI * 2) * 0.14;
-      const shared = periodicNoise(x, y, 2, 2, 32, 32, 3001);
-      const local = periodicNoise(x, y, 4, 4, 32, 32, varSeed);
-      const env = interiorEnvelope(x, y, 5);
-      const t = 0.54 + sunSwell + (shared - 0.5) * 0.22 + (local - 0.5) * 0.44 * env;
-      tc.setClamp(x, y, sampleRamp(ramp, t, x, y, 0.24));
+      // Matched border-to-interior contrast (margin=2, equal variance!) eliminates any 32px cushion frame!
+      const shared =
+        periodicNoise(x, y, 3, 3, 32, 32, 3001) * 0.52 +
+        periodicNoise(x, y, 6, 6, 32, 32, 3011) * 0.48;
+      const local =
+        periodicNoise(x, y, 3, 3, 32, 32, varSeed) * 0.54 +
+        periodicNoise(x, y, 6, 6, 32, 32, varSeed + 19) * 0.46;
+      const env = interiorEnvelope(x, y, 2);
+      const t = 0.54 + (shared - 0.5) * 0.36 * (1 - env * 0.72) + (local - 0.5) * 0.38 * env;
+      tc.setClamp(x, y, sampleRamp(ramp, t, x, y, 0.22));
     }
   }
 
-  for (let i = 0; i < 8; i++) {
-    const gx = interiorCoord(i, variant, 3203, 3);
-    const gy = interiorCoord(i, variant, 3217, 3);
+  // Border-spanning sunlit sand whispers so tile boundaries vanish completely
+  stampGrainPillow(tc, 1, 10, 1, P.sandPearl, P.sandCream, P.sandWarm, false);
+  stampGrainPillow(tc, 18, 0, 1, P.sandPearl, P.sandCream, P.sandWarm, false);
+  const pillowCount = 4 + (variant % 4);
+  for (let i = 0; i < pillowCount; i++) {
+    const gx = interiorCoord(i, variant, 3203, 2);
+    const gy = interiorCoord(i, variant, 3217, 2);
     stampGrainPillow(tc, gx, gy, i % 3, P.sandPearl, P.sandCream, P.sandWarm, true);
   }
-  // Warm earthy honey-ochre flecks so gold feels sun-baked and organic
-  for (let i = 0; i < 4; i++) {
-    const ox = interiorCoord(i, variant, 3251, 4);
-    const oy = interiorCoord(i, variant, 3259, 4);
+  for (let i = 0; i < 3; i++) {
+    const ox = interiorCoord(i, variant, 3251, 3);
+    const oy = interiorCoord(i, variant, 3259, 3);
     tc.setClamp(ox, oy, P.ochrePearl);
     tc.setClamp(ox + 1, oy, P.sandMid);
     tc.setClamp(ox + 1, oy + 1, P.sandShade);
@@ -519,7 +527,7 @@ function buildTileWarmGolden(variant: number): TileCanvas {
   return tc;
 }
 
-/** Category 4: Darker Ochre & Amber Sand — mineral-rich cliffside & crash-bank coastal sand */
+/** Category 4: Darker Ochre & Amber Sand — organic iron-mineral coastal earth (zero stripes & zero waffle!) */
 function buildTileOchreAmber(variant: number): TileCanvas {
   const P = V120_SAND_PALETTE;
   const ramp = [P.ochreDeep, P.ochreShade, P.ochreMid, P.ochreWarm, P.ochreHi, P.ochrePearl] as const;
@@ -528,26 +536,35 @@ function buildTileOchreAmber(variant: number): TileCanvas {
 
   for (let y = 0; y < 32; y++) {
     for (let x = 0; x < 32; x++) {
-      // Strictly integer-periodic mineral strata wave (zero H/V seam!)
-      const vein = Math.sin(((x - y) / 32) * Math.PI * 2) * 0.12;
-      const shared = periodicNoise(x, y, 2, 2, 32, 32, 4007);
+      // Matched border-to-interior mineral variance (margin=2) eliminates all square cushion frames!
+      const shared =
+        periodicNoise(x, y, 3, 3, 32, 32, 4007) * 0.45 +
+        periodicNoise(x, y, 6, 6, 32, 32, 4019) * 0.35 +
+        periodicNoise(x, y, 8, 8, 32, 32, 4027) * 0.20;
       const local =
-        periodicNoise(x, y, 3, 3, 32, 32, varSeed) * 0.6 +
-        periodicNoise(x, y, 6, 6, 32, 32, varSeed + 23) * 0.4;
-      const env = interiorEnvelope(x, y, 5);
-      const t = 0.50 + vein + (shared - 0.5) * 0.24 + (local - 0.5) * 0.48 * env;
-      tc.setClamp(x, y, sampleRamp(ramp, t, x, y, 0.24));
+        periodicNoise(x, y, 3, 3, 32, 32, varSeed) * 0.48 +
+        periodicNoise(x, y, 6, 6, 32, 32, varSeed + 17) * 0.32 +
+        periodicNoise(x, y, 8, 8, 32, 32, varSeed + 31) * 0.20;
+      const env = interiorEnvelope(x, y, 2);
+      const t = 0.52 + (shared - 0.5) * 0.38 * (1 - env * 0.72) + (local - 0.5) * 0.40 * env;
+      tc.setClamp(x, y, sampleRamp(ramp, t, x, y, 0.22));
     }
   }
 
-  for (let i = 0; i < 9; i++) {
-    const gx = interiorCoord(i, variant, 4201, 3);
-    const gy = interiorCoord(i, variant, 4219, 3);
+  // Border-spanning shared ochre mineral grit stitches (100% seamless across every variant border!)
+  stampGrainPillow(tc, 0, 12, 1, P.ochrePearl, P.ochreHi, P.ochreShade, false);
+  stampGrainPillow(tc, 14, 0, 1, P.ochrePearl, P.ochreHi, P.ochreShade, false);
+  stampGrainPillow(tc, 25, 31, 1, P.ochreHi, P.ochreWarm, P.ochreDeep, false);
+
+  const gCount = 5 + (variant % 4);
+  for (let i = 0; i < gCount; i++) {
+    const gx = interiorCoord(i, variant, 4201, 2);
+    const gy = interiorCoord(i, variant, 4219, 2);
     stampGrainPillow(tc, gx, gy, i % 3, P.ochrePearl, P.ochreHi, P.ochreShade, true);
   }
-  for (let i = 0; i < 4; i++) {
-    const dx = interiorCoord(i, variant, 4241, 4);
-    const dy = interiorCoord(i, variant, 4253, 4);
+  for (let i = 0; i < 3 + (variant % 2); i++) {
+    const dx = interiorCoord(i, variant, 4241, 3);
+    const dy = interiorCoord(i, variant, 4253, 3);
     stampMineralGrit(tc, dx, dy, i % 2, P.ochreHi, P.ochreMid, P.ochreDeep);
   }
   return tc;
@@ -618,7 +635,7 @@ function buildTileWindRipples(variant: number): TileCanvas {
       const theta = ((y * 2) / 32) * Math.PI * 2 + phaseY + sharedMeander + localUndul;
       const rawWave = Math.sin(theta) + 0.28 * Math.sin(2 * theta - 0.45);
       const micro = (periodicNoise(x, y, 8, 8, 32, 32, varSeed + 13) - 0.5) * 0.14 * env;
-      const amp = 0.31 + (variant % 3) * 0.025 * env;
+      const amp = 0.24 + (variant % 3) * 0.02 * env;
       const t = 0.53 + rawWave * amp + micro;
       tc.setClamp(x, y, sampleRamp(ramp, t, x, y, 0.18));
     }
@@ -649,41 +666,38 @@ function buildTileWindRipples(variant: number): TileCanvas {
   return tc;
 }
 
-/** Category 7: Natural Sand Accumulations — sweeping wind-banked dune ridges & drift swells (ZERO puff grid!) */
+/** Category 7: Natural Sand Accumulations — broad wind-banked coastal drift swells (harmonious with ripples!) */
 function buildTileAccumulations(variant: number): TileCanvas {
   const P = V120_SAND_PALETTE;
   const ramp = [P.sandDeep, P.sandShade, P.sandMid, P.sandWarm, P.sandHi, P.sandCream, P.sandPearl] as const;
   const tc = new TileCanvas();
   const varSeed = 7307 + variant * 61;
 
-  // Sweeping continuous oblique wind-piled sand banks (1 full oblique barchan wave across 32x32, shared
-  // seamlessly at tile borders + variant-distinct secondary scalloped drift tongues inside!).
+  // Broad, gentle coastal dune swell (1 sweeping 32px wave aligned softly with coastal winds rather than
+  // harsh 45-degree barber-pole stripes!) + variant-distinct asymmetric drift pillows inside!
   const lobeCx = 8 + Math.floor(hash2(variant, 1, 7411) * 16);
   const lobeCy = 8 + Math.floor(hash2(variant, 2, 7417) * 16);
 
   for (let y = 0; y < 32; y++) {
     for (let x = 0; x < 32; x++) {
       const env = interiorEnvelope(x, y, 5);
-      // Continuous broad wind-drifted dune bank sweeping SW->NE (100% periodic across X and Y!)
-      const sharedWarp = (periodicNoise(x, y, 2, 2, 32, 32, 7001) - 0.5) * 1.1;
-      const bankTheta = ((x + y) / 32) * Math.PI * 2 + 0.9 + sharedWarp;
-      // Asymmetric slip-face: broad bright sunlit windward drift ramp, curved shadowed leeward bank!
-      const bankWave = Math.sin(bankTheta) + 0.34 * Math.sin(2 * bankTheta - 0.6);
+      const sharedWarp = (periodicNoise(x, y, 2, 2, 32, 32, 7001) - 0.5) * 1.15;
+      const gentleDrift = Math.sin((x / 32) * Math.PI * 2 + 0.5) * 0.55;
+      const bankTheta = (y / 32) * Math.PI * 2 + 1.25 + gentleDrift + sharedWarp;
+      const bankWave = Math.sin(bankTheta) + 0.28 * Math.sin(2 * bankTheta - 0.55);
 
-      // Variant-specific organic secondary sand drift lobe (different quadrant per variant!)
-      const local = periodicNoise(x, y, 3, 3, 32, 32, varSeed);
-      const dx = (x - lobeCx) / 11.0;
-      const dy = (y - lobeCy) / 7.0;
-      const lobe = Math.exp(-(dx * dx + dy * dy) * 1.6) * (-dx * 0.3 - dy * 0.5 + 0.45);
-      const hasLobe = variant % 3 !== 2 ? 0.24 : -0.10;
+      const local = periodicNoise(x, y, 2, 2, 32, 32, varSeed);
+      const dx = (x - lobeCx) / 11.5;
+      const dy = (y - lobeCy) / 7.5;
+      const lobe = Math.exp(-(dx * dx + dy * dy) * 1.5) * (-dx * 0.28 - dy * 0.52 + 0.42);
+      const hasLobe = variant % 3 !== 2 ? 0.22 : -0.08;
 
-      const t = 0.52 + bankWave * 0.28 + (local - 0.5) * 0.24 * env + lobe * hasLobe * env;
+      const t = 0.54 + bankWave * 0.21 + (local - 0.5) * 0.26 * env + lobe * hasLobe * env;
       tc.setClamp(x, y, sampleRamp(ramp, t, x, y, 0.22));
     }
   }
 
-  // Sweeping wind-sorted sand feather wisps drifting across accumulation crests
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 4 + (variant % 3); i++) {
     const gx = interiorCoord(i, variant, 7451, 3);
     const gy = interiorCoord(i, variant, 7459, 3);
     stampGrainPillow(tc, gx, gy, 2, P.sandPearl, P.sandCream, P.sandWarm, true);

@@ -403,98 +403,188 @@ func _finish_smoke_run() -> void:
 
 
 func _verify_four_direction_movement(p: PlayerController) -> void:
-	var spd: float = 96.0
-	# Case 1-4: Single cardinal directions
-	p.reset_cardinal_input_state()
-	var v_up: Vector2 = p.resolve_cardinal_velocity_from_flags(true, false, false, false, spd)
-	if v_up != Vector2(0.0, -spd) or p.facing_row != PlayerController.DIR_UP:
-		_record_fail("4-dir Case 1 (UP) failed: vel=%s facing=%d" % [str(v_up), p.facing_row])
+	var dt: float = 0.05
+	var orig_pos: Vector2 = p.global_position
+	var seq_passed: int = 0
 
-	p.reset_cardinal_input_state()
-	var v_down: Vector2 = p.resolve_cardinal_velocity_from_flags(false, true, false, false, spd)
-	if v_down != Vector2(0.0, spd) or p.facing_row != PlayerController.DIR_DOWN:
-		_record_fail("4-dir Case 2 (DOWN) failed: vel=%s facing=%d" % [str(v_down), p.facing_row])
+	# 1-4: Single cardinal directions (movement velocity, facing, and sprite animation row match!)
+	if _verify_single_dir(p, orig_pos, PlayerController.DIR_UP, dt, "UP"):
+		seq_passed += 1
+	if _verify_single_dir(p, orig_pos, PlayerController.DIR_DOWN, dt, "DOWN"):
+		seq_passed += 1
+	if _verify_single_dir(p, orig_pos, PlayerController.DIR_LEFT, dt, "LEFT"):
+		seq_passed += 1
+	if _verify_single_dir(p, orig_pos, PlayerController.DIR_RIGHT, dt, "RIGHT"):
+		seq_passed += 1
 
-	p.reset_cardinal_input_state()
-	var v_left: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, true, false, spd)
-	if v_left != Vector2(-spd, 0.0) or p.facing_row != PlayerController.DIR_LEFT:
-		_record_fail("4-dir Case 3 (LEFT) failed: vel=%s facing=%d" % [str(v_left), p.facing_row])
+	# 5-12: ALL 8 Active-Direction Lock perpendicular press & release sequences!
+	# (Active direction MUST retain control when a perpendicular key is pressed; pending key takes over on release.)
+	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_UP, PlayerController.DIR_RIGHT, dt, "UP->+RIGHT->-UP"):
+		seq_passed += 1
+	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_UP, PlayerController.DIR_LEFT, dt, "UP->+LEFT->-UP"):
+		seq_passed += 1
+	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_DOWN, PlayerController.DIR_RIGHT, dt, "DOWN->+RIGHT->-DOWN"):
+		seq_passed += 1
+	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_DOWN, PlayerController.DIR_LEFT, dt, "DOWN->+LEFT->-DOWN"):
+		seq_passed += 1
+	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_LEFT, PlayerController.DIR_UP, dt, "LEFT->+UP->-LEFT"):
+		seq_passed += 1
+	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_LEFT, PlayerController.DIR_DOWN, dt, "LEFT->+DOWN->-LEFT"):
+		seq_passed += 1
+	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_RIGHT, PlayerController.DIR_UP, dt, "RIGHT->+UP->-RIGHT"):
+		seq_passed += 1
+	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_RIGHT, PlayerController.DIR_DOWN, dt, "RIGHT->+DOWN->-RIGHT"):
+		seq_passed += 1
 
-	p.reset_cardinal_input_state()
-	var v_right: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, false, true, spd)
-	if v_right != Vector2(spd, 0.0) or p.facing_row != PlayerController.DIR_RIGHT:
-		_record_fail("4-dir Case 4 (RIGHT) failed: vel=%s facing=%d" % [str(v_right), p.facing_row])
+	# 13: Opposite-direction cancellation UP + DOWN -> zero velocity, facing preserved, then release UP -> DOWN
+	p.reset_movement_input_state()
+	p.global_position = orig_pos
+	p.press_cardinal_dir(PlayerController.DIR_UP)
+	p.simulate_cardinal_physics_step(true, false, false, false, dt)
+	p.press_cardinal_dir(PlayerController.DIR_DOWN)
+	var v_ud: Vector2 = p.simulate_cardinal_physics_step(true, true, false, false, dt)
+	if v_ud != Vector2.ZERO or p.get_active_move_dir() != PlayerController.DIR_NONE or p.get_facing_dir() != PlayerController.DIR_UP or p.get_animation_facing_row() != PlayerController.DIR_UP:
+		_record_fail("4-dir Seq 13a (UP+DOWN cancel) failed: vel=%s active=%d facing=%d anim=%d" % [str(v_ud), p.get_active_move_dir(), p.get_facing_dir(), p.get_animation_facing_row()])
+	else:
+		p.release_cardinal_dir(PlayerController.DIR_UP)
+		var v_ud_rel: Vector2 = p.simulate_cardinal_physics_step(false, true, false, false, dt)
+		if _assert_strict_cardinal(p, v_ud_rel, PlayerController.DIR_DOWN, "Seq 13b (release UP -> DOWN)"):
+			seq_passed += 1
 
-	# Case 5: Hold RIGHT, then press UP -> stays RIGHT, then release RIGHT -> switches cleanly to UP
-	p.reset_cardinal_input_state()
-	p.resolve_cardinal_velocity_from_flags(false, false, false, true, spd)
-	var v_ru: Vector2 = p.resolve_cardinal_velocity_from_flags(true, false, false, true, spd)
-	if v_ru != Vector2(spd, 0.0) or p.facing_row != PlayerController.DIR_RIGHT:
-		_record_fail("4-dir Case 5a (RIGHT+UP priority) failed: vel=%s facing=%d" % [str(v_ru), p.facing_row])
-	var v_ru_rel: Vector2 = p.resolve_cardinal_velocity_from_flags(true, false, false, false, spd)
-	if v_ru_rel != Vector2(0.0, -spd) or p.facing_row != PlayerController.DIR_UP:
-		_record_fail("4-dir Case 5b (release RIGHT -> UP) failed: vel=%s facing=%d" % [str(v_ru_rel), p.facing_row])
+	# 14: Opposite-direction cancellation LEFT + RIGHT -> zero velocity, facing preserved, then release LEFT -> RIGHT
+	p.reset_movement_input_state()
+	p.global_position = orig_pos
+	p.press_cardinal_dir(PlayerController.DIR_LEFT)
+	p.simulate_cardinal_physics_step(false, false, true, false, dt)
+	p.press_cardinal_dir(PlayerController.DIR_RIGHT)
+	var v_lr: Vector2 = p.simulate_cardinal_physics_step(false, false, true, true, dt)
+	if v_lr != Vector2.ZERO or p.get_active_move_dir() != PlayerController.DIR_NONE or p.get_facing_dir() != PlayerController.DIR_LEFT or p.get_animation_facing_row() != PlayerController.DIR_LEFT:
+		_record_fail("4-dir Seq 14a (LEFT+RIGHT cancel) failed: vel=%s active=%d facing=%d anim=%d" % [str(v_lr), p.get_active_move_dir(), p.get_facing_dir(), p.get_animation_facing_row()])
+	else:
+		p.release_cardinal_dir(PlayerController.DIR_LEFT)
+		var v_lr_rel: Vector2 = p.simulate_cardinal_physics_step(false, false, false, true, dt)
+		if _assert_strict_cardinal(p, v_lr_rel, PlayerController.DIR_RIGHT, "Seq 14b (release LEFT -> RIGHT)"):
+			seq_passed += 1
 
-	# Case 6: Hold UP, then press RIGHT -> stays UP, then release UP -> switches cleanly to RIGHT
-	p.reset_cardinal_input_state()
-	p.resolve_cardinal_velocity_from_flags(true, false, false, false, spd)
-	var v_ur: Vector2 = p.resolve_cardinal_velocity_from_flags(true, false, false, true, spd)
-	if v_ur != Vector2(0.0, -spd) or p.facing_row != PlayerController.DIR_UP:
-		_record_fail("4-dir Case 6a (UP+RIGHT priority) failed: vel=%s facing=%d" % [str(v_ur), p.facing_row])
-	var v_ur_rel: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, false, true, spd)
-	if v_ur_rel != Vector2(spd, 0.0) or p.facing_row != PlayerController.DIR_RIGHT:
-		_record_fail("4-dir Case 6b (release UP -> RIGHT) failed: vel=%s facing=%d" % [str(v_ur_rel), p.facing_row])
+	# 15: Hold UP -> press RIGHT (locked UP) -> press DOWN (UP+DOWN cancel!) -> pending RIGHT takes control!
+	p.reset_movement_input_state()
+	p.global_position = orig_pos
+	p.press_cardinal_dir(PlayerController.DIR_UP)
+	p.simulate_cardinal_physics_step(true, false, false, false, dt)
+	p.press_cardinal_dir(PlayerController.DIR_RIGHT)
+	var v_ur_lock: Vector2 = p.simulate_cardinal_physics_step(true, false, false, true, dt)
+	var ok_15a: bool = _assert_strict_cardinal(p, v_ur_lock, PlayerController.DIR_UP, "Seq 15a (UP locked over RIGHT)")
+	p.press_cardinal_dir(PlayerController.DIR_DOWN)
+	var v_urd: Vector2 = p.simulate_cardinal_physics_step(true, true, false, true, dt)
+	var ok_15b: bool = _assert_strict_cardinal(p, v_urd, PlayerController.DIR_RIGHT, "Seq 15b (UP+DOWN cancel -> pending RIGHT)")
+	if ok_15a and ok_15b:
+		seq_passed += 1
 
-	# Case 7: Hold LEFT, then press DOWN -> stays LEFT, then release LEFT -> switches cleanly to DOWN
-	p.reset_cardinal_input_state()
-	p.resolve_cardinal_velocity_from_flags(false, false, true, false, spd)
-	var v_ld: Vector2 = p.resolve_cardinal_velocity_from_flags(false, true, true, false, spd)
-	if v_ld != Vector2(-spd, 0.0) or p.facing_row != PlayerController.DIR_LEFT:
-		_record_fail("4-dir Case 7a (LEFT+DOWN priority) failed: vel=%s facing=%d" % [str(v_ld), p.facing_row])
-	var v_ld_rel: Vector2 = p.resolve_cardinal_velocity_from_flags(false, true, false, false, spd)
-	if v_ld_rel != Vector2(0.0, spd) or p.facing_row != PlayerController.DIR_DOWN:
-		_record_fail("4-dir Case 7b (release LEFT -> DOWN) failed: vel=%s facing=%d" % [str(v_ld_rel), p.facing_row])
+	# 16: Idle preserves last valid facing & animation row after releasing all keys
+	p.reset_movement_input_state()
+	p.global_position = orig_pos
+	p.press_cardinal_dir(PlayerController.DIR_LEFT)
+	p.simulate_cardinal_physics_step(false, false, true, false, dt)
+	p.release_cardinal_dir(PlayerController.DIR_LEFT)
+	p.simulate_cardinal_physics_step(false, false, false, false, dt)
+	if p.get_active_move_dir() != PlayerController.DIR_NONE or p.get_facing_dir() != PlayerController.DIR_LEFT or p.get_animation_facing_row() != PlayerController.DIR_LEFT:
+		_record_fail("4-dir Seq 16 (idle facing preserve) failed: active=%d facing=%d anim=%d" % [p.get_active_move_dir(), p.get_facing_dir(), p.get_animation_facing_row()])
+	else:
+		seq_passed += 1
 
-	# Case 8: Hold DOWN, then press LEFT -> stays DOWN, then release DOWN -> switches cleanly to LEFT
-	p.reset_cardinal_input_state()
-	p.resolve_cardinal_velocity_from_flags(false, true, false, false, spd)
-	var v_dl: Vector2 = p.resolve_cardinal_velocity_from_flags(false, true, true, false, spd)
-	if v_dl != Vector2(0.0, spd) or p.facing_row != PlayerController.DIR_DOWN:
-		_record_fail("4-dir Case 8a (DOWN+LEFT priority) failed: vel=%s facing=%d" % [str(v_dl), p.facing_row])
-	var v_dl_rel: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, true, false, spd)
-	if v_dl_rel != Vector2(-spd, 0.0) or p.facing_row != PlayerController.DIR_LEFT:
-		_record_fail("4-dir Case 8b (release DOWN -> LEFT) failed: vel=%s facing=%d" % [str(v_dl_rel), p.facing_row])
-
-	# Case 9 & 10: Opposite-direction conflicts (LEFT+RIGHT and UP+DOWN) cancel cleanly without jitter
-	p.reset_cardinal_input_state()
-	p.resolve_cardinal_velocity_from_flags(false, false, true, false, spd)
-	var v_lr: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, true, true, spd)
-	if v_lr != Vector2.ZERO or p.facing_row != PlayerController.DIR_LEFT:
-		_record_fail("4-dir Case 9 (LEFT+RIGHT cancel) failed: vel=%s facing=%d" % [str(v_lr), p.facing_row])
-
-	p.reset_cardinal_input_state()
-	p.resolve_cardinal_velocity_from_flags(true, false, false, false, spd)
-	var v_ud: Vector2 = p.resolve_cardinal_velocity_from_flags(true, true, false, false, spd)
-	if v_ud != Vector2.ZERO or p.facing_row != PlayerController.DIR_UP:
-		_record_fail("4-dir Case 10 (UP+DOWN cancel) failed: vel=%s facing=%d" % [str(v_ud), p.facing_row])
-
-	# Case 11: Rapid alternating presses across all 16 input combinations NEVER produce diagonal velocity
-	p.reset_cardinal_input_state()
+	# 17: Exhaustive 16-mask check under active-direction lock (ZERO diagonal velocity, animation == facing!)
+	var masks_ok: int = 0
 	for mask: int in range(16):
+		p.reset_movement_input_state()
+		p.global_position = orig_pos
 		var u: bool = (mask & 1) != 0
 		var d: bool = (mask & 2) != 0
 		var l: bool = (mask & 4) != 0
 		var r: bool = (mask & 8) != 0
-		var v: Vector2 = p.resolve_cardinal_velocity_from_flags(u, d, l, r, spd)
-		if absf(v.x) > 0.001 and absf(v.y) > 0.001:
-			_record_fail("4-dir Case 11 (mask %d) produced diagonal velocity: %s" % [mask, str(v)])
+		var v_mask: Vector2 = p.simulate_cardinal_physics_step(u, d, l, r, dt)
+		var is_diag: bool = absf(v_mask.x) > 0.001 and absf(v_mask.y) > 0.001
+		var opp_only: bool = (u and d and not (l != r)) or (l and r and not (u != d))
+		if is_diag:
+			_record_fail("4-dir Mask %d produced diagonal velocity: %s" % [mask, str(v_mask)])
+		elif opp_only and (v_mask != Vector2.ZERO or p.get_active_move_dir() != PlayerController.DIR_NONE):
+			_record_fail("4-dir Mask %d opposite-only conflict moved: vel=%s active=%d" % [mask, str(v_mask), p.get_active_move_dir()])
+		elif p.get_animation_facing_row() != p.get_facing_dir():
+			_record_fail("4-dir Mask %d anim row %d != facing %d" % [mask, p.get_animation_facing_row(), p.get_facing_dir()])
+		else:
+			masks_ok += 1
 
-	# Case 12: Idle preserves last valid facing direction after releasing all keys
-	p.reset_cardinal_input_state()
-	p.resolve_cardinal_velocity_from_flags(false, false, true, false, spd)
-	var v_idle: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, false, false, spd)
-	if v_idle != Vector2.ZERO or p.facing_row != PlayerController.DIR_LEFT:
-		_record_fail("4-dir Case 12 (idle facing preserve) failed: vel=%s facing=%d" % [str(v_idle), p.facing_row])
+	# 18: Post-collision-slide clamp invariant across all 5 active_dir states (diagonal slide output MUST zero off-axis!)
+	var slide_dirs: PackedInt32Array = PackedInt32Array([
+		PlayerController.DIR_UP,
+		PlayerController.DIR_DOWN,
+		PlayerController.DIR_LEFT,
+		PlayerController.DIR_RIGHT,
+		PlayerController.DIR_NONE,
+	])
+	for sd: int in slide_dirs:
+		var clamped: Vector2 = PlayerController.clamp_velocity_to_cardinal(Vector2(62.0, -58.0), sd)
+		if absf(clamped.x) > 0.001 and absf(clamped.y) > 0.001:
+			_record_fail("Post-slide clamp for dir=%d left diagonal vel=%s" % [sd, str(clamped)])
 
-	p.reset_cardinal_input_state()
-	print("[SMOKE] Strict 4-direction movement matrix PASSED (12/12 cases + all 16 key masks)")
+	p.reset_movement_input_state()
+	p.global_position = orig_pos
+	p.reset_physics_interpolation()
+	print("[SMOKE] Strict 4-direction ACTIVE-DIRECTION LOCK matrix PASSED (%d/16 sequences + %d/16 masks + post-slide clamp)" % [seq_passed, masks_ok])
+
+
+func _verify_single_dir(p: PlayerController, orig_pos: Vector2, exp_dir: int, dt: float, label: String) -> bool:
+	p.reset_movement_input_state()
+	p.global_position = orig_pos
+	p.press_cardinal_dir(exp_dir)
+	var vel: Vector2 = _step_from_held_pair(p, exp_dir, PlayerController.DIR_NONE, dt)
+	return _assert_strict_cardinal(p, vel, exp_dir, "Single " + label)
+
+
+func _verify_active_lock_pair(
+	p: PlayerController,
+	orig_pos: Vector2,
+	first_dir: int,
+	second_dir: int,
+	dt: float,
+	seq_name: String
+) -> bool:
+	p.reset_movement_input_state()
+	p.global_position = orig_pos
+	p.press_cardinal_dir(first_dir)
+	var v1: Vector2 = _step_from_held_pair(p, first_dir, PlayerController.DIR_NONE, dt)
+	var ok_a: bool = _assert_strict_cardinal(p, v1, first_dir, seq_name + " [step 1]")
+
+	p.press_cardinal_dir(second_dir)
+	var v2: Vector2 = _step_from_held_pair(p, first_dir, second_dir, dt)
+	var ok_b: bool = _assert_strict_cardinal(p, v2, first_dir, seq_name + " [step 2 lock]")
+
+	p.release_cardinal_dir(first_dir)
+	var v3: Vector2 = _step_from_held_pair(p, second_dir, PlayerController.DIR_NONE, dt)
+	var ok_c: bool = _assert_strict_cardinal(p, v3, second_dir, seq_name + " [step 3 release]")
+	return ok_a and ok_b and ok_c
+
+
+func _step_from_held_pair(p: PlayerController, dir_a: int, dir_b: int, dt: float) -> Vector2:
+	var u: bool = dir_a == PlayerController.DIR_UP or dir_b == PlayerController.DIR_UP
+	var d: bool = dir_a == PlayerController.DIR_DOWN or dir_b == PlayerController.DIR_DOWN
+	var l: bool = dir_a == PlayerController.DIR_LEFT or dir_b == PlayerController.DIR_LEFT
+	var r: bool = dir_a == PlayerController.DIR_RIGHT or dir_b == PlayerController.DIR_RIGHT
+	return p.simulate_cardinal_physics_step(u, d, l, r, dt)
+
+
+func _assert_strict_cardinal(p: PlayerController, vel: Vector2, exp_dir: int, tag: String) -> bool:
+	var exp_vec: Vector2 = PlayerController.cardinal_dir_to_vector(exp_dir)
+	var is_diag: bool = absf(vel.x) > 0.001 and absf(vel.y) > 0.001
+	var sign_ok: bool = (
+		(exp_vec.x > 0.0 and vel.x > 0.0 and absf(vel.y) <= 0.001)
+		or (exp_vec.x < 0.0 and vel.x < 0.0 and absf(vel.y) <= 0.001)
+		or (exp_vec.y > 0.0 and vel.y > 0.0 and absf(vel.x) <= 0.001)
+		or (exp_vec.y < 0.0 and vel.y < 0.0 and absf(vel.x) <= 0.001)
+	)
+	if is_diag or not sign_ok or p.get_active_move_dir() != exp_dir or p.get_facing_dir() != exp_dir or p.get_animation_facing_row() != exp_dir:
+		_record_fail(
+			"4-dir %s failed: vel=%s active=%d facing=%d anim_row=%d expected=%d"
+			% [tag, str(vel), p.get_active_move_dir(), p.get_facing_dir(), p.get_animation_facing_row(), exp_dir]
+		)
+		return false
+	return true

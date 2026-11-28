@@ -84,21 +84,21 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	# Record exact physical press order even when two directions occur in the same physics tick.
 	if event.is_action_pressed("move_up", false):
-		_register_dir_pressed(DIR_UP)
+		press_cardinal_dir(DIR_UP)
 	elif event.is_action_released("move_up"):
-		_held_dirs.erase(DIR_UP)
+		release_cardinal_dir(DIR_UP)
 	if event.is_action_pressed("move_down", false):
-		_register_dir_pressed(DIR_DOWN)
+		press_cardinal_dir(DIR_DOWN)
 	elif event.is_action_released("move_down"):
-		_held_dirs.erase(DIR_DOWN)
+		release_cardinal_dir(DIR_DOWN)
 	if event.is_action_pressed("move_left", false):
-		_register_dir_pressed(DIR_LEFT)
+		press_cardinal_dir(DIR_LEFT)
 	elif event.is_action_released("move_left"):
-		_held_dirs.erase(DIR_LEFT)
+		release_cardinal_dir(DIR_LEFT)
 	if event.is_action_pressed("move_right", false):
-		_register_dir_pressed(DIR_RIGHT)
+		press_cardinal_dir(DIR_RIGHT)
 	elif event.is_action_released("move_right"):
-		_held_dirs.erase(DIR_RIGHT)
+		release_cardinal_dir(DIR_RIGHT)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -112,14 +112,6 @@ func _physics_process(delta: float) -> void:
 	var left_held: bool = Input.is_action_pressed("move_left")
 	var right_held: bool = Input.is_action_pressed("move_right")
 
-	var resolved_dir: int = step_cardinal_direction_state(
-		up_held,
-		down_held,
-		left_held,
-		right_held
-	)
-	var move_vec: Vector2 = cardinal_dir_to_vector(resolved_dir)
-
 	is_crouching = Input.is_action_pressed("crouch_stealth")
 	is_scanning = Input.is_action_pressed("toggle_acoustic_lens")
 	is_running = (
@@ -128,21 +120,49 @@ func _physics_process(delta: float) -> void:
 		and not is_scanning
 	)
 
+	simulate_cardinal_physics_step(up_held, down_held, left_held, right_held, delta)
+	_update_lens_pulses(delta)
+	_update_water_ripples(delta)
+
+
+func simulate_cardinal_physics_step(
+	up_held: bool,
+	down_held: bool,
+	left_held: bool,
+	right_held: bool,
+	delta: float
+) -> Vector2:
+	var resolved_dir: int = step_cardinal_direction_state(
+		up_held,
+		down_held,
+		left_held,
+		right_held
+	)
+	var move_vec: Vector2 = cardinal_dir_to_vector(resolved_dir)
 	var prev_pos: Vector2 = global_position
 	var target_speed: float = _resolve_move_speed()
-	velocity = _compute_strict_cardinal_velocity(velocity, resolved_dir, target_speed, delta)
+	var opposite_conflict: bool = (up_held and down_held) or (left_held and right_held)
+	if resolved_dir == DIR_NONE and opposite_conflict:
+		velocity = Vector2.ZERO
+	else:
+		velocity = _compute_strict_cardinal_velocity(velocity, resolved_dir, target_speed, delta)
 	move_and_slide()
 
-	# Keep residual velocity strictly on the single active cardinal axis after any wall contact.
-	if resolved_dir == DIR_LEFT or resolved_dir == DIR_RIGHT:
-		velocity.y = 0.0
-	elif resolved_dir == DIR_UP or resolved_dir == DIR_DOWN:
-		velocity.x = 0.0
+	# Strictly strip any off-axis or reversed velocity induced by collision sliding on angled walls.
+	velocity = clamp_velocity_to_cardinal(velocity, resolved_dir)
 
 	var actual_speed: float = global_position.distance_to(prev_pos) / maxf(delta, 0.0001)
 	_update_animation(delta, move_vec, actual_speed)
-	_update_lens_pulses(delta)
-	_update_water_ripples(delta)
+	return velocity
+
+
+func press_cardinal_dir(dir_code: int) -> void:
+	if dir_code == DIR_UP or dir_code == DIR_DOWN or dir_code == DIR_LEFT or dir_code == DIR_RIGHT:
+		_register_dir_pressed(dir_code)
+
+
+func release_cardinal_dir(dir_code: int) -> void:
+	_held_dirs.erase(dir_code)
 
 
 func step_cardinal_direction_state(
@@ -151,7 +171,7 @@ func step_cardinal_direction_state(
 	left_held: bool,
 	right_held: bool
 ) -> int:
-	# 1. Reconcile press-order queue with authoritative live held state (zero allocation, prevents stuck keys).
+	# 1. Reconcile FIFO press-order queue with authoritative live held state (prevents stuck keys).
 	var i: int = _held_dirs.size() - 1
 	while i >= 0:
 		if not _is_dir_held(_held_dirs[i], up_held, down_held, left_held, right_held):
@@ -167,7 +187,7 @@ func step_cardinal_direction_state(
 	if right_held and not _held_dirs.has(DIR_RIGHT):
 		_held_dirs.append(DIR_RIGHT)
 
-	# 2. Deterministic opposite-axis conflict cancellation (LEFT+RIGHT or UP+DOWN cancel cleanly).
+	# 2. Deterministic opposite-axis cancellation (UP+DOWN or LEFT+RIGHT never produce movement).
 	var vertical_conflict: bool = up_held and down_held
 	var horizontal_conflict: bool = left_held and right_held
 	var effective_dirs: Array[int] = []
@@ -178,7 +198,9 @@ func step_cardinal_direction_state(
 			continue
 		effective_dirs.append(d)
 
-	# 3. Active-Held Priority Rule: keep current active direction while it stays held & uncancelled.
+	# 3. ACTIVE-DIRECTION LOCK: the currently active direction retains control over newly
+	#    pressed perpendicular directions until it is released (or cancelled by its opposite).
+	#    Pending perpendicular directions stay queued in FIFO order and take over on release.
 	if _active_move_dir != DIR_NONE and effective_dirs.has(_active_move_dir):
 		pass
 	elif not effective_dirs.is_empty():
@@ -227,6 +249,16 @@ func get_facing_dir() -> int:
 	return _facing_dir
 
 
+func get_animation_facing_row() -> int:
+	if _body_sprite != null:
+		return _body_sprite.frame_coords.y
+	return _facing_dir
+
+
+func get_pending_dirs() -> Array[int]:
+	return _held_dirs.duplicate()
+
+
 static func cardinal_dir_to_vector(dir_code: int) -> Vector2:
 	match dir_code:
 		DIR_UP:
@@ -239,6 +271,23 @@ static func cardinal_dir_to_vector(dir_code: int) -> Vector2:
 			return Vector2(1.0, 0.0)
 		_:
 			return Vector2.ZERO
+
+
+static func clamp_velocity_to_cardinal(vel: Vector2, active_dir: int) -> Vector2:
+	# Hard post-collision invariant: velocity NEVER contains simultaneous X and Y components.
+	match active_dir:
+		DIR_LEFT:
+			return Vector2(minf(vel.x, 0.0), 0.0)
+		DIR_RIGHT:
+			return Vector2(maxf(vel.x, 0.0), 0.0)
+		DIR_UP:
+			return Vector2(0.0, minf(vel.y, 0.0))
+		DIR_DOWN:
+			return Vector2(0.0, maxf(vel.y, 0.0))
+		_:
+			if absf(vel.x) >= absf(vel.y):
+				return Vector2(vel.x, 0.0)
+			return Vector2(0.0, vel.y)
 
 
 func set_surface_type(surface_name: String) -> void:
@@ -311,16 +360,21 @@ func _compute_strict_cardinal_velocity(
 	target_speed: float,
 	delta: float
 ) -> Vector2:
-	# Guarantees strictly 1 non-zero velocity axis on every physics tick (diagonal is impossible).
+	# Guarantees strictly 1 non-zero velocity axis on every physics tick (diagonal is impossible)
+	# and prevents reversed-sign inertia so movement velocity and facing animation ALWAYS match.
 	match resolved_dir:
 		DIR_LEFT:
-			return Vector2(move_toward(current_vel.x, -target_speed, ACCEL_RATE * delta), 0.0)
+			var base_x: float = minf(current_vel.x, 0.0)
+			return Vector2(move_toward(base_x, -target_speed, ACCEL_RATE * delta), 0.0)
 		DIR_RIGHT:
-			return Vector2(move_toward(current_vel.x, target_speed, ACCEL_RATE * delta), 0.0)
+			var base_x: float = maxf(current_vel.x, 0.0)
+			return Vector2(move_toward(base_x, target_speed, ACCEL_RATE * delta), 0.0)
 		DIR_UP:
-			return Vector2(0.0, move_toward(current_vel.y, -target_speed, ACCEL_RATE * delta))
+			var base_y: float = minf(current_vel.y, 0.0)
+			return Vector2(0.0, move_toward(base_y, -target_speed, ACCEL_RATE * delta))
 		DIR_DOWN:
-			return Vector2(0.0, move_toward(current_vel.y, target_speed, ACCEL_RATE * delta))
+			var base_y: float = maxf(current_vel.y, 0.0)
+			return Vector2(0.0, move_toward(base_y, target_speed, ACCEL_RATE * delta))
 		_:
 			if absf(current_vel.x) >= absf(current_vel.y):
 				return Vector2(move_toward(current_vel.x, 0.0, FRICTION_RATE * delta), 0.0)

@@ -72,7 +72,7 @@
         "meanVerticalSeamDiff": 0,
         "crossVariantHorizontalSeamDiff": 0,
         "crossVariantVerticalSeamDiff": 0,
-        "meanInteriorDiff": 1.66,
+        "meanInteriorDiff": 1.33,
         "seamToInteriorRatioH": 0,
         "seamToInteriorRatioV": 0,
         "crossVariantRatioH": 0,
@@ -134,15 +134,15 @@
         "#f3e3bd"
       ],
       "continuity": {
-        "meanHorizontalSeamDiff": 4.13,
-        "meanVerticalSeamDiff": 2,
-        "crossVariantHorizontalSeamDiff": 4.13,
-        "crossVariantVerticalSeamDiff": 2,
-        "meanInteriorDiff": 4.26,
-        "seamToInteriorRatioH": 0.97,
-        "seamToInteriorRatioV": 0.47,
-        "crossVariantRatioH": 0.97,
-        "crossVariantRatioV": 0.47,
+        "meanHorizontalSeamDiff": 0.66,
+        "meanVerticalSeamDiff": 7.76,
+        "crossVariantHorizontalSeamDiff": 0.66,
+        "crossVariantVerticalSeamDiff": 7.76,
+        "meanInteriorDiff": 2.67,
+        "seamToInteriorRatioH": 0.25,
+        "seamToInteriorRatioV": 2.91,
+        "crossVariantRatioH": 0.25,
+        "crossVariantRatioV": 2.91,
         "distinctColorCount": 7
       }
     },
@@ -164,15 +164,15 @@
         "#dcb073"
       ],
       "continuity": {
-        "meanHorizontalSeamDiff": 3.44,
-        "meanVerticalSeamDiff": 4.54,
-        "crossVariantHorizontalSeamDiff": 3.44,
-        "crossVariantVerticalSeamDiff": 4.54,
-        "meanInteriorDiff": 5.94,
-        "seamToInteriorRatioH": 0.58,
-        "seamToInteriorRatioV": 0.76,
-        "crossVariantRatioH": 0.58,
-        "crossVariantRatioV": 0.76,
+        "meanHorizontalSeamDiff": 2.95,
+        "meanVerticalSeamDiff": 4.75,
+        "crossVariantHorizontalSeamDiff": 2.95,
+        "crossVariantVerticalSeamDiff": 4.75,
+        "meanInteriorDiff": 5.47,
+        "seamToInteriorRatioH": 0.54,
+        "seamToInteriorRatioV": 0.87,
+        "crossVariantRatioH": 0.54,
+        "crossVariantRatioV": 0.87,
         "distinctColorCount": 6
       }
     },
@@ -228,15 +228,15 @@
         "#f3e3bd"
       ],
       "continuity": {
-        "meanHorizontalSeamDiff": 2.19,
-        "meanVerticalSeamDiff": 3.72,
-        "crossVariantHorizontalSeamDiff": 2.19,
-        "crossVariantVerticalSeamDiff": 3.72,
-        "meanInteriorDiff": 6.69,
-        "seamToInteriorRatioH": 0.33,
-        "seamToInteriorRatioV": 0.56,
-        "crossVariantRatioH": 0.33,
-        "crossVariantRatioV": 0.56,
+        "meanHorizontalSeamDiff": 1.02,
+        "meanVerticalSeamDiff": 8.5,
+        "crossVariantHorizontalSeamDiff": 1.02,
+        "crossVariantVerticalSeamDiff": 8.5,
+        "meanInteriorDiff": 5.29,
+        "seamToInteriorRatioH": 0.19,
+        "seamToInteriorRatioV": 1.61,
+        "crossVariantRatioH": 0.19,
+        "crossVariantRatioV": 1.61,
         "distinctColorCount": 6
       }
     },
@@ -258,15 +258,15 @@
         "#f3e3bd"
       ],
       "continuity": {
-        "meanHorizontalSeamDiff": 3.74,
-        "meanVerticalSeamDiff": 3.32,
-        "crossVariantHorizontalSeamDiff": 3.74,
-        "crossVariantVerticalSeamDiff": 3.32,
-        "meanInteriorDiff": 5.54,
-        "seamToInteriorRatioH": 0.68,
-        "seamToInteriorRatioV": 0.6,
-        "crossVariantRatioH": 0.68,
-        "crossVariantRatioV": 0.6,
+        "meanHorizontalSeamDiff": 1.02,
+        "meanVerticalSeamDiff": 1.06,
+        "crossVariantHorizontalSeamDiff": 1.02,
+        "crossVariantVerticalSeamDiff": 1.06,
+        "meanInteriorDiff": 3.68,
+        "seamToInteriorRatioH": 0.28,
+        "seamToInteriorRatioV": 0.29,
+        "crossVariantRatioH": 0.28,
+        "crossVariantRatioV": 0.29,
         "distinctColorCount": 6
       }
     },
@@ -390,15 +390,15 @@
         "#f3e3bd"
       ],
       "continuity": {
-        "meanHorizontalSeamDiff": 3.51,
-        "meanVerticalSeamDiff": 43.4,
-        "crossVariantHorizontalSeamDiff": 42.88,
-        "crossVariantVerticalSeamDiff": 41.19,
-        "meanInteriorDiff": 5.82,
-        "seamToInteriorRatioH": 0.6,
-        "seamToInteriorRatioV": 7.46,
-        "crossVariantRatioH": 7.37,
-        "crossVariantRatioV": 7.08,
+        "meanHorizontalSeamDiff": 2.71,
+        "meanVerticalSeamDiff": 45.56,
+        "crossVariantHorizontalSeamDiff": 43.81,
+        "crossVariantVerticalSeamDiff": 41.89,
+        "meanInteriorDiff": 5.27,
+        "seamToInteriorRatioH": 0.51,
+        "seamToInteriorRatioV": 8.64,
+        "crossVariantRatioH": 8.31,
+        "crossVariantRatioV": 7.95,
         "distinctColorCount": 33
       }
     }

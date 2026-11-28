@@ -99,6 +99,63 @@ describe('VERDANT SIGNAL V12.0 — Four-Direction Movement, Artisanal Sand & Zer
       });
     }
 
+    // Cross-script GDScript member/method audit across ALL active .gd scripts in game/
+    // Catches nonexistent calls on typed scripts (e.g. smoke_runner calling missing PlayerController APIs).
+    const classDefs = new Map<string, Set<string>>();
+    const autoloadMap = new Map<string, string>();
+    for (const m of projText.matchAll(/^(\w+)="\*res:\/\/([^"]+)"/gm)) {
+      autoloadMap.set(m[1], m[2]);
+    }
+    const gdTexts = new Map<string, string>();
+    for (const gf of activeGds) {
+      const rel = path.relative(GAME_ROOT, gf);
+      const txt = fs.readFileSync(gf, 'utf8');
+      gdTexts.set(rel, txt);
+      const members = new Set<string>();
+      for (const m of txt.matchAll(/^\s*(?:static\s+)?func\s+([a-zA-Z_]\w*)\s*\(/gm)) members.add(m[1]);
+      for (const m of txt.matchAll(/^\s*(?:@export\w*\s+|@onready\s+)?(?:var|const)\s+([a-zA-Z_]\w*)\b/gm)) {
+        members.add(m[1]);
+      }
+      for (const m of txt.matchAll(/^\s*signal\s+([a-zA-Z_]\w*)\b/gm)) members.add(m[1]);
+      for (const m of txt.matchAll(/^\s*enum\s+([a-zA-Z_]\w*)\b/gm)) members.add(m[1]);
+      const cm = txt.match(/^\s*class_name\s+([a-zA-Z_]\w*)/m);
+      if (cm) classDefs.set(cm[1], members);
+      for (const [alName, alRel] of autoloadMap.entries()) {
+        if (alRel === rel) classDefs.set(alName, members);
+      }
+    }
+    const BUILTIN_NODE_MEMBERS = new Set([
+      'new', 'free', 'queue_free', 'is_inside_tree', 'add_child', 'remove_child', 'reparent',
+      'reset_physics_interpolation', 'get_node', 'get_node_or_null', 'find_child', 'get_children',
+      'get_parent', 'get_tree', 'get_viewport', 'position', 'global_position', 'velocity', 'visible',
+      'modulate', 'z_index', 'name', 'scale', 'rotation', 'process_mode', 'physics_interpolation_mode',
+      'texture', 'region_rect', 'frame', 'frame_coords', 'set_script', 'call', 'call_deferred',
+      'connect', 'emit_signal', 'set_process', 'set_physics_process', 'move_and_slide', 'is_on_wall',
+      'get_slide_collision_count', 'get_slide_collision', 'get_class', 'has_method',
+    ]);
+    const crossScriptErrors: string[] = [];
+    for (const [rel, txt] of gdTexts.entries()) {
+      const varTypes = new Map<string, string>();
+      for (const al of autoloadMap.keys()) varTypes.set(al, al);
+      for (const m of txt.matchAll(/\b(?:var\s+|for\s+)?([a-zA-Z_]\w*)\s*:\s*([A-Z]\w*)\b/g)) {
+        if (classDefs.has(m[2])) varTypes.set(m[1], m[2]);
+      }
+      const lines = txt.split('\n');
+      lines.forEach((raw, idx) => {
+        const line = raw.replace(/#.*$/, '');
+        for (const m of line.matchAll(/\b([a-zA-Z_]\w*)\.([a-zA-Z_]\w*)/g)) {
+          const [, obj, member] = m;
+          const cls = varTypes.get(obj) ?? (classDefs.has(obj) ? obj : undefined);
+          if (!cls) continue;
+          const allowed = classDefs.get(cls);
+          if (allowed && !allowed.has(member) && !BUILTIN_NODE_MEMBERS.has(member)) {
+            crossScriptErrors.push(`${rel}:${idx + 1} -> ${obj}:${cls}.${member}`);
+          }
+        }
+      });
+    }
+    expect(crossScriptErrors, `Cross-script GDScript member mismatches: ${crossScriptErrors.join('; ')}`).toEqual([]);
+
     // Unique prop IDs in broken_shore_ecosystem_data.json
     const eco = JSON.parse(
       fs.readFileSync(path.join(GAME_ROOT, 'assets/world/broken_shore/broken_shore_ecosystem_data.json'), 'utf8')
@@ -338,61 +395,350 @@ describe('VERDANT SIGNAL V12.0 — Four-Direction Movement, Artisanal Sand & Zer
     expect(forestSolidOverlaps).toBe(0);
   });
 
-  it('Pillar 4: Strict 4-Direction Cardinal Movement (player.gd contract + exhaustive 16-mask & press-order proof)', () => {
+  it('Pillar 4: Strict 4-Direction ACTIVE-DIRECTION LOCK Movement (player.gd & smoke_runner.gd contract + event sequences + all 16 masks + post-slide clamping)', () => {
     const playerGd = fs.readFileSync(path.join(GAME_ROOT, 'characters/player/player.gd'), 'utf8');
+    // Required Active-Direction Lock state & API surface in player.gd
     expect(playerGd).toContain('_held_dirs');
-    expect(playerGd).toContain('step_cardinal_direction_state');
-    expect(playerGd).toContain('_compute_strict_cardinal_velocity');
-    expect(playerGd).toContain('cardinal_dir_to_vector');
-    expect(playerGd).toContain('move_left');
-    expect(playerGd).toContain('move_right');
-    expect(playerGd).toContain('move_up');
-    expect(playerGd).toContain('move_down');
+    expect(playerGd).toContain('_active_move_dir');
+    expect(playerGd).toContain('func reset_movement_input_state');
+    expect(playerGd).toContain('func press_cardinal_dir');
+    expect(playerGd).toContain('func release_cardinal_dir');
+    expect(playerGd).toContain('func step_cardinal_direction_state');
+    expect(playerGd).toContain('func simulate_cardinal_physics_step');
+    expect(playerGd).toContain('static func clamp_velocity_to_cardinal');
+    expect(playerGd).toContain('func get_active_move_dir');
+    expect(playerGd).toContain('func get_facing_dir');
+    expect(playerGd).toContain('func get_animation_facing_row');
+    expect(playerGd).toContain('func get_pending_dirs');
+    expect(playerGd).toContain('func _compute_strict_cardinal_velocity');
+    expect(playerGd).toContain('static func cardinal_dir_to_vector');
 
+    // Verify smoke_runner.gd calls ONLY real PlayerController methods (no stale nonexistent symbols!)
     const smokeGd = fs.readFileSync(path.join(GAME_ROOT, 'tests/smoke_runner.gd'), 'utf8');
     expect(smokeGd).toContain('_verify_four_direction_movement');
+    expect(smokeGd).toContain('_verify_active_lock_pair');
+    expect(smokeGd).toContain('reset_movement_input_state');
+    expect(smokeGd).toContain('press_cardinal_dir');
+    expect(smokeGd).toContain('release_cardinal_dir');
+    expect(smokeGd).toContain('simulate_cardinal_physics_step');
+    expect(smokeGd).toContain('get_animation_facing_row');
+    expect(smokeGd).toContain('clamp_velocity_to_cardinal');
+    expect(smokeGd).not.toContain('reset_cardinal_input_state');
+    expect(smokeGd).not.toContain('resolve_cardinal_velocity_from_flags');
 
-    // Exact TypeScript mirror of player.gd's strict 4-direction cardinal resolver
-    type Dir = 'left' | 'right' | 'up' | 'down';
-    const DIR_VEC: Record<Dir, [number, number]> = {
-      left: [-1, 0],
-      right: [1, 0],
-      up: [0, -1],
-      down: [0, 1],
+    // Exact line-for-line TypeScript mirror of player.gd's ACTIVE-DIRECTION LOCK controller
+    // (Exact Mara 88x88 8x4 sprite row codes: 0=south/down, 1=north/up, 2=east/right, 3=west/left)
+    const DIR_NONE = -1;
+    const DIR_DOWN = 0;
+    const DIR_UP = 1;
+    const DIR_RIGHT = 2;
+    const DIR_LEFT = 3;
+    type CardinalDir = typeof DIR_NONE | typeof DIR_DOWN | typeof DIR_UP | typeof DIR_RIGHT | typeof DIR_LEFT;
+    const CARDINAL_DIRS: CardinalDir[] = [DIR_DOWN, DIR_UP, DIR_RIGHT, DIR_LEFT];
+    const DIR_VEC: Record<number, [number, number]> = {
+      [DIR_NONE]: [0, 0],
+      [DIR_DOWN]: [0, 1],
+      [DIR_UP]: [0, -1],
+      [DIR_RIGHT]: [1, 0],
+      [DIR_LEFT]: [-1, 0],
     };
-    const resolveCardinal = (heldOrder: Dir[]): [number, number] => {
-      const hasL = heldOrder.includes('left');
-      const hasR = heldOrder.includes('right');
-      const hasU = heldOrder.includes('up');
-      const hasD = heldOrder.includes('down');
-      const hActive = hasL !== hasR;
-      const vActive = hasU !== hasD;
-      if (!hActive && !vActive) return [0, 0];
-      for (let i = heldOrder.length - 1; i >= 0; i--) {
-        const d = heldOrder[i];
-        if ((d === 'left' || d === 'right') && hActive) return DIR_VEC[d];
-        if ((d === 'up' || d === 'down') && vActive) return DIR_VEC[d];
+
+    class ActiveDirectionLockSim {
+      heldDirs: CardinalDir[] = [];
+      activeDir: CardinalDir = DIR_NONE;
+      facingDir: CardinalDir = DIR_RIGHT;
+      animRow: CardinalDir = DIR_RIGHT;
+      vx = 0;
+      vy = 0;
+      readonly maxSpeed = 128;
+      readonly accel = 760;
+      readonly friction = 840;
+
+      reset(initialFacing: CardinalDir = DIR_DOWN): void {
+        this.heldDirs = [];
+        this.activeDir = DIR_NONE;
+        this.facingDir = initialFacing;
+        this.animRow = initialFacing;
+        this.vx = 0;
+        this.vy = 0;
       }
-      return [0, 0];
-    };
 
-    // Exhaustive check of ALL 16 directional bitmasks (every permutation!) -> ZERO diagonal vectors!
-    const allDirs: Dir[] = ['left', 'right', 'up', 'down'];
-    for (let mask = 0; mask < 16; mask++) {
-      const held = allDirs.filter((_, idx) => (mask & (1 << idx)) !== 0);
-      const [vx, vy] = resolveCardinal(held);
-      // Cardinality invariant: NEVER both non-zero!
-      expect(vx === 0 || vy === 0, `mask=${mask} held=${held.join(',')}`).toBe(true);
-      expect(Math.abs(vx) + Math.abs(vy)).toBeLessThanOrEqual(1);
+      isEligible(dir: CardinalDir): boolean {
+        if (!this.heldDirs.includes(dir)) return false;
+        if (dir === DIR_LEFT || dir === DIR_RIGHT) {
+          return this.heldDirs.includes(DIR_LEFT) !== this.heldDirs.includes(DIR_RIGHT);
+        }
+        if (dir === DIR_UP || dir === DIR_DOWN) {
+          return this.heldDirs.includes(DIR_UP) !== this.heldDirs.includes(DIR_DOWN);
+        }
+        return false;
+      }
+
+      hasOppositeConflict(): boolean {
+        const hConflict = this.heldDirs.includes(DIR_LEFT) && this.heldDirs.includes(DIR_RIGHT);
+        const vConflict = this.heldDirs.includes(DIR_UP) && this.heldDirs.includes(DIR_DOWN);
+        return hConflict || vConflict;
+      }
+
+      getPendingDirs(): CardinalDir[] {
+        return this.heldDirs.filter((d) => d !== this.activeDir);
+      }
+
+      resolveActiveLocked(): CardinalDir {
+        // ACTIVE-DIRECTION LOCK: current active direction retains control while held & uncancelled
+        if (this.activeDir !== DIR_NONE && this.isEligible(this.activeDir)) {
+          return this.activeDir;
+        }
+        // Otherwise promote earliest held eligible pending direction (FIFO order)
+        for (const d of this.heldDirs) {
+          if (this.isEligible(d)) return d;
+        }
+        return DIR_NONE;
+      }
+
+      syncState(): void {
+        this.activeDir = this.resolveActiveLocked();
+        if (this.activeDir !== DIR_NONE) {
+          this.facingDir = this.activeDir;
+        }
+        this.animRow = this.facingDir;
+      }
+
+      press(dir: CardinalDir): void {
+        if (!this.heldDirs.includes(dir)) this.heldDirs.push(dir);
+        this.syncState();
+      }
+
+      release(dir: CardinalDir): void {
+        this.heldDirs = this.heldDirs.filter((d) => d !== dir);
+        this.syncState();
+      }
+
+      stepFlags(down: boolean, up: boolean, left: boolean, right: boolean): void {
+        const flags: Array<[CardinalDir, boolean]> = [
+          [DIR_UP, up],
+          [DIR_DOWN, down],
+          [DIR_LEFT, left],
+          [DIR_RIGHT, right],
+        ];
+        for (const [d, isDown] of flags) {
+          if (isDown) {
+            if (!this.heldDirs.includes(d)) this.heldDirs.push(d);
+          } else {
+            this.heldDirs = this.heldDirs.filter((x) => x !== d);
+          }
+        }
+        this.syncState();
+      }
+
+      clampToCardinal(vx: number, vy: number, dir: CardinalDir): [number, number] {
+        if (dir === DIR_LEFT) return [Math.min(vx, 0), 0];
+        if (dir === DIR_RIGHT) return [Math.max(vx, 0), 0];
+        if (dir === DIR_UP) return [0, Math.min(vy, 0)];
+        if (dir === DIR_DOWN) return [0, Math.max(vy, 0)];
+        if (Math.abs(vx) >= Math.abs(vy)) return [vx, 0];
+        return [0, vy];
+      }
+
+      physicsStep(dt: number, postSlideDeflection?: [number, number]): [number, number] {
+        this.syncState();
+        const [dx, dy] = DIR_VEC[this.activeDir];
+        const moveTowards = (cur: number, target: number, maxDelta: number): number => {
+          if (Math.abs(target - cur) <= maxDelta) return target;
+          return cur + Math.sign(target - cur) * maxDelta;
+        };
+        if (dx !== 0) {
+          const baseX = this.vx * dx < 0 ? 0 : this.vx;
+          this.vx = moveTowards(baseX, dx * this.maxSpeed, this.accel * dt);
+          this.vy = 0;
+        } else if (dy !== 0) {
+          const baseY = this.vy * dy < 0 ? 0 : this.vy;
+          this.vx = 0;
+          this.vy = moveTowards(baseY, dy * this.maxSpeed, this.accel * dt);
+        } else if (this.hasOppositeConflict()) {
+          this.vx = 0;
+          this.vy = 0;
+        } else {
+          const speed = Math.hypot(this.vx, this.vy);
+          const nextSpeed = Math.max(0, speed - this.friction * dt);
+          if (speed > 0) {
+            this.vx = (this.vx / speed) * nextSpeed;
+            this.vy = (this.vy / speed) * nextSpeed;
+          }
+          [this.vx, this.vy] = this.clampToCardinal(this.vx, this.vy, DIR_NONE);
+        }
+
+        // Simulate diagonal wall collision slide deflection, then apply mandatory post-slide clamp
+        if (postSlideDeflection) {
+          this.vx = postSlideDeflection[0];
+          this.vy = postSlideDeflection[1];
+          [this.vx, this.vy] = this.clampToCardinal(this.vx, this.vy, this.activeDir);
+        }
+        return [this.vx, this.vy];
+      }
     }
 
-    // Most-recent-pressed priority & release fallback + opposite-key cancellation
-    expect(resolveCardinal(['right', 'up'])).toEqual([0, -1]);
-    expect(resolveCardinal(['up', 'right'])).toEqual([1, 0]);
-    expect(resolveCardinal(['left', 'right'])).toEqual([0, 0]);
-    expect(resolveCardinal(['up', 'down'])).toEqual([0, 0]);
-    expect(resolveCardinal(['left', 'right', 'down'])).toEqual([0, 1]);
-    expect(resolveCardinal(['up', 'down', 'left'])).toEqual([-1, 0]);
-    expect(resolveCardinal(['left', 'right', 'up', 'down'])).toEqual([0, 0]);
+    const sim = new ActiveDirectionLockSim();
+
+    // 1. All 4 single directions: exact velocity axis + movement/animation facing lockstep
+    for (const dir of CARDINAL_DIRS) {
+      sim.reset(DIR_DOWN);
+      sim.press(dir);
+      const [vx, vy] = sim.physicsStep(1 / 60);
+      const [ex, ey] = DIR_VEC[dir];
+      expect(sim.activeDir).toBe(dir);
+      expect(sim.facingDir).toBe(dir);
+      expect(sim.animRow).toBe(dir);
+      expect(vx === 0 || vy === 0).toBe(true);
+      expect(Math.sign(vx)).toBe(ex);
+      expect(Math.sign(vy)).toBe(ey);
+    }
+
+    // 2. ALL 8 perpendicular ACTIVE-DIRECTION LOCK press/release sequences!
+    // (User-mandated behavior: e.g. UP pressed -> RIGHT pressed while UP held -> UP retains control & UP anim;
+    //  release UP -> RIGHT immediately takes over & plays RIGHT anim!)
+    const perpPairs: Array<[CardinalDir, CardinalDir]> = [
+      [DIR_UP, DIR_RIGHT],
+      [DIR_UP, DIR_LEFT],
+      [DIR_DOWN, DIR_RIGHT],
+      [DIR_DOWN, DIR_LEFT],
+      [DIR_LEFT, DIR_UP],
+      [DIR_LEFT, DIR_DOWN],
+      [DIR_RIGHT, DIR_UP],
+      [DIR_RIGHT, DIR_DOWN],
+    ];
+    for (const [first, second] of perpPairs) {
+      // Sub-sequence A: press first -> hold second -> release first -> second takes over -> release second -> idle keeps second facing
+      sim.reset(DIR_DOWN);
+      sim.press(first);
+      let [vx, vy] = sim.physicsStep(0.1);
+      expect(sim.activeDir).toBe(first);
+      expect(sim.animRow).toBe(first);
+
+      // Press perpendicular key while first is still held -> FIRST MUST RETAIN CONTROL!
+      sim.press(second);
+      [vx, vy] = sim.physicsStep(0.1);
+      expect(sim.activeDir).toBe(first);
+      expect(sim.facingDir).toBe(first);
+      expect(sim.animRow).toBe(first);
+      expect(sim.getPendingDirs()).toEqual([second]);
+      expect(vx === 0 || vy === 0).toBe(true);
+      expect(Math.sign(vx)).toBe(DIR_VEC[first][0]);
+      expect(Math.sign(vy)).toBe(DIR_VEC[first][1]);
+
+      // Release first while second remains held -> SECOND TAKES OVER IMMEDIATELY!
+      sim.release(first);
+      [vx, vy] = sim.physicsStep(0.1);
+      expect(sim.activeDir).toBe(second);
+      expect(sim.facingDir).toBe(second);
+      expect(sim.animRow).toBe(second);
+      expect(sim.getPendingDirs()).toEqual([]);
+      expect(vx === 0 || vy === 0).toBe(true);
+      expect(Math.sign(vx)).toBe(DIR_VEC[second][0]);
+      expect(Math.sign(vy)).toBe(DIR_VEC[second][1]);
+
+      // Release second -> idle velocity decelerates purely on second's axis & facing preserved
+      sim.release(second);
+      expect(sim.activeDir).toBe(DIR_NONE);
+      expect(sim.facingDir).toBe(second);
+      expect(sim.animRow).toBe(second);
+
+      // Sub-sequence B: release pending perpendicular key BEFORE active key -> active NEVER disturbed
+      sim.reset(DIR_DOWN);
+      sim.press(first);
+      sim.press(second);
+      sim.release(second);
+      [vx, vy] = sim.physicsStep(0.1);
+      expect(sim.activeDir).toBe(first);
+      expect(sim.animRow).toBe(first);
+      expect(sim.getPendingDirs()).toEqual([]);
+      expect(Math.sign(vx)).toBe(DIR_VEC[first][0]);
+      expect(Math.sign(vy)).toBe(DIR_VEC[first][1]);
+    }
+
+    // 3. Opposite-direction cancellation & 3-key/4-key sequences (opposites NEVER produce movement!)
+    sim.reset(DIR_DOWN);
+    sim.press(DIR_UP);
+    sim.physicsStep(0.15);
+    sim.press(DIR_DOWN);
+    let [vx, vy] = sim.physicsStep(1 / 60);
+    expect(sim.activeDir).toBe(DIR_NONE);
+    expect(vx).toBe(0);
+    expect(vy).toBe(0);
+    expect(sim.animRow).toBe(DIR_UP); // idle preserves last active facing
+
+    sim.reset(DIR_DOWN);
+    sim.press(DIR_LEFT);
+    sim.physicsStep(0.15);
+    sim.press(DIR_RIGHT);
+    [vx, vy] = sim.physicsStep(1 / 60);
+    expect(sim.activeDir).toBe(DIR_NONE);
+    expect(vx).toBe(0);
+    expect(vy).toBe(0);
+    expect(sim.animRow).toBe(DIR_LEFT);
+
+    // 3-key cancellation: UP -> RIGHT (pending) -> DOWN (cancels UP) => RIGHT promoted cleanly!
+    sim.reset(DIR_DOWN);
+    sim.press(DIR_UP);
+    sim.press(DIR_RIGHT);
+    expect(sim.activeDir).toBe(DIR_UP);
+    sim.press(DIR_DOWN);
+    [vx, vy] = sim.physicsStep(0.1);
+    expect(sim.activeDir).toBe(DIR_RIGHT);
+    expect(sim.animRow).toBe(DIR_RIGHT);
+    expect(vx).toBeGreaterThan(0);
+    expect(vy).toBe(0);
+
+    // 4-key total cancellation: UP + RIGHT + DOWN + LEFT => zero velocity, zero diagonal!
+    sim.press(DIR_LEFT);
+    [vx, vy] = sim.physicsStep(1 / 60);
+    expect(sim.activeDir).toBe(DIR_NONE);
+    expect(vx).toBe(0);
+    expect(vy).toBe(0);
+
+    // 4. Exhaustive verification of ALL 16 directional input combinations (bitmask 0..15)
+    for (let mask = 0; mask < 16; mask++) {
+      const d = (mask & 1) !== 0;
+      const u = (mask & 2) !== 0;
+      const l = (mask & 4) !== 0;
+      const r = (mask & 8) !== 0;
+      sim.reset(DIR_DOWN);
+      sim.stepFlags(d, u, l, r);
+      const [mvx, mvy] = sim.physicsStep(0.1);
+      expect(mvx === 0 || mvy === 0, `mask=${mask} must never produce diagonal velocity`).toBe(true);
+      const hActive = l !== r;
+      const vActive = u !== d;
+      if (!hActive && !vActive) {
+        expect(sim.activeDir).toBe(DIR_NONE);
+        expect(mvx).toBe(0);
+        expect(mvy).toBe(0);
+      } else {
+        expect(sim.activeDir).not.toBe(DIR_NONE);
+        expect(sim.animRow).toBe(sim.activeDir);
+        expect(Math.sign(mvx)).toBe(DIR_VEC[sim.activeDir][0]);
+        expect(Math.sign(mvy)).toBe(DIR_VEC[sim.activeDir][1]);
+      }
+    }
+
+    // 5. Post-collision-slide diagonal deflection MUST be clamped back to pure cardinal for ALL 5 states
+    for (const dir of [DIR_NONE, DIR_DOWN, DIR_UP, DIR_LEFT, DIR_RIGHT] as CardinalDir[]) {
+      sim.reset(DIR_DOWN);
+      if (dir !== DIR_NONE) sim.press(dir);
+      const [cvx, cvy] = sim.physicsStep(1 / 60, [64.0, -48.0]);
+      expect(cvx === 0 || cvy === 0, `post-slide dir=${dir} must have zero diagonal velocity`).toBe(true);
+      if (dir === DIR_LEFT || dir === DIR_RIGHT) expect(cvy).toBe(0);
+      if (dir === DIR_UP || dir === DIR_DOWN) expect(cvx).toBe(0);
+    }
+
+    // 6. 180-degree turnaround resets residual opposite velocity immediately
+    sim.reset(DIR_DOWN);
+    sim.press(DIR_RIGHT);
+    sim.physicsStep(0.25);
+    expect(sim.vx).toBeGreaterThan(80);
+    sim.release(DIR_RIGHT);
+    sim.press(DIR_LEFT);
+    const [tvx, tvy] = sim.physicsStep(1 / 60);
+    expect(tvx).toBeLessThan(0);
+    expect(tvy).toBe(0);
   });
 });

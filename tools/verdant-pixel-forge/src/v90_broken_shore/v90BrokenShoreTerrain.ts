@@ -454,85 +454,95 @@ export function buildV90BrokenShoreTerrain(
           }
         } else if (vegDist < 0) {
           // V12.0 ARTISANAL HANDCRAFTED COASTAL SAND BIOME MOSAIC (Zones A, B, C, D!)
-          // Smooth multi-scale geological fields + organic scalloped contour lobes (ZERO pixel static!)
-          const nZoneA = vnoise(x, gy, 128, 1409);
-          const nZoneB = vnoise(x, gy, 92, 1423);
-          const nPatch = vnoise(x, gy, 54, 1439);
+          // Domain-warped, shoreline-aligned geological arcs (ZERO axis-aligned 128px square blocks!)
+          const warpX = (vnoise(x, gy, 88, 1403) - 0.5) * 90;
+          const warpY = (vnoise(x, gy, 88, 1407) - 0.5) * 68;
+          const rx = (x + warpX) * 0.90 + (gy + warpY) * 0.43;
+          const ry = -(x + warpX) * 0.43 + (gy + warpY) * 0.90;
+          // Stretched coastal wind-stream fields flowing naturally along the curved shoreline
+          const nFlowA = vnoise(rx * 0.62, ry * 1.28, 118, 1409);
+          const nFlowB = vnoise(rx * 0.72, ry * 1.18, 96, 1423);
+          const nPatch = vnoise(rx * 0.85, ry * 1.05, 62, 1439);
           const dryFrac = Math.max(0, Math.min(1, (hShore - 52) / Math.max(80, sy - vy - 52)));
 
+          // Organic geological affinities (curved basalt headland & crash apron — ZERO vertical bands!)
           const nearTidepool = bestPoolD < 2.20 || (x > 1520 && hShore < 155);
-          const westBasalt = Math.max(0, Math.min(1, (520 - x) / 260));
-          const crashDist = Math.hypot((x - 1190) / 220, (gy - 2210) / 120);
-          const crashHalo = Math.max(0, Math.min(1, (1.22 - crashDist) / 0.55));
-          const wakingSun = Math.max(0, Math.min(1, 1 - Math.abs(x - 790) / 360));
+          const westHeadlandD = Math.hypot((x + warpX * 0.6 - 140) / 340, (gy + warpY * 0.5 - 2140) / 290);
+          const westBasalt = Math.max(0, Math.min(1, 1.18 - westHeadlandD));
+          const crashDist = Math.hypot((x + warpX * 0.3 - 1190) / 230, (gy + warpY * 0.3 - 2210) / 128);
+          const crashHalo = Math.max(0, Math.min(1, (1.24 - crashDist) / 0.58));
+          const wakingSun = Math.max(0, Math.min(1, 1 - Math.abs(x - 820) / 420));
 
-          const ochreScore = (westBasalt * 0.70 + crashHalo * 0.58) * (0.58 + nZoneA * 0.60);
+          const ochreScore = (westBasalt * 0.68 + crashHalo * 0.56) * (0.62 + nFlowA * 0.56);
           const pebbleScore =
-            (nearTidepool ? 0.62 : 0.0) + (x > 1440 ? 0.22 : westBasalt * 0.20) + (nPatch - 0.50) * 0.62;
+            (nearTidepool ? 0.62 : 0.0) + (x > 1440 ? 0.20 : westBasalt * 0.22) + (nPatch - 0.50) * 0.56;
           const coarseScore =
-            crashHalo * 0.30 + (1 - dryFrac) * 0.28 + (nZoneB - 0.44) * 0.64;
+            crashHalo * 0.28 + (1 - dryFrac) * 0.26 + (nFlowB - 0.44) * 0.58;
           const rippleScore =
-            (wakingSun * 0.46 + 0.24) * (dryFrac > 0.22 && dryFrac < 0.84 ? 1.0 : 0.32) +
-            (nZoneA - 0.46) * 0.74;
+            (wakingSun * 0.42 + 0.24) * (dryFrac > 0.24 && dryFrac < 0.82 ? 1.0 : 0.30) +
+            (nFlowA - 0.48) * 0.68;
           const driftScore =
-            dryFrac * 0.50 + westBasalt * 0.18 + crashHalo * 0.14 + (nZoneB - 0.52) * 0.70;
+            dryFrac * 0.54 + westBasalt * 0.14 + (nFlowB - 0.54) * 0.62;
           const goldenScore =
-            wakingSun * 0.56 + dryFrac * 0.20 + (nPatch - 0.46) * 0.64;
-
-          // Step smoothly through cohesive scalloped sand pockets, with feathered ridge fade-out
-          // on Wind Ripples & Accumulations so ridges melt gently into surrounding sand flats!
-          let cat: ArtisanalSandCategoryId = 'sand_01_fine_natural';
-          let softFade: number | null = null;
+            wakingSun * 0.54 + dryFrac * 0.22 + (nPatch - 0.46) * 0.60;
 
           const evalWeight = (raw: number, seed: number): number => {
-            const lobe = vnoise(x, gy, 14, seed) * 0.68 + vnoise(x, gy, 6, seed + 17) * 0.32;
-            return raw + (lobe - 0.5) * 0.44;
+            const lobe = vnoise(x, gy, 18, seed) * 0.68 + vnoise(x, gy, 7, seed + 17) * 0.32;
+            return raw + (lobe - 0.5) * 0.38;
           };
 
-          const wOchre = evalWeight((ochreScore - 0.38) / 0.26, 1451);
+          const wOchre = evalWeight((ochreScore - 0.38) / 0.28, 1451);
           const wPebble = evalWeight((pebbleScore - 0.36) / 0.26, 1459);
-          const wDrift = evalWeight((driftScore - 0.42) / 0.24, 1481);
-          const wRipple = evalWeight((rippleScore - 0.40) / 0.24, 1483);
+          const wDrift = evalWeight((driftScore - 0.44) / 0.26, 1481);
+          const wRipple = evalWeight((rippleScore - 0.42) / 0.26, 1483);
           const wGolden = evalWeight((goldenScore - 0.38) / 0.24, 1487);
-          const wCoarse = evalWeight((coarseScore - 0.32) / 0.24, 1489);
+          const wCoarse = evalWeight((coarseScore - 0.34) / 0.24, 1489);
 
-          if (wOchre > 0.50) {
-            cat = evalWeight((ochreScore - 0.50) / 0.20, 1453) > 0.50
-              ? 'sand_04_ochre_amber'
-              : 'sand_02_coarse_grain';
+          const baseSand = sampleSand(
+            wGolden > 0.50 ? 'sand_03_warm_golden' : wCoarse > 0.50 ? 'sand_02_coarse_grain' : 'sand_01_fine_natural',
+            x,
+            gy
+          );
+
+          if (wOchre > 0.44) {
+            // Smooth 3-step organic transition from sunlit beach -> coarse mineral collar -> rich ochre headland
+            const ochreCore = Math.max(0, Math.min(1, (wOchre - 0.44) / 0.32));
+            const collarCol = sampleSand('sand_02_coarse_grain', x, gy);
+            const ochreCol = sampleSand('sand_04_ochre_amber', x, gy);
+            if (ochreCore < 0.38) {
+              col = collarCol;
+            } else if (ochreCore < 0.72) {
+              col = {
+                r: Math.round(collarCol.r * 0.45 + ochreCol.r * 0.55),
+                g: Math.round(collarCol.g * 0.45 + ochreCol.g * 0.55),
+                b: Math.round(collarCol.b * 0.45 + ochreCol.b * 0.55),
+              };
+            } else {
+              col = ochreCol;
+            }
           } else if (wPebble > 0.50) {
-            cat =
+            const pCat: ArtisanalSandCategoryId =
               bestPoolD < 1.48 && evalWeight((1.48 - bestPoolD) / 0.30, 1471) > 0.50
                 ? 'sand_09_eroded_washed'
                 : 'sand_08_stones_pebbles';
-          } else if (wDrift > 0.44) {
-            cat = 'sand_07_accumulations';
-            softFade = Math.max(0, Math.min(1, (wDrift - 0.44) / 0.22));
-          } else if (wRipple > 0.44) {
-            cat = 'sand_06_wind_ripples';
-            softFade = Math.max(0, Math.min(1, (wRipple - 0.44) / 0.22));
-          } else if (wGolden > 0.50) {
-            cat = 'sand_03_warm_golden';
-          } else if (wCoarse > 0.50) {
-            cat = 'sand_02_coarse_grain';
-          }
-
-          if (softFade !== null && softFade < 0.99) {
-            const baseCol = sampleSand(
-              wGolden > 0.42 ? 'sand_03_warm_golden' : 'sand_01_fine_natural',
-              x,
-              gy
-            );
-            const ridgeCol = sampleSand(cat, x, gy);
-            // Smoothly fade ripple/accumulation crest height into flat sand (3-step pixel-art ramp)
-            const q = softFade < 0.33 ? 0.33 : softFade < 0.67 ? 0.67 : 1.0;
-            col = {
-              r: Math.round(baseCol.r * (1 - q) + ridgeCol.r * q),
-              g: Math.round(baseCol.g * (1 - q) + ridgeCol.g * q),
-              b: Math.round(baseCol.b * (1 - q) + ridgeCol.b * q),
-            };
+            col = sampleSand(pCat, x, gy);
+          } else if (wDrift > 0.40 || wRipple > 0.40) {
+            const useDrift = wDrift > wRipple + 0.04;
+            const wActive = useDrift ? wDrift : wRipple;
+            const ridgeCol = sampleSand(useDrift ? 'sand_07_accumulations' : 'sand_06_wind_ripples', x, gy);
+            // Wide gentle 4-step eolian ridge fade-out so wind patterns whisper softly into flat sand!
+            const fade = Math.max(0, Math.min(1, (wActive - 0.40) / 0.36));
+            const q = fade < 0.25 ? 0.28 : fade < 0.52 ? 0.56 : fade < 0.78 ? 0.80 : 1.0;
+            col =
+              q >= 0.99
+                ? ridgeCol
+                : {
+                    r: Math.round(baseSand.r * (1 - q) + ridgeCol.r * q),
+                    g: Math.round(baseSand.g * (1 - q) + ridgeCol.g * q),
+                    b: Math.round(baseSand.b * (1 - q) + ridgeCol.b * q),
+                  };
           } else {
-            col = sampleSand(cat, x, gy);
+            col = baseSand;
           }
         } else {
           // ZONE E COASTAL VEGETATION BELT -> ZONE F INLAND GATEWAY (100% ZERO-SEAM ORGANIC ECOTONE!)
