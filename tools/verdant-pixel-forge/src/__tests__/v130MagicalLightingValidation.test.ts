@@ -247,4 +247,96 @@ describe('VERDANT SIGNAL V13.0 — Magical World Lighting System, GL Compatibili
     expect(protoGd).toContain('_mount_magical_world_lighting');
     expect(protoGd).toContain('get_unified_world_mood_preset');
   });
+
+  it('6. Godot 4.7.2 GDScript compile & indentation regression guard across all active game/**/*.gd scripts', () => {
+    const lightingGd = fs.readFileSync(path.join(GAME_ROOT, 'systems/magical_world_lighting.gd'), 'utf8');
+    // Godot 4.7.2 gdscript_analyzer.cpp rejects `const X: PackedInt32Array = PackedInt32Array([...])`
+    // because ArrayNode is not marked is_constant and make_call_reduced_value only handles Array/Dictionary.
+    expect(lightingGd).toContain('const MOTE_COUNTS: PackedInt32Array = [14, 34, 64]');
+    expect(lightingGd).not.toMatch(/^const\s+MOTE_COUNTS.*PackedInt32Array\s*\(/m);
+    expect(lightingGd).toContain('Image.create_empty(lw, lh, false, Image.FORMAT_RGBA8)');
+    expect(lightingGd).not.toContain('Image.create(');
+
+    // VerdantLivingForest.step_living_ecosystem() must preserve _legacy_sunbeam_scale on every tick
+    const forestGd = fs.readFileSync(path.join(GAME_ROOT, 'world/living_forest/verdant_living_forest.gd'), 'utf8');
+    expect(forestGd).toContain('beam_mod.a = base_beam_alpha * _legacy_sunbeam_scale * cloud_drift');
+
+    // Collect every active (non-.gdignore) .gd file under game/
+    const activeGdFiles: string[] = [];
+    const walk = (dir: string): void => {
+      if (dir !== GAME_ROOT && fs.existsSync(path.join(dir, '.gdignore'))) return;
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.isFile() && entry.name.endsWith('.gd')) activeGdFiles.push(full);
+      }
+    };
+    walk(GAME_ROOT);
+    expect(activeGdFiles.length).toBeGreaterThanOrEqual(25);
+
+    for (const filePath of activeGdFiles) {
+      const rel = path.relative(REPO_ROOT, filePath);
+      const rawBuf = fs.readFileSync(filePath);
+      // No UTF-8 BOM or CR/CRLF
+      expect(rawBuf.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])), `UTF-8 BOM in ${rel}`).toBe(false);
+      expect(rawBuf.includes(0x0d), `CR/CRLF line ending in ${rel}`).toBe(false);
+
+      const src = rawBuf.toString('utf8');
+      // No Git merge conflict markers
+      expect(src, `Merge-conflict marker in ${rel}`).not.toMatch(/^(<{7}|={7}|>{7})/m);
+
+      const lines = src.split('\n');
+      let bracketDepth = 0;
+      let inFunc = false;
+      let prevIndent = 0;
+      let prevCode = '';
+
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i]!;
+        const lineno = i + 1;
+
+        // No non-constant Packed*Array([...]) constructor in `const` declarations
+        if (/^\s*const\b/.test(raw)) {
+          const rhs = raw.includes('=') ? raw.slice(raw.indexOf('=') + 1) : '';
+          expect(rhs, `Non-constant Packed*Array() constructor in const at ${rel}:${lineno}`).not.toMatch(
+            /Packed\w+Array\s*\(/
+          );
+        }
+
+        // Strict tab-only indentation (no space-indents or mixed tab/space indents)
+        const leadMatch = raw.match(/^([ \t]+)/);
+        if (leadMatch) {
+          expect(leadMatch[1]!.includes(' '), `Space/mixed leading indent at ${rel}:${lineno}`).toBe(false);
+        }
+
+        // Strip strings & comments for structural class-body indent check
+        const stripped = raw.replace(/"(?:\\.|[^"\\])*"/g, '""').replace(/'(?:\\.|[^'\\])*'/g, "''");
+        const code = stripped.split('#')[0]!.trimEnd();
+        if (!code.trim()) continue;
+
+        const wasMultiline = bracketDepth > 0;
+        const indent = leadMatch ? leadMatch[1]!.length : 0;
+
+        if (!wasMultiline) {
+          if (indent === 0) {
+            inFunc = /^(?:static\s+)?func\b|^class\b/.test(code);
+          } else {
+            expect(inFunc, `Unexpected class-body indent at ${rel}:${lineno}`).toBe(true);
+            if (indent > prevIndent) {
+              expect(prevCode.endsWith(':'), `Unexpected indent increase at ${rel}:${lineno} after "${prevCode}"`).toBe(
+                true
+              );
+            }
+          }
+          prevIndent = indent;
+        }
+        prevCode = code;
+
+        for (const ch of code) {
+          if (ch === '(' || ch === '[' || ch === '{') bracketDepth++;
+          else if (ch === ')' || ch === ']' || ch === '}') bracketDepth = Math.max(0, bracketDepth - 1);
+        }
+      }
+    }
+  });
 });

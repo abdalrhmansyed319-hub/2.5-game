@@ -72,7 +72,7 @@ var _prototype_instance: Node = null
 
 
 func _ready() -> void:
-	print("[SMOKE] === VERDANT SIGNAL Production V12.0 Godot 4.7.2 Headless Smoke Runner ===")
+	print("[SMOKE] === VERDANT SIGNAL Production V13.0 Godot 4.7.2 Headless Smoke Runner ===")
 	_check_autoloads_and_inputs()
 	_check_scripts_and_scenes()
 	_check_assets_and_tileset()
@@ -388,6 +388,13 @@ func _finish_smoke_run() -> void:
 			for m_idx: int in range(3):
 				vlf2.apply_lighting_mood(m_idx)
 			vlf2.apply_lighting_mood(0)
+			vlf2.set_legacy_sunbeams_scale(0.18)
+			vlf2.step_living_ecosystem(0.016, player_ctrl, false)
+			var sunbeams_node: Node = vlf2.get_node_or_null("AtmosphericLightingLayer/SunbeamsOverlay")
+			if sunbeams_node is Sprite2D:
+				var sb_alpha: float = (sunbeams_node as Sprite2D).modulate.a
+				if sb_alpha > 0.25:
+					_record_fail("VerdantLivingForest reset legacy sunbeam alpha after step_living_ecosystem: %.3f" % sb_alpha)
 			vlf2.trigger_wind_gust(2.0)
 			var scan_hits: PackedStringArray = vlf2.scan_ecological_sites(Vector2(1694.0, 466.0), 112.0)
 			if scan_hits.is_empty():
@@ -449,6 +456,8 @@ func _verify_v130_lighting_showcase() -> void:
 		lighting.set_quality_preset(MagicalWorldLighting.QualityPreset.HIGH)
 		var high_shafts: int = lighting.get_active_shaft_count()
 		var high_motes: int = lighting.get_active_mote_count()
+		if low_motes != 14 or med_motes != 34 or high_motes != 64:
+			_record_fail("V13.0 mote counts mismatch expected (14/34/64): got (%d/%d/%d)" % [low_motes, med_motes, high_motes])
 		if not (low_shafts <= med_shafts and med_shafts <= high_shafts and low_motes < med_motes and med_motes < high_motes):
 			_record_fail("V13.0 quality scaling non-monotonic: shafts=(%d,%d,%d) motes=(%d,%d,%d)" % [
 				low_shafts, med_shafts, high_shafts, low_motes, med_motes, high_motes

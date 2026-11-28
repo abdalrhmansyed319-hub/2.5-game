@@ -27,7 +27,7 @@ const QUALITY_NAMES: PackedStringArray = [
 	"High (Rich Atmosphere)",
 ]
 
-const MOTE_COUNTS: PackedInt32Array = PackedInt32Array([14, 34, 64])
+const MOTE_COUNTS: PackedInt32Array = [14, 34, 64]
 
 const SHADER_CANOPY_SHADE: Shader = preload("res://shaders/magical_canopy_shade.gdshader")
 const SHADER_SUN_GLOW_DEPTH: Shader = preload("res://shaders/magical_sun_glow_and_depth.gdshader")
@@ -135,7 +135,7 @@ static func build_unified_world_lightmap(world_size: Vector2 = Vector2(2304.0, 2
 	# for the continuous 2304x2880 Living Forest (y=0..1536) + Broken Shore (y=1344..2880) world.
 	var lw: int = 288
 	var lh: int = 360
-	var img: Image = Image.create(lw, lh, false, Image.FORMAT_RGBA8)
+	var img: Image = Image.create_empty(lw, lh, false, Image.FORMAT_RGBA8)
 
 	# Sunlit clearings inside Living Forest + open sunlit Broken Shore beach & coves
 	var forest_clearings: Array[Vector4] = [

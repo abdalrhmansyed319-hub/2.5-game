@@ -404,7 +404,7 @@ func step_living_ecosystem(delta: float, player: PlayerController, apply_player_
 	var cloud_drift: float = 0.82 + 0.18 * sin(_time_sec * 0.28)
 	var base_beam_alpha: float = MOOD_BEAM_COLORS[_mood_idx].a
 	var beam_mod: Color = _sunbeams_sprite.modulate
-	beam_mod.a = base_beam_alpha * cloud_drift
+	beam_mod.a = base_beam_alpha * _legacy_sunbeam_scale * cloud_drift
 	_sunbeams_sprite.modulate = beam_mod
 
 	var base_bio: float = 0.62 if _mood_idx == 0 else (0.78 if _mood_idx == 1 else 1.0)
