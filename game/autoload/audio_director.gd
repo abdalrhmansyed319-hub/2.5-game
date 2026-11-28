@@ -284,7 +284,7 @@ func _init_living_world_audio() -> void:
 func _load_stream(res_path: String) -> AudioStream:
 	if not ResourceLoader.exists(res_path):
 		return null
-	var res: Resource = load(res_path)
+	var res: Resource = ResourceLoader.load(res_path)
 	if res is AudioStream:
 		return res as AudioStream
 	return null
@@ -298,7 +298,9 @@ func _load_looping_wav(res_path: String) -> AudioStream:
 			var wav: AudioStreamWAV = dup as AudioStreamWAV
 			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
 			wav.loop_begin = 0
-			# 16-bit mono PCM -> sample count = byte length / 2
-			wav.loop_end = maxi(0, int(floor(float(wav.data.size()) * 0.5)))
+			var bytes_per_sample: int = 2 if wav.format == AudioStreamWAV.FORMAT_16_BITS else 1
+			var channels: int = 2 if wav.stereo else 1
+			var frame_bytes: float = float(maxi(1, bytes_per_sample * channels))
+			wav.loop_end = maxi(0, int(floor(float(wav.data.size()) / frame_bytes)))
 			return wav
 	return stream

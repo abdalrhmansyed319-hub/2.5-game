@@ -28,7 +28,7 @@ const UNIFIED_CAM_LIMIT_BOTTOM: int = 2860
 
 const DEFAULT_SPAWN_POS: Vector2 = Vector2(748.0, 2288.0)
 
-const GRASS_POOL_SIZE: int = 144
+const GRASS_POOL_SIZE: int = 320
 const FOOTPRINT_POOL_SIZE: int = 32
 const FOOTSTEP_BEND_DURATION: float = 0.48
 const FOOTSTEP_BEND_RELEASE: float = 0.14
@@ -118,6 +118,8 @@ var _tuft_phase: PackedFloat32Array = PackedFloat32Array()
 var _tuft_sens: PackedFloat32Array = PackedFloat32Array()
 var _tuft_bend_timer: PackedFloat32Array = PackedFloat32Array()
 var _tuft_bend_side: PackedInt32Array = PackedInt32Array()
+var _tuft_slot: PackedInt32Array = PackedInt32Array()
+var _free_tuft_slots: Array[int] = []
 var _active_bend_indices: Array[int] = []
 var _tuft_pool: Array[Sprite2D] = []
 
@@ -391,7 +393,7 @@ func get_region_display_name(world_pos: Vector2) -> String:
 func scan_coastal_sites(world_pos: Vector2, scan_radius: float) -> PackedStringArray:
 	var hits: PackedStringArray = PackedStringArray()
 	for site: Dictionary in _scan_sites:
-		var interior_only: bool = bool(site.get("interiorOnly", false))
+		var interior_only: bool = _dict_bool(site, "interiorOnly", false)
 		if interior_only and not _in_meridian_interior:
 			continue
 		var sx: float = _dict_float(site, "x", 0.0)
@@ -410,7 +412,7 @@ func sample_nearest_coastal_feature(world_pos: Vector2) -> String:
 	var best_name: String = ""
 	var best_dist: float = 128.0
 	for site: Dictionary in _scan_sites:
-		var interior_only: bool = bool(site.get("interiorOnly", false))
+		var interior_only: bool = _dict_bool(site, "interiorOnly", false)
 		if interior_only and not _in_meridian_interior:
 			continue
 		var sx: float = _dict_float(site, "x", 0.0)
@@ -471,37 +473,25 @@ func _load_and_build_broken_shore() -> void:
 	if not (parsed is Dictionary):
 		push_error("Invalid JSON in " + ECOSYSTEM_DATA_PATH)
 		return
-	var data: Dictionary = parsed as Dictionary
+	var data: Dictionary = parsed
 
 	_shoreline_step = _dict_float(data, "shoreline_step_px", 32.0)
 	var samples_v: Variant = data.get("shoreline_y_samples", [])
 	if samples_v is Array:
-		for sv: Variant in (samples_v as Array):
-			_shoreline_samples.append(float(sv))
+		var samples_arr: Array = samples_v
+		for sv: Variant in samples_arr:
+			_shoreline_samples.append(_var_float(sv, 2408.0))
 
-	var tp_v: Variant = data.get("tidepools", [])
-	if tp_v is Array:
-		for item: Variant in (tp_v as Array):
-			if item is Dictionary:
-				_tidepools.append(item as Dictionary)
-
-	var scan_v: Variant = data.get("scan_sites", [])
-	if scan_v is Array:
-		for item: Variant in (scan_v as Array):
-			if item is Dictionary:
-				_scan_sites.append(item as Dictionary)
-
-	var v100_scan_v: Variant = data.get("v100_ecological_sites", [])
-	if v100_scan_v is Array:
-		for item: Variant in (v100_scan_v as Array):
-			if item is Dictionary:
-				_scan_sites.append(item as Dictionary)
+	_append_dict_list(_tidepools, data.get("tidepools", []))
+	_append_dict_list(_scan_sites, data.get("scan_sites", []))
+	_append_dict_list(_scan_sites, data.get("v100_ecological_sites", []))
 
 	var warp_v: Variant = data.get("warp_zones", [])
 	if warp_v is Array:
-		for item: Variant in (warp_v as Array):
+		var warp_arr: Array = warp_v
+		for item: Variant in warp_arr:
 			if item is Dictionary:
-				var d: Dictionary = item as Dictionary
+				var d: Dictionary = item
 				_warp_zones.append({
 					"name": _dict_str(d, "name", "Coastal Zone"),
 					"pos": Vector2(_dict_float(d, "x", 748.0), _dict_float(d, "y", 2288.0)),
@@ -517,6 +507,16 @@ func _load_and_build_broken_shore() -> void:
 	_build_tuft_pool(data.get("tufts", []))
 	_build_coastal_fauna(data.get("fauna", []))
 	_debug_drawer.queue_redraw()
+
+
+func _append_dict_list(target: Array[Dictionary], raw_v: Variant) -> void:
+	if not (raw_v is Array):
+		return
+	var arr: Array = raw_v
+	for item: Variant in arr:
+		if item is Dictionary:
+			var d: Dictionary = item
+			target.append(d)
 
 
 func _build_deep_water_barrier() -> void:
@@ -549,7 +549,7 @@ func _build_shoreline_surf_ribbons() -> void:
 		sp.texture = TEX_SURF_FOAM
 		sp.hframes = 8
 		sp.vframes = 2
-		sp.frame_coords = Vector2i(int(floor(float(gx) / 52.0)) % 8, 0) # Row 0 ONLY: lacy shoreline surf wash!
+		sp.frame_coords = Vector2i(posmod(int(floor(float(gx) / 52.0)), 8), 0) # Row 0 ONLY: lacy shoreline surf wash!
 		sp.position = Vector2(float(gx), sy + 4.0)
 		_surf_layer.add_child(sp)
 		_surf_sprites.append(sp)
@@ -559,10 +559,11 @@ func _build_shoreline_surf_ribbons() -> void:
 func _build_amber_kelp(kelp_raw: Variant) -> void:
 	if not (kelp_raw is Array):
 		return
-	for item: Variant in (kelp_raw as Array):
+	var kelp_arr: Array = kelp_raw
+	for item: Variant in kelp_arr:
 		if not (item is Dictionary):
 			continue
-		var d: Dictionary = item as Dictionary
+		var d: Dictionary = item
 		var sp := Sprite2D.new()
 		sp.texture = TEX_AMBER_KELP
 		sp.hframes = 4
@@ -576,10 +577,11 @@ func _build_amber_kelp(kelp_raw: Variant) -> void:
 func _build_props_and_interior(props_raw: Variant) -> void:
 	if not (props_raw is Array):
 		return
-	for item: Variant in (props_raw as Array):
+	var props_arr: Array = props_raw
+	for item: Variant in props_arr:
 		if not (item is Dictionary):
 			continue
-		var d: Dictionary = item as Dictionary
+		var d: Dictionary = item
 		var pid: String = _dict_str(d, "id", "prop")
 		var skey: String = _dict_str(d, "spriteKey", "")
 		var flip_h: bool = skey.ends_with("_flip")
@@ -592,7 +594,10 @@ func _build_props_and_interior(props_raw: Variant) -> void:
 		var off_y: float = _dict_float(d, "offsetY", 0.0)
 		var layer_str: String = _dict_str(d, "layer", "ysort")
 		var colliders_v: Variant = d.get("colliders", [])
-		var has_colliders: bool = (colliders_v is Array) and not (colliders_v as Array).is_empty()
+		var colliders_arr: Array = []
+		if colliders_v is Array:
+			colliders_arr = colliders_v
+		var has_colliders: bool = not colliders_arr.is_empty()
 
 		var sp := Sprite2D.new()
 		sp.name = "Sprite2D"
@@ -616,7 +621,7 @@ func _build_props_and_interior(props_raw: Variant) -> void:
 			sp.name = pid
 			sp.position = pos
 			_ocean_props_layer.add_child(sp)
-			if bool(d.get("waveBreakCollar", false)):
+			if _dict_bool(d, "waveBreakCollar", false):
 				var collar := Sprite2D.new()
 				collar.texture = TEX_SURF_FOAM
 				collar.hframes = 8
@@ -633,23 +638,15 @@ func _build_props_and_interior(props_raw: Variant) -> void:
 			body.collision_layer = 1
 			body.collision_mask = 0
 			body.add_child(sp)
-			for cv: Variant in (colliders_v as Array):
+			for cv: Variant in colliders_arr:
 				if not (cv is Dictionary):
 					continue
-				var cd: Dictionary = cv as Dictionary
-				var pts_v: Variant = cd.get("points", [])
-				if not (pts_v is Array):
-					continue
-				var local_poly := PackedVector2Array()
-				var world_poly := PackedVector2Array()
-				for pv: Variant in (pts_v as Array):
-					if pv is Array:
-						var pa: Array = pv as Array
-						if pa.size() >= 2:
-							var lp := Vector2(_var_float(pa[0]), _var_float(pa[1]))
-							local_poly.append(lp)
-							world_poly.append(pos + lp)
+				var cd: Dictionary = cv
+				var local_poly: PackedVector2Array = _extract_point_list(cd.get("points", []))
 				if local_poly.size() >= 3:
+					var world_poly := PackedVector2Array()
+					for lp: Vector2 in local_poly:
+						world_poly.append(pos + lp)
 					var cp := CollisionPolygon2D.new()
 					cp.name = _dict_str(cd, "name", "Col")
 					cp.polygon = local_poly
@@ -693,7 +690,7 @@ func _build_props_and_interior(props_raw: Variant) -> void:
 			_meridian_spark_sprite.position = Vector2(pos.x - 16.0, pos.y + 4.0)
 			_meridian_spark_sprite.offset = Vector2(0.0, -42.0)
 			_mounted_ysort.add_child(_meridian_spark_sprite)
-		elif pid == "meridian_rescue_beacon":
+		elif pid == "meridian_rescue_beacon_waking" or base_key == "meridian_rescue_beacon":
 			_beacon_blink_sprite = Sprite2D.new()
 			_beacon_blink_sprite.name = "RescueBeaconStrobe"
 			_beacon_blink_sprite.texture = TEX_COASTAL_FX
@@ -708,26 +705,19 @@ func _build_props_and_interior(props_raw: Variant) -> void:
 func _build_walkable_zones(zones_raw: Variant) -> void:
 	if not (zones_raw is Array):
 		return
-	for item: Variant in (zones_raw as Array):
+	var zones_arr: Array = zones_raw
+	for item: Variant in zones_arr:
 		if not (item is Dictionary):
 			continue
-		var d: Dictionary = item as Dictionary
+		var d: Dictionary = item
 		var role: String = _dict_str(d, "role", "")
 		var pos := Vector2(_dict_float(d, "x", 0.0), _dict_float(d, "y", 0.0))
-		var pts_v: Variant = d.get("points", [])
-		if not (pts_v is Array):
-			continue
-		var local_poly := PackedVector2Array()
-		var world_poly := PackedVector2Array()
-		for pv: Variant in (pts_v as Array):
-			if pv is Array:
-				var pa: Array = pv as Array
-				if pa.size() >= 2:
-					var lp := Vector2(_var_float(pa[0]), _var_float(pa[1]))
-					local_poly.append(lp)
-					world_poly.append(pos + lp)
+		var local_poly: PackedVector2Array = _extract_point_list(d.get("points", []))
 		if local_poly.size() < 3:
 			continue
+		var world_poly := PackedVector2Array()
+		for lp: Vector2 in local_poly:
+			world_poly.append(pos + lp)
 		var area := Area2D.new()
 		area.name = _dict_str(d, "id", "Zone")
 		area.position = pos
@@ -747,18 +737,21 @@ func _build_walkable_zones(zones_raw: Variant) -> void:
 
 func _build_tuft_pool(tufts_raw: Variant) -> void:
 	if tufts_raw is Array:
-		for item: Variant in (tufts_raw as Array):
+		var tufts_arr: Array = tufts_raw
+		for item: Variant in tufts_arr:
 			if not (item is Dictionary):
 				continue
-			var d: Dictionary = item as Dictionary
-			_tuft_x.append(_dict_float(d, "x", 0.0))
-			_tuft_y.append(_dict_float(d, "y", 0.0))
+			var d: Dictionary = item
+			_tuft_x.append(roundf(_dict_float(d, "x", 0.0)))
+			_tuft_y.append(roundf(_dict_float(d, "y", 0.0)))
 			_tuft_row.append(clampi(_dict_int(d, "row", 0), 0, 7))
 			_tuft_phase.append(_dict_float(d, "phase", 0.0))
 			_tuft_sens.append(_dict_float(d, "sens", 1.0))
 			_tuft_bend_timer.append(0.0)
 			_tuft_bend_side.append(0)
+			_tuft_slot.append(-1)
 
+	_free_tuft_slots.clear()
 	for i: int in range(GRASS_POOL_SIZE):
 		var sp := Sprite2D.new()
 		sp.name = "CoastalTuftPool_%03d" % i
@@ -767,21 +760,27 @@ func _build_tuft_pool(tufts_raw: Variant) -> void:
 		sp.vframes = 8
 		sp.offset = Vector2(0.0, -9.0)
 		sp.visible = false
+		# Stationary world-anchored grass tufts must never physics-interpolate across recycled slots!
+		sp.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		_mounted_ysort.add_child(sp)
 		_tuft_pool.append(sp)
+		_free_tuft_slots.append(GRASS_POOL_SIZE - 1 - i)
 
 
 func _build_coastal_fauna(fauna_raw: Variant) -> void:
 	if not (fauna_raw is Array):
 		return
-	for item: Variant in (fauna_raw as Array):
+	var fauna_arr: Array = fauna_raw
+	for item: Variant in fauna_arr:
 		if not (item is Dictionary):
 			continue
-		var d: Dictionary = item as Dictionary
+		var d: Dictionary = item
 		var kind: int = _dict_int(d, "kind", 0)
+		var sx: float = _dict_float(d, "x", 780.0)
+		var sy: float = _dict_float(d, "y", 2300.0)
 		var meta: Dictionary = {
-			"x": _dict_float(d, "x", 780.0),
-			"y": _dict_float(d, "y", 2300.0),
+			"x": sx,
+			"y": sy,
 			"rx": _dict_float(d, "rx", 64.0),
 			"ry": _dict_float(d, "ry", 24.0),
 			"speed": _dict_float(d, "speed", 0.5),
@@ -794,6 +793,8 @@ func _build_coastal_fauna(fauna_raw: Variant) -> void:
 			msp.hframes = 4
 			msp.vframes = 2
 			msp.frame_coords = Vector2i(0, clampi(_dict_int(d, "variant", 0), 0, 1))
+			msp.position = Vector2(sx, sy - 20.0)
+			msp.reset_physics_interpolation()
 			_moth_layer.add_child(msp)
 			_moth_nodes.append(msp)
 			_moth_meta.append(meta)
@@ -804,11 +805,15 @@ func _build_coastal_fauna(fauna_raw: Variant) -> void:
 		sp.vframes = 2
 		sp.frame_coords = Vector2i(0, clampi(kind, 0, 1))
 		if kind == 0:
+			sp.position = Vector2(sx, sy - 52.0)
+			sp.reset_physics_interpolation()
 			_glider_layer.add_child(sp)
 			_glider_nodes.append(sp)
 			_glider_meta.append(meta)
 		else:
+			sp.position = Vector2(sx, sy)
 			sp.offset = Vector2(0.0, -6.0)
+			sp.reset_physics_interpolation()
 			_mounted_ysort.add_child(sp)
 			_crab_nodes.append(sp)
 			_crab_meta.append(meta)
@@ -822,6 +827,7 @@ func _init_footprint_pool() -> void:
 		sp.hframes = 4
 		sp.vframes = 3
 		sp.visible = false
+		sp.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		_footprint_layer.add_child(sp)
 		_decal_pool.append(sp)
 		_decal_life.append(0.0)
@@ -862,14 +868,14 @@ func _spawn_v110_mystery_traces() -> void:
 func _update_ocean_surf_and_kelp(player_pos: Vector2) -> void:
 	var surf_rate: float = 3.2 + _current_gust_strength * 1.4
 	for i: int in range(_surf_sprites.size()):
-		var f: int = int(floor(_time_sec * surf_rate + _surf_phases[i])) % 8
+		var f: int = posmod(int(floor(_time_sec * surf_rate + _surf_phases[i])), 8)
 		_surf_sprites[i].frame_coords = Vector2i(f, 0)
 	for i: int in range(_break_sprites.size()):
-		var f: int = int(floor(_time_sec * (surf_rate * 0.9) + _break_phases[i])) % 8
+		var f: int = posmod(int(floor(_time_sec * (surf_rate * 0.9) + _break_phases[i])), 8)
 		_break_sprites[i].frame_coords = Vector2i(f, 1)
 	for i: int in range(_kelp_sprites.size()):
 		var kp: Sprite2D = _kelp_sprites[i]
-		var f: int = int(floor(_time_sec * 2.4 + _kelp_phases[i])) % 4
+		var f: int = posmod(int(floor(_time_sec * 2.4 + _kelp_phases[i])), 4)
 		kp.frame_coords = Vector2i(f, 0)
 		# V11.0: Amber Tide-Kelp bladders glow gently warmer when Mara wades close or scans nearby!
 		var d_sq: float = kp.position.distance_squared_to(player_pos)
@@ -957,7 +963,20 @@ func _update_coastal_tufts(delta: float, player: PlayerController) -> void:
 	var min_y: float = cpos.y - 224.0
 	var max_y: float = cpos.y + 224.0
 
-	var used: int = 0
+	# Pass 1: Release pool slots of tufts that scrolled outside the camera frustum first.
+	for i: int in range(n):
+		var slot: int = _tuft_slot[i]
+		if slot < 0:
+			continue
+		var tx: float = _tuft_x[i]
+		var ty: float = _tuft_y[i]
+		if tx < min_x or tx > max_x or ty < min_y or ty > max_y:
+			_tuft_pool[slot].visible = false
+			_free_tuft_slots.append(slot)
+			_tuft_slot[i] = -1
+
+	# Pass 2: Animate visible tufts with persistent stable slot ownership (zero teleporting/Y-sort flicker).
+	var visible_count: int = 0
 	for i: int in range(n):
 		var tx: float = _tuft_x[i]
 		var ty: float = _tuft_y[i]
@@ -973,40 +992,55 @@ func _update_coastal_tufts(delta: float, player: PlayerController) -> void:
 				_tuft_bend_timer[i] = FOOTSTEP_BEND_DURATION
 				_tuft_bend_side[i] = -1 if dx < 0.0 else 1
 
-		if used >= GRASS_POOL_SIZE:
-			continue
+		var slot: int = _tuft_slot[i]
+		if slot < 0:
+			if _free_tuft_slots.is_empty():
+				continue
+			var last_free: int = _free_tuft_slots.size() - 1
+			slot = _free_tuft_slots[last_free]
+			_free_tuft_slots.remove_at(last_free)
+			_tuft_slot[i] = slot
+			var acquired: Sprite2D = _tuft_pool[slot]
+			acquired.position = Vector2(tx, ty)
+			acquired.reset_physics_interpolation()
+			acquired.visible = true
 
-		var sp: Sprite2D = _tuft_pool[used]
-		used += 1
-		sp.visible = true
-		sp.position = Vector2(tx, ty)
+		visible_count += 1
+		var sp: Sprite2D = _tuft_pool[slot]
 
-		var col_idx: int = 1
+		# True coastal_grass_tufts_24x24_6x8.png columns:
+		# 0=upright, 1=gentle right, 2=strong gust right, 3=gentle left recoil,
+		# 4=footstep flattened left, 5=footstep flattened right.
+		var col_idx: int = 0
 		var bend_rem: float = _tuft_bend_timer[i]
 		if bend_rem > FOOTSTEP_BEND_RELEASE:
-			col_idx = 0 if _tuft_bend_side[i] < 0 else 5
+			col_idx = 4 if _tuft_bend_side[i] < 0 else 5
 		elif bend_rem > 0.0:
-			col_idx = 1 if _tuft_bend_side[i] < 0 else 4
+			col_idx = 3 if _tuft_bend_side[i] < 0 else 1
 		else:
-			var wave: float = sin(_time_sec * (2.1 + _current_gust_strength * 1.3) + tx * 0.018 + ty * 0.012 + _tuft_phase[i])
-			var gust_bias: float = _current_gust_strength * 1.45 * _tuft_sens[i]
-			var sway: float = wave * _tuft_sens[i] + gust_bias
-			if sway < -0.55:
-				col_idx = 0
-			elif sway < 0.25:
-				col_idx = 1
-			elif sway < 0.85:
+			var travel: float = sin(
+				_time_sec * (1.65 + _current_gust_strength * 1.15)
+				- tx * 0.013
+				+ ty * 0.0045
+			)
+			var local_w: float = (
+				0.20
+				+ travel * (0.48 + _current_gust_strength * 0.70)
+				+ _current_gust_strength * 0.52
+				+ sin(_time_sec * 1.35 + _tuft_phase[i]) * 0.26
+			) * _tuft_sens[i]
+			if local_w > 0.86:
 				col_idx = 2
-			elif sway < 1.35:
+			elif local_w > 0.24:
+				col_idx = 1
+			elif local_w < -0.26:
 				col_idx = 3
 			else:
-				col_idx = 4
+				col_idx = 0
 
 		sp.frame_coords = Vector2i(col_idx, _tuft_row[i])
 
-	for j: int in range(used, GRASS_POOL_SIZE):
-		_tuft_pool[j].visible = false
-	_visible_tufts_drawn = used
+	_visible_tufts_drawn = visible_count
 
 
 func _update_coastal_fauna(delta: float, player: PlayerController) -> void:
@@ -1030,10 +1064,10 @@ func _update_coastal_fauna(delta: float, player: PlayerController) -> void:
 			target = target.lerp(_glider_interest_pos + Vector2(0.0, -58.0), pull)
 		var sp: Sprite2D = _glider_nodes[i]
 		sp.flip_h = (-sin(ang) < 0.0)
-		sp.position = sp.position.lerp(target, minf(1.0, delta * 3.8)) if sp.position != Vector2.ZERO else target
+		sp.position = sp.position.lerp(target, minf(1.0, delta * 3.8))
 		# Glide quietly on down-breeze, flap naturally on climb!
 		var flap_rate: float = 2.6 if sin(ang * 1.5) > 0.2 else 5.8
-		sp.frame_coords = Vector2i(int(floor(_time_sec * flap_rate + float(i))) % 4, 0)
+		sp.frame_coords = Vector2i(posmod(int(floor(_time_sec * flap_rate + float(i))), 4), 0)
 
 	# 4 Mirror-Shell Crabs (fa_02) — respect Mara's crouch-stealth, scuttle sharply if sprinting!
 	for i: int in range(_crab_nodes.size()):
@@ -1058,7 +1092,7 @@ func _update_coastal_fauna(delta: float, player: PlayerController) -> void:
 		sp.position = pos
 		var moving_now: bool = scuttling or (cos(cyc * 2.0) > -0.35)
 		var anim_rate: float = 10.5 if scuttling else (6.0 if moving_now else 1.8)
-		sp.frame_coords = Vector2i(int(floor(_time_sec * anim_rate + float(i))) % 4, 1)
+		sp.frame_coords = Vector2i(posmod(int(floor(_time_sec * anim_rate + float(i))), 4), 1)
 
 	# 6 V10.0 Bioluminescent Coastal Spore-Moths — figure-8 fluttering + Acoustic Lens curiosity!
 	var twilight_glow_mul: float = 1.25 if _mood_idx == 2 else 1.0
@@ -1081,9 +1115,9 @@ func _update_coastal_fauna(delta: float, player: PlayerController) -> void:
 			if to_player.length_squared() < 25600.0: # 160 px
 				target += to_player * 0.28
 		var msp: Sprite2D = _moth_nodes[i]
-		msp.position = msp.position.lerp(target, minf(1.0, delta * 4.5)) if msp.position != Vector2.ZERO else target
+		msp.position = msp.position.lerp(target, minf(1.0, delta * 4.5))
 		msp.flip_h = cos(t) < 0.0
-		msp.frame_coords = Vector2i(int(floor(_time_sec * 8.5 + float(i) * 1.3)) % 4, row_v)
+		msp.frame_coords = Vector2i(posmod(int(floor(_time_sec * 8.5 + float(i) * 1.3)), 4), row_v)
 		var shimmer: float = 0.84 + 0.16 * sin(_time_sec * 4.2 + ph)
 		msp.modulate = Color(shimmer * twilight_glow_mul, shimmer * twilight_glow_mul, shimmer * twilight_glow_mul, 0.94)
 
@@ -1125,7 +1159,8 @@ func _update_footprints_and_splashes(delta: float, player: PlayerController) -> 
 	var side_off := Vector2(-3.0 if _footprint_side == 0 else 3.0, 1.0)
 
 	if surf == "shallow_water":
-		decal.position = ppos + side_off
+		decal.position = Vector2(roundf(ppos.x + side_off.x), roundf(ppos.y + side_off.y))
+		decal.reset_physics_interpolation()
 		decal.frame_coords = Vector2i(0, 1)
 		decal.modulate = Color(1.0, 1.0, 1.0, 0.92)
 		decal.visible = true
@@ -1133,7 +1168,8 @@ func _update_footprints_and_splashes(delta: float, player: PlayerController) -> 
 		_decal_max_life[idx] = 0.42
 		_decal_life[idx] = 0.42
 	elif surf == "dry_sand" or surf == "damp_sand" or surf == "wet_sand":
-		decal.position = ppos + side_off
+		decal.position = Vector2(roundf(ppos.x + side_off.x), roundf(ppos.y + side_off.y))
+		decal.reset_physics_interpolation()
 		var col: int = 0 if surf == "dry_sand" else (1 if surf == "damp_sand" else 2)
 		decal.frame_coords = Vector2i(col, 0)
 		decal.modulate = Color(1.0, 1.0, 1.0, 0.72)
@@ -1165,10 +1201,9 @@ func _on_debug_draw() -> void:
 	if not _debug_collision:
 		return
 	for item: Dictionary in _solid_poly_cache:
-		var pts_v: Variant = item.get("pts", PackedVector2Array())
-		if not (pts_v is PackedVector2Array):
+		var pts: PackedVector2Array = _dict_packed_vec2(item, "pts")
+		if pts.size() < 3:
 			continue
-		var pts: PackedVector2Array = pts_v as PackedVector2Array
 		var role: String = _dict_str(item, "role", "solid_rock")
 		var c: Color = (
 			Color(0.22, 0.68, 1.0, 0.36) if role == "deep_water"
@@ -1176,26 +1211,32 @@ func _on_debug_draw() -> void:
 			else Color(1.0, 0.28, 0.35, 0.36)
 		)
 		_debug_drawer.draw_colored_polygon(pts, c)
-		_debug_drawer.draw_polyline(pts, Color(c.r, c.g, c.b, 0.92), 1.5, false)
+		var closed: PackedVector2Array = pts.duplicate()
+		closed.append(pts[0])
+		_debug_drawer.draw_polyline(closed, Color(c.r, c.g, c.b, 0.92), 1.5, false)
 
 	for item: Dictionary in _area_poly_cache:
-		var pts_v: Variant = item.get("pts", PackedVector2Array())
-		if not (pts_v is PackedVector2Array):
+		var pts: PackedVector2Array = _dict_packed_vec2(item, "pts")
+		if pts.size() < 3:
 			continue
-		var pts: PackedVector2Array = pts_v as PackedVector2Array
 		var role: String = _dict_str(item, "role", "")
 		var c: Color = (
 			Color(0.32, 0.98, 0.92, 0.34) if role == "meridian_interior"
 			else Color(0.95, 0.85, 0.28, 0.26)
 		)
 		_debug_drawer.draw_colored_polygon(pts, c)
-		_debug_drawer.draw_polyline(pts, Color(c.r, c.g, c.b, 0.9), 1.5, false)
+		var closed: PackedVector2Array = pts.duplicate()
+		closed.append(pts[0])
+		_debug_drawer.draw_polyline(closed, Color(c.r, c.g, c.b, 0.9), 1.5, false)
 
 
 func _load_sprite_tex(key: String) -> Texture2D:
 	if _tex_cache.has(key):
 		var cached: Variant = _tex_cache[key]
-		return cached as Texture2D if cached is Texture2D else null
+		if cached is Texture2D:
+			var tex_c: Texture2D = cached
+			return tex_c
+		return null
 	var p: String = _dict_str(SPRITE_PATHS, key, "")
 	if p.is_empty() or not ResourceLoader.exists(p):
 		return null
@@ -1206,20 +1247,71 @@ func _load_sprite_tex(key: String) -> Texture2D:
 	return null
 
 
+func _extract_point_list(pts_v: Variant) -> PackedVector2Array:
+	var result := PackedVector2Array()
+	if not (pts_v is Array):
+		return result
+	var pts_arr: Array = pts_v
+	for pv: Variant in pts_arr:
+		if pv is Array:
+			var pair: Array = pv
+			var idx: int = 0
+			var px: float = 0.0
+			var py: float = 0.0
+			for coord_v: Variant in pair:
+				if idx == 0:
+					px = _var_float(coord_v, 0.0)
+				elif idx == 1:
+					py = _var_float(coord_v, 0.0)
+					break
+				idx += 1
+			if idx >= 1:
+				result.append(Vector2(px, py))
+	return result
+
+
 func _var_float(v: Variant, fallback: float = 0.0) -> float:
-	return float(v) if (v is float or v is int) else fallback
+	if v is float:
+		var f: float = v
+		return f
+	if v is int:
+		var iv: int = v
+		return float(iv)
+	return fallback
+
+
+func _dict_bool(d: Dictionary, key: String, fallback: bool) -> bool:
+	var v: Variant = d.get(key, fallback)
+	if v is bool:
+		var b: bool = v
+		return b
+	return fallback
 
 
 func _dict_float(d: Dictionary, key: String, fallback: float) -> float:
 	var v: Variant = d.get(key, fallback)
-	return float(v) if (v is float or v is int) else fallback
+	return _var_float(v, fallback)
 
 
 func _dict_int(d: Dictionary, key: String, fallback: int) -> int:
 	var v: Variant = d.get(key, fallback)
-	return int(v) if (v is int or v is float) else fallback
+	if v is int:
+		var iv: int = v
+		return iv
+	if v is float:
+		var f: float = v
+		return int(f)
+	return fallback
 
 
 func _dict_str(d: Dictionary, key: String, fallback: String) -> String:
 	var v: Variant = d.get(key, fallback)
 	return str(v) if v != null else fallback
+
+
+func _dict_packed_vec2(d: Dictionary, key: String) -> PackedVector2Array:
+	var v: Variant = d.get(key, PackedVector2Array())
+	if v is PackedVector2Array:
+		var pts: PackedVector2Array = v
+		return pts
+	return PackedVector2Array()

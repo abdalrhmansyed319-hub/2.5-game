@@ -43,6 +43,7 @@ func _ready() -> void:
 
 	_player.position = VerdantBrokenShore.DEFAULT_SPAWN_POS
 	_player.set_facing_row(PlayerController.DIR_RIGHT)
+	_player.reset_physics_interpolation()
 	_living_forest.bind_player(_player)
 
 	_player.acoustic_pulse_emitted.connect(_on_player_acoustic_pulse)
@@ -53,7 +54,7 @@ func _ready() -> void:
 	_world_streamer.update_around_world_pos(_player.global_position)
 	_apply_lighting_mood()
 	_broken_shore.step_broken_shore(0.016, _player)
-	_living_forest.step_living_ecosystem(0.016, _player)
+	_living_forest.step_living_ecosystem(0.016, _player, false)
 	_sync_unified_player_atmosphere(_player.global_position)
 
 	_current_region_name = _broken_shore.get_region_display_name(_player.global_position)
@@ -137,7 +138,7 @@ func _physics_process(delta: float) -> void:
 	_player.set_terrain_speed_multiplier(speed_mul)
 
 	_broken_shore.step_broken_shore(delta, _player)
-	_living_forest.step_living_ecosystem(delta, _player)
+	_living_forest.step_living_ecosystem(delta, _player, false)
 	_sync_unified_player_atmosphere(ppos)
 
 	if _region_cooldown > 0.0:
@@ -260,18 +261,16 @@ func _warp_to_zone(zone_idx: int) -> void:
 	var warp: Dictionary = _broken_shore.get_warp_point(zone_idx)
 	if warp.is_empty():
 		return
-	var pos_v: Variant = warp.get("pos", VerdantBrokenShore.DEFAULT_SPAWN_POS)
-	var dir_v: Variant = warp.get("dir", 2)
-	if pos_v is Vector2:
-		_player.position = pos_v as Vector2
-	if dir_v is int:
-		_player.set_facing_row(dir_v as int)
+	_player.position = _dict_vec2(warp, "pos", VerdantBrokenShore.DEFAULT_SPAWN_POS)
+	_player.set_facing_row(_dict_int(warp, "dir", 2))
+	_player.reset_physics_interpolation()
 	var cam: Camera2D = _player.get_camera()
 	if cam != null:
 		cam.reset_smoothing()
+		cam.reset_physics_interpolation()
 	_broken_shore.force_settle_interior_state(_player.global_position)
 	_broken_shore.step_broken_shore(0.016, _player)
-	_living_forest.step_living_ecosystem(0.016, _player)
+	_living_forest.step_living_ecosystem(0.016, _player, false)
 	_sync_unified_player_atmosphere(_player.global_position)
 	_region_cooldown = 0.0
 	_refresh_exploration_prompts(_player.global_position, _broken_shore.is_position_in_broken_shore(_player.global_position))
@@ -281,18 +280,16 @@ func _warp_to_forest_zone(forest_idx: int) -> void:
 	var warp: Dictionary = _living_forest.get_warp_point(forest_idx)
 	if warp.is_empty():
 		return
-	var pos_v: Variant = warp.get("pos", VerdantLivingForest.DEFAULT_SPAWN_POS)
-	var dir_v: Variant = warp.get("dir", 2)
-	if pos_v is Vector2:
-		_player.position = pos_v as Vector2
-	if dir_v is int:
-		_player.set_facing_row(dir_v as int)
+	_player.position = _dict_vec2(warp, "pos", VerdantLivingForest.DEFAULT_SPAWN_POS)
+	_player.set_facing_row(_dict_int(warp, "dir", 2))
+	_player.reset_physics_interpolation()
 	var cam: Camera2D = _player.get_camera()
 	if cam != null:
 		cam.reset_smoothing()
+		cam.reset_physics_interpolation()
 	_broken_shore.force_settle_interior_state(_player.global_position)
 	_broken_shore.step_broken_shore(0.016, _player)
-	_living_forest.step_living_ecosystem(0.016, _player)
+	_living_forest.step_living_ecosystem(0.016, _player, false)
 	_sync_unified_player_atmosphere(_player.global_position)
 	_region_cooldown = 0.0
 	_refresh_exploration_prompts(_player.global_position, _broken_shore.is_position_in_broken_shore(_player.global_position))
@@ -347,8 +344,7 @@ func _on_player_acoustic_pulse(world_pos: Vector2, scan_radius: float) -> void:
 		var sid: String = str(entry.get("id", ""))
 		var sname: String = str(entry.get("name", ""))
 		var skind: String = str(entry.get("kind", "organic"))
-		var spos_v: Variant = entry.get("pos", world_pos)
-		var spos: Vector2 = spos_v as Vector2 if spos_v is Vector2 else world_pos
+		var spos: Vector2 = _dict_vec2(entry, "pos", world_pos)
 		var dist: float = world_pos.distance_to(spos)
 		if dist < primary_dist:
 			primary_dist = dist
@@ -368,8 +364,7 @@ func _on_player_acoustic_pulse(world_pos: Vector2, scan_radius: float) -> void:
 		if not linked_id.is_empty():
 			var linked: Dictionary = FieldCodex.find_by_id(linked_id)
 			if not linked.is_empty():
-				var lpos_v: Variant = linked.get("pos", Vector2.ZERO)
-				var lpos: Vector2 = lpos_v as Vector2 if lpos_v is Vector2 else Vector2.ZERO
+				var lpos: Vector2 = _dict_vec2(linked, "pos", Vector2.ZERO)
 				var to_linked: Vector2 = lpos - world_pos
 				var echo_pos: Vector2 = lpos if to_linked.length() <= 240.0 else (world_pos + to_linked.normalized() * 118.0)
 				_spawn_echo(echo_pos, str(linked.get("kind", "harmonic")), 0.42, 0.78)
@@ -413,8 +408,7 @@ func _on_player_acoustic_pulse(world_pos: Vector2, scan_radius: float) -> void:
 		GameState.get_discovered_ids()
 	)
 	if not hint_entry.is_empty():
-		var hpos_v: Variant = hint_entry.get("pos", world_pos)
-		var hpos: Vector2 = hpos_v as Vector2 if hpos_v is Vector2 else world_pos
+		var hpos: Vector2 = _dict_vec2(hint_entry, "pos", world_pos)
 		var dir_vec: Vector2 = (hpos - world_pos).normalized()
 		_spawn_echo(world_pos + dir_vec * 76.0, "direction_hint", 0.14, 0.82)
 		var compass: String = _compass_label(dir_vec)
@@ -447,8 +441,7 @@ func _on_player_field_sample(world_pos: Vector2) -> void:
 		var sname: String = str(entry.get("name", ""))
 		var skind: String = str(entry.get("kind", "organic"))
 		var snote: String = str(entry.get("sample_note", ""))
-		var spos_v: Variant = entry.get("pos", world_pos)
-		var spos: Vector2 = spos_v as Vector2 if spos_v is Vector2 else world_pos
+		var spos: Vector2 = _dict_vec2(entry, "pos", world_pos)
 
 		var newly_logged: bool = GameState.record_sampled_site(sid, sname)
 		_spawn_echo(spos, "blight" if skind == "blight" else "sample_burst", 0.0, 1.05)
@@ -588,43 +581,80 @@ func _build_adapter_label() -> String:
 func _save_production_capture(filename: String) -> void:
 	var out_dir: String = ProjectSettings.globalize_path("res://godot_runtime_captures")
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	var img: Image = get_viewport().get_texture().get_image()
+	var vp: Viewport = get_viewport()
+	if vp == null:
+		return
+	var tex: ViewportTexture = vp.get_texture()
+	if tex == null:
+		return
+	var img: Image = tex.get_image()
+	if img == null:
+		return
 	var full_path: String = out_dir.path_join(filename)
 	img.save_png(full_path)
-	print("[PROD-V110] Captured runtime screenshot: " + full_path)
+	print("[PROD-V120] Captured runtime screenshot: " + full_path)
 
 
 func _run_automated_production_capture() -> void:
 	_hud.set_telemetry_visible(false)
 	var shots: Array[Dictionary] = [
-		{"name": "prod_v110_01_zoneA_waking_shore.png", "zone": 0, "mood": 0, "dbg": false, "hud": false},
-		{"name": "prod_v110_02_zoneB_meridian_crash.png", "zone": 1, "mood": 0, "dbg": false, "hud": false},
-		{"name": "prod_v110_03_zoneB2_meridian_interior.png", "zone": 2, "mood": 0, "dbg": false, "hud": false},
-		{"name": "prod_v110_04_zoneC_tidepool_coast.png", "zone": 3, "mood": 0, "dbg": false, "hud": false},
-		{"name": "prod_v110_05_zoneD_basalt_ocean.png", "zone": 4, "mood": 0, "dbg": false, "hud": false},
-		{"name": "prod_v110_06_zoneF_inland_gateway.png", "zone": 6, "mood": 0, "dbg": false, "hud": false},
-		{"name": "prod_v110_07_meridian_twilight.png", "zone": 1, "mood": 2, "dbg": false, "hud": false},
-		{"name": "prod_v110_08_collision_debug_crash.png", "zone": 1, "mood": 0, "dbg": true, "hud": true},
-		{"name": "prod_v110_09_v80_forest_hub.png", "zone": 7, "mood": 0, "dbg": false, "hud": false},
+		{"name": "prod_v120_01_zoneA_waking_shore.png", "zone": 0, "mood": 0, "dbg": false, "hud": false},
+		{"name": "prod_v120_02_zoneB_meridian_crash.png", "zone": 1, "mood": 0, "dbg": false, "hud": false},
+		{"name": "prod_v120_03_zoneB2_meridian_interior.png", "zone": 2, "mood": 0, "dbg": false, "hud": false},
+		{"name": "prod_v120_04_zoneC_tidepool_coast.png", "zone": 3, "mood": 0, "dbg": false, "hud": false},
+		{"name": "prod_v120_05_zoneD_basalt_ocean.png", "zone": 4, "mood": 0, "dbg": false, "hud": false},
+		{"name": "prod_v120_06_zoneF_inland_gateway.png", "zone": 6, "mood": 0, "dbg": false, "hud": false},
+		{"name": "prod_v120_07_meridian_twilight.png", "zone": 1, "mood": 2, "dbg": false, "hud": false},
+		{"name": "prod_v120_08_collision_debug_crash.png", "zone": 1, "mood": 0, "dbg": true, "hud": true},
+		{"name": "prod_v120_09_v80_forest_hub.png", "zone": 7, "mood": 0, "dbg": false, "hud": false},
 	]
 	for shot: Dictionary in shots:
-		var mood_v: Variant = shot.get("mood", 0)
-		var dbg_v: Variant = shot.get("dbg", false)
-		var hud_v: Variant = shot.get("hud", false)
-		var zone_v: Variant = shot.get("zone", 0)
-		var name_v: Variant = shot.get("name", "prod_v110_shot.png")
-		_mood_index = mood_v as int if mood_v is int else 0
+		_mood_index = _dict_int(shot, "mood", 0)
 		_apply_lighting_mood()
-		var dbg_b: bool = dbg_v as bool if dbg_v is bool else false
+		var dbg_b: bool = _dict_bool(shot, "dbg", false)
 		_broken_shore.set_collision_debug(dbg_b)
 		_living_forest.set_collision_debug(dbg_b)
-		_hud.set_telemetry_visible(hud_v as bool if hud_v is bool else false)
-		_warp_to_zone(zone_v as int if zone_v is int else 0)
+		_hud.set_telemetry_visible(_dict_bool(shot, "hud", false))
+		_warp_to_zone(_dict_int(shot, "zone", 0))
 		await get_tree().physics_frame
 		await get_tree().process_frame
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
-		var fname: String = name_v as String if name_v is String else "prod_v110_shot.png"
+		var fname: String = _dict_str(shot, "name", "prod_v120_shot.png")
 		_save_production_capture(fname)
-	print("[PROD-V110] Automated 9-shot capture complete! FPS=%.1f" % Engine.get_frames_per_second())
+	print("[PROD-V120] Automated 9-shot capture complete! FPS=%.1f" % Engine.get_frames_per_second())
 	get_tree().quit(0)
+
+
+func _dict_vec2(d: Dictionary, key: String, fallback: Vector2) -> Vector2:
+	var v: Variant = d.get(key, fallback)
+	if v is Vector2:
+		var p: Vector2 = v
+		return p
+	return fallback
+
+
+func _dict_int(d: Dictionary, key: String, fallback: int) -> int:
+	var v: Variant = d.get(key, fallback)
+	if v is int:
+		var n: int = v
+		return n
+	if v is float:
+		var f: float = v
+		return int(f)
+	return fallback
+
+
+func _dict_bool(d: Dictionary, key: String, fallback: bool) -> bool:
+	var v: Variant = d.get(key, fallback)
+	if v is bool:
+		var b: bool = v
+		return b
+	return fallback
+
+
+func _dict_str(d: Dictionary, key: String, fallback: String) -> String:
+	var v: Variant = d.get(key, fallback)
+	if v == null:
+		return fallback
+	return str(v)

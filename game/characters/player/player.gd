@@ -1,11 +1,15 @@
 class_name PlayerController
 extends CharacterBody2D
-## Dr. Mara Lin top-down controller for VERDANT SIGNAL (Production V8.0 Integration).
+## Dr. Mara Lin top-down controller for VERDANT SIGNAL (V12.0 Strict 4-Direction Movement).
 ##
 ## Drives bit-for-bit unmodified 88x88 4-cardinal original character artwork
-## (idle, walking, running — zero flip_h, zero fabricated frames), while preserving
-## every production gameplay system: crouch-stealth, sprint/run, Acoustic Field Lens,
-## field sampling, surface-aware wading & ripples, canopy overlap & foliage peek occlusion.
+## (idle, walking, running — zero flip_h, zero fabricated frames), using a single
+## authoritative 4-direction cardinal movement system (UP / DOWN / LEFT / RIGHT only;
+## diagonal velocity is mathematically impossible, active held direction retains priority
+## over newly pressed perpendicular inputs until released, and opposite conflicts resolve
+## deterministically). Preserves every production gameplay system: crouch-stealth,
+## sprint/run, Acoustic Field Lens, field sampling, surface-aware wading & ripples,
+## canopy overlap & foliage peek occlusion.
 
 signal acoustic_pulse_emitted(world_pos: Vector2, scan_radius: float)
 signal water_ripple_requested(world_pos: Vector2)
@@ -34,6 +38,7 @@ const STATE_CROUCH: int = 3
 const STATE_LENS: int = 4
 
 # Exact row mapping in unmodified 88x88 8x4 strips: 0=south, 1=north, 2=east, 3=west
+const DIR_NONE: int = -1
 const DIR_DOWN: int = 0
 const DIR_UP: int = 1
 const DIR_RIGHT: int = 2
@@ -54,6 +59,8 @@ var is_running: bool = false
 var is_scanning: bool = false
 var canopy_overlap_count: int = 0
 
+var _held_dirs: Array[int] = []
+var _active_move_dir: int = DIR_NONE
 var _facing_dir: int = DIR_RIGHT
 var _anim_state: int = STATE_IDLE
 var _anim_time: float = 0.0
@@ -74,18 +81,45 @@ func _ready() -> void:
 	_apply_animation_frame()
 
 
+func _input(event: InputEvent) -> void:
+	# Record exact physical press order even when two directions occur in the same physics tick.
+	if event.is_action_pressed("move_up", false):
+		_register_dir_pressed(DIR_UP)
+	elif event.is_action_released("move_up"):
+		_held_dirs.erase(DIR_UP)
+	if event.is_action_pressed("move_down", false):
+		_register_dir_pressed(DIR_DOWN)
+	elif event.is_action_released("move_down"):
+		_held_dirs.erase(DIR_DOWN)
+	if event.is_action_pressed("move_left", false):
+		_register_dir_pressed(DIR_LEFT)
+	elif event.is_action_released("move_left"):
+		_held_dirs.erase(DIR_LEFT)
+	if event.is_action_pressed("move_right", false):
+		_register_dir_pressed(DIR_RIGHT)
+	elif event.is_action_released("move_right"):
+		_held_dirs.erase(DIR_RIGHT)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact_sample"):
 		field_sample_requested.emit(global_position)
 
 
 func _physics_process(delta: float) -> void:
-	var input_vec: Vector2 = Input.get_vector(
-		"move_left",
-		"move_right",
-		"move_up",
-		"move_down"
+	var up_held: bool = Input.is_action_pressed("move_up")
+	var down_held: bool = Input.is_action_pressed("move_down")
+	var left_held: bool = Input.is_action_pressed("move_left")
+	var right_held: bool = Input.is_action_pressed("move_right")
+
+	var resolved_dir: int = step_cardinal_direction_state(
+		up_held,
+		down_held,
+		left_held,
+		right_held
 	)
+	var move_vec: Vector2 = cardinal_dir_to_vector(resolved_dir)
+
 	is_crouching = Input.is_action_pressed("crouch_stealth")
 	is_scanning = Input.is_action_pressed("toggle_acoustic_lens")
 	is_running = (
@@ -94,20 +128,117 @@ func _physics_process(delta: float) -> void:
 		and not is_scanning
 	)
 
-	if input_vec.length_squared() > 0.01:
-		_update_facing(input_vec.normalized())
-
 	var prev_pos: Vector2 = global_position
 	var target_speed: float = _resolve_move_speed()
-	var target_vel: Vector2 = input_vec * target_speed
-	var rate: float = ACCEL_RATE if input_vec.length_squared() > 0.01 else FRICTION_RATE
-	velocity = velocity.move_toward(target_vel, rate * delta)
+	velocity = _compute_strict_cardinal_velocity(velocity, resolved_dir, target_speed, delta)
 	move_and_slide()
 
+	# Keep residual velocity strictly on the single active cardinal axis after any wall contact.
+	if resolved_dir == DIR_LEFT or resolved_dir == DIR_RIGHT:
+		velocity.y = 0.0
+	elif resolved_dir == DIR_UP or resolved_dir == DIR_DOWN:
+		velocity.x = 0.0
+
 	var actual_speed: float = global_position.distance_to(prev_pos) / maxf(delta, 0.0001)
-	_update_animation(delta, input_vec, actual_speed)
+	_update_animation(delta, move_vec, actual_speed)
 	_update_lens_pulses(delta)
 	_update_water_ripples(delta)
+
+
+func step_cardinal_direction_state(
+	up_held: bool,
+	down_held: bool,
+	left_held: bool,
+	right_held: bool
+) -> int:
+	# 1. Reconcile press-order queue with authoritative live held state (zero allocation, prevents stuck keys).
+	var i: int = _held_dirs.size() - 1
+	while i >= 0:
+		if not _is_dir_held(_held_dirs[i], up_held, down_held, left_held, right_held):
+			_held_dirs.remove_at(i)
+		i -= 1
+
+	if up_held and not _held_dirs.has(DIR_UP):
+		_held_dirs.append(DIR_UP)
+	if down_held and not _held_dirs.has(DIR_DOWN):
+		_held_dirs.append(DIR_DOWN)
+	if left_held and not _held_dirs.has(DIR_LEFT):
+		_held_dirs.append(DIR_LEFT)
+	if right_held and not _held_dirs.has(DIR_RIGHT):
+		_held_dirs.append(DIR_RIGHT)
+
+	# 2. Deterministic opposite-axis conflict cancellation (LEFT+RIGHT or UP+DOWN cancel cleanly).
+	var vertical_conflict: bool = up_held and down_held
+	var horizontal_conflict: bool = left_held and right_held
+	var effective_dirs: Array[int] = []
+	for d: int in _held_dirs:
+		if vertical_conflict and (d == DIR_UP or d == DIR_DOWN):
+			continue
+		if horizontal_conflict and (d == DIR_LEFT or d == DIR_RIGHT):
+			continue
+		effective_dirs.append(d)
+
+	# 3. Active-Held Priority Rule: keep current active direction while it stays held & uncancelled.
+	if _active_move_dir != DIR_NONE and effective_dirs.has(_active_move_dir):
+		pass
+	elif not effective_dirs.is_empty():
+		_active_move_dir = effective_dirs[0]
+	else:
+		_active_move_dir = DIR_NONE
+
+	# 4. Single authoritative direction drives both movement velocity and facing animation.
+	if _active_move_dir != DIR_NONE:
+		_facing_dir = _active_move_dir
+
+	return _active_move_dir
+
+
+func _is_dir_held(
+	dir_code: int,
+	up_held: bool,
+	down_held: bool,
+	left_held: bool,
+	right_held: bool
+) -> bool:
+	match dir_code:
+		DIR_UP:
+			return up_held
+		DIR_DOWN:
+			return down_held
+		DIR_LEFT:
+			return left_held
+		DIR_RIGHT:
+			return right_held
+		_:
+			return false
+
+
+func reset_movement_input_state() -> void:
+	_held_dirs.clear()
+	_active_move_dir = DIR_NONE
+	velocity = Vector2.ZERO
+
+
+func get_active_move_dir() -> int:
+	return _active_move_dir
+
+
+func get_facing_dir() -> int:
+	return _facing_dir
+
+
+static func cardinal_dir_to_vector(dir_code: int) -> Vector2:
+	match dir_code:
+		DIR_UP:
+			return Vector2(0.0, -1.0)
+		DIR_DOWN:
+			return Vector2(0.0, 1.0)
+		DIR_LEFT:
+			return Vector2(-1.0, 0.0)
+		DIR_RIGHT:
+			return Vector2(1.0, 0.0)
+		_:
+			return Vector2.ZERO
 
 
 func set_surface_type(surface_name: String) -> void:
@@ -169,6 +300,33 @@ func get_camera() -> Camera2D:
 	return _camera
 
 
+func _register_dir_pressed(dir_code: int) -> void:
+	if not _held_dirs.has(dir_code):
+		_held_dirs.append(dir_code)
+
+
+func _compute_strict_cardinal_velocity(
+	current_vel: Vector2,
+	resolved_dir: int,
+	target_speed: float,
+	delta: float
+) -> Vector2:
+	# Guarantees strictly 1 non-zero velocity axis on every physics tick (diagonal is impossible).
+	match resolved_dir:
+		DIR_LEFT:
+			return Vector2(move_toward(current_vel.x, -target_speed, ACCEL_RATE * delta), 0.0)
+		DIR_RIGHT:
+			return Vector2(move_toward(current_vel.x, target_speed, ACCEL_RATE * delta), 0.0)
+		DIR_UP:
+			return Vector2(0.0, move_toward(current_vel.y, -target_speed, ACCEL_RATE * delta))
+		DIR_DOWN:
+			return Vector2(0.0, move_toward(current_vel.y, target_speed, ACCEL_RATE * delta))
+		_:
+			if absf(current_vel.x) >= absf(current_vel.y):
+				return Vector2(move_toward(current_vel.x, 0.0, FRICTION_RATE * delta), 0.0)
+			return Vector2(0.0, move_toward(current_vel.y, 0.0, FRICTION_RATE * delta))
+
+
 func _setup_sprites() -> void:
 	_body_sprite.texture = TEX_IDLE
 	_body_sprite.hframes = SHEET_COLS
@@ -203,20 +361,8 @@ func _resolve_move_speed() -> float:
 	return base_speed * mul
 
 
-func _update_facing(norm_dir: Vector2) -> void:
-	if absf(norm_dir.x) > absf(norm_dir.y) * 1.12:
-		_facing_dir = DIR_RIGHT if norm_dir.x > 0.0 else DIR_LEFT
-	elif absf(norm_dir.y) > absf(norm_dir.x) * 1.12:
-		_facing_dir = DIR_DOWN if norm_dir.y > 0.0 else DIR_UP
-	else:
-		if _facing_dir == DIR_DOWN or _facing_dir == DIR_UP:
-			_facing_dir = DIR_DOWN if norm_dir.y >= 0.0 else DIR_UP
-		else:
-			_facing_dir = DIR_RIGHT if norm_dir.x >= 0.0 else DIR_LEFT
-
-
-func _update_animation(delta: float, input_vec: Vector2, actual_speed: float) -> void:
-	var is_moving: bool = input_vec.length_squared() > 0.01 and actual_speed >= 8.0
+func _update_animation(delta: float, move_vec: Vector2, actual_speed: float) -> void:
+	var is_moving: bool = move_vec.length_squared() > 0.01 and actual_speed >= 8.0
 	var next_state: int = STATE_IDLE
 	if is_scanning:
 		next_state = STATE_LENS
@@ -242,7 +388,7 @@ func _update_animation(delta: float, input_vec: Vector2, actual_speed: float) ->
 
 	var prev_col: int = _frame_col
 	_anim_time += delta * fps
-	_frame_col = int(floor(_anim_time)) % SHEET_COLS
+	_frame_col = posmod(int(floor(_anim_time)), SHEET_COLS)
 	if is_moving and _frame_col != prev_col and (_frame_col == 1 or _frame_col == 5):
 		footstep_triggered.emit(_anim_state == STATE_RUN)
 	_apply_animation_frame(is_moving)

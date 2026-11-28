@@ -81,17 +81,15 @@ func _process(delta: float) -> void:
 		if _obs_timer <= 0.0 and not _queued_obs.is_empty():
 			var nxt: Dictionary = _queued_obs
 			_queued_obs = {}
-			var sfx_v: Variant = nxt.get("play_insight_sfx", false)
-			if sfx_v is bool and (sfx_v as bool):
+			if _dict_bool(nxt, "play_insight_sfx", false):
 				AudioDirector.play_insight_discovery()
-			var acc_v: Variant = nxt.get("accent", Color(1.0, 0.86, 0.48, 1.0))
-			var acc_col: Color = acc_v as Color if acc_v is Color else Color(1.0, 0.86, 0.48, 1.0)
+			var acc_col: Color = _dict_color(nxt, "accent", Color(1.0, 0.86, 0.48, 1.0))
 			show_field_observation(
-				str(nxt.get("badge", "FIELD INSIGHT")),
-				str(nxt.get("title", "")),
-				str(nxt.get("body", "")),
+				_dict_str(nxt, "badge", "FIELD INSIGHT"),
+				_dict_str(nxt, "title", ""),
+				_dict_str(nxt, "body", ""),
 				acc_col,
-				float(nxt.get("duration", 7.0))
+				_dict_float(nxt, "duration", 7.0)
 			)
 	elif _obs_panel.visible:
 		_obs_panel.visible = false
@@ -238,17 +236,17 @@ func _refresh_journal_content() -> void:
 
 	var hyp: Dictionary = FieldCodex.get_working_hypothesis(unlocked_insights)
 	_journal_hypothesis.text = "%s\n%s" % [
-		str(hyp.get("stage", "Working Hypothesis I")),
-		str(hyp.get("summary", "")),
+		_dict_str(hyp, "stage", "Working Hypothesis I"),
+		_dict_str(hyp, "summary", ""),
 	]
 
 	var lines: PackedStringArray = PackedStringArray()
 	if not unlocked_insights.is_empty():
 		lines.append("EMERGENT INSIGHTS:")
 		for ins: Dictionary in FieldCodex.get_all_insights():
-			var iid: String = str(ins.get("id", ""))
+			var iid: String = _dict_str(ins, "id", "")
 			if unlocked_insights.has(iid):
-				lines.append("  * %s — %s" % [str(ins.get("title", "")), str(ins.get("note", ""))])
+				lines.append("  * %s — %s" % [_dict_str(ins, "title", ""), _dict_str(ins, "note", "")])
 		lines.append("")
 
 	lines.append("RECENT FIELD OBSERVATIONS:")
@@ -265,8 +263,8 @@ func _refresh_journal_content() -> void:
 			if not entry.is_empty():
 				var sampled: bool = GameState.is_site_sampled(sid)
 				var tag: String = "[SAMPLE]" if sampled else "[SCAN]"
-				var note: String = str(entry.get("sample_note", "")) if sampled else str(entry.get("scan_note", ""))
-				lines.append("  %s %s — %s" % [tag, str(entry.get("name", "")), note])
+				var note: String = _dict_str(entry, "sample_note", "") if sampled else _dict_str(entry, "scan_note", "")
+				lines.append("  %s %s — %s" % [tag, _dict_str(entry, "name", ""), note])
 			idx -= 1
 
 	_journal_body.text = "\n".join(lines)
@@ -291,4 +289,38 @@ func _refresh_banner() -> void:
 			% [missing_m01, total_m01, missing_v80.size(), missing_v90.size(), missing_v100.size(), missing_v110.size()]
 		)
 		return
-	_banner_label.text = "VERDANT SIGNAL V11.0 — THE ART OF IMMERSION (640x360 GL COMPATIBILITY)"
+	_banner_label.text = "VERDANT SIGNAL V12.0 — 4-DIR MOVEMENT, ARTISANAL SAND & ZERO-ERROR RECOVERY (640x360 GL COMPAT)"
+
+
+func _dict_str(d: Dictionary, key: String, fallback: String = "") -> String:
+	var v: Variant = d.get(key, fallback)
+	if v == null:
+		return fallback
+	return str(v)
+
+
+func _dict_bool(d: Dictionary, key: String, fallback: bool = false) -> bool:
+	var v: Variant = d.get(key, fallback)
+	if v is bool:
+		var b: bool = v
+		return b
+	return fallback
+
+
+func _dict_float(d: Dictionary, key: String, fallback: float = 0.0) -> float:
+	var v: Variant = d.get(key, fallback)
+	if v is float:
+		var f: float = v
+		return f
+	if v is int:
+		var iv: int = v
+		return float(iv)
+	return fallback
+
+
+func _dict_color(d: Dictionary, key: String, fallback: Color) -> Color:
+	var v: Variant = d.get(key, fallback)
+	if v is Color:
+		var c: Color = v
+		return c
+	return fallback

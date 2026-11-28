@@ -390,14 +390,14 @@ static func get_all_insights() -> Array[Dictionary]:
 
 static func find_by_id(site_id: String) -> Dictionary:
 	for entry: Dictionary in get_all_entries():
-		if str(entry.get("id", "")) == site_id:
+		if _dict_str(entry, "id", "") == site_id:
 			return entry
 	return {}
 
 
 static func find_by_name(site_name: String) -> Dictionary:
 	for entry: Dictionary in get_all_entries():
-		if str(entry.get("name", "")) == site_name:
+		if _dict_str(entry, "name", "") == site_name:
 			return entry
 	return {}
 
@@ -410,12 +410,11 @@ static func find_nearest_interactable(
 	var best: Dictionary = {}
 	var best_d: float = 999999.0
 	for entry: Dictionary in get_all_entries():
-		var interior_only: bool = bool(entry.get("interior_only", false))
+		var interior_only: bool = _dict_bool(entry, "interior_only", false)
 		if interior_only != in_interior:
 			continue
-		var pos_v: Variant = entry.get("pos", Vector2.ZERO)
-		var pos: Vector2 = pos_v as Vector2 if pos_v is Vector2 else Vector2.ZERO
-		var r: float = clampf(float(entry.get("radius", max_range)), 84.0, 142.0)
+		var pos: Vector2 = _dict_vec2(entry, "pos", Vector2.ZERO)
+		var r: float = clampf(_dict_float(entry, "radius", max_range), 84.0, 142.0)
 		var d: float = world_pos.distance_to(pos)
 		if d <= r and d < best_d:
 			best_d = d
@@ -430,12 +429,11 @@ static func find_in_scan_radius(
 ) -> Array[Dictionary]:
 	var results: Array[Dictionary] = []
 	for entry: Dictionary in get_all_entries():
-		var interior_only: bool = bool(entry.get("interior_only", false))
+		var interior_only: bool = _dict_bool(entry, "interior_only", false)
 		if interior_only and not in_interior:
 			continue
-		var pos_v: Variant = entry.get("pos", Vector2.ZERO)
-		var pos: Vector2 = pos_v as Vector2 if pos_v is Vector2 else Vector2.ZERO
-		var site_r: float = float(entry.get("radius", 96.0))
+		var pos: Vector2 = _dict_vec2(entry, "pos", Vector2.ZERO)
+		var site_r: float = _dict_float(entry, "radius", 96.0)
 		var eff_r: float = maxf(scan_radius, site_r)
 		if world_pos.distance_to(pos) <= eff_r:
 			results.append(entry)
@@ -451,14 +449,13 @@ static func find_nearest_undiscovered_hint(
 	var best: Dictionary = {}
 	var best_d: float = max_dist
 	for entry: Dictionary in get_all_entries():
-		var sid: String = str(entry.get("id", ""))
+		var sid: String = _dict_str(entry, "id", "")
 		if discovered_ids.has(sid):
 			continue
-		var interior_only: bool = bool(entry.get("interior_only", false))
+		var interior_only: bool = _dict_bool(entry, "interior_only", false)
 		if interior_only and not in_interior:
 			continue
-		var pos_v: Variant = entry.get("pos", Vector2.ZERO)
-		var pos: Vector2 = pos_v as Vector2 if pos_v is Vector2 else Vector2.ZERO
+		var pos: Vector2 = _dict_vec2(entry, "pos", Vector2.ZERO)
 		var d: float = world_pos.distance_to(pos)
 		if d > 85.0 and d < best_d:
 			best_d = d
@@ -472,23 +469,11 @@ static func evaluate_new_insights(
 ) -> Array[Dictionary]:
 	var newly_unlocked: Array[Dictionary] = []
 	for ins: Dictionary in get_all_insights():
-		var iid: String = str(ins.get("id", ""))
+		var iid: String = _dict_str(ins, "id", "")
 		if unlocked_insights.has(iid):
 			continue
-		var a_ok: bool = false
-		var b_ok: bool = false
-		var req_a: Variant = ins.get("required_any_a", [])
-		var req_b: Variant = ins.get("required_any_b", [])
-		if req_a is Array:
-			for id_v: Variant in (req_a as Array):
-				if discovered_ids.has(str(id_v)):
-					a_ok = true
-					break
-		if req_b is Array:
-			for id_v: Variant in (req_b as Array):
-				if discovered_ids.has(str(id_v)):
-					b_ok = true
-					break
+		var a_ok: bool = _has_any_id_in_variant_list(ins.get("required_any_a", []), discovered_ids)
+		var b_ok: bool = _has_any_id_in_variant_list(ins.get("required_any_b", []), discovered_ids)
 		if a_ok and b_ok:
 			newly_unlocked.append(ins)
 	return newly_unlocked
@@ -514,3 +499,47 @@ static func get_working_hypothesis(unlocked_insights: PackedStringArray) -> Dict
 		"stage": "Working Hypothesis I — Geophysical Surge",
 		"summary": "An intense coastal electromagnetic discharge downed ICV Meridian. Survey the wreck and trace the signal inland.",
 	}
+
+
+static func _has_any_id_in_variant_list(list_v: Variant, discovered_ids: PackedStringArray) -> bool:
+	if not (list_v is Array):
+		return false
+	var list_arr: Array = list_v
+	for id_v: Variant in list_arr:
+		if discovered_ids.has(str(id_v)):
+			return true
+	return false
+
+
+static func _dict_str(d: Dictionary, key: String, fallback: String = "") -> String:
+	var v: Variant = d.get(key, fallback)
+	if v == null:
+		return fallback
+	return str(v)
+
+
+static func _dict_bool(d: Dictionary, key: String, fallback: bool = false) -> bool:
+	var v: Variant = d.get(key, fallback)
+	if v is bool:
+		var b: bool = v
+		return b
+	return fallback
+
+
+static func _dict_float(d: Dictionary, key: String, fallback: float = 0.0) -> float:
+	var v: Variant = d.get(key, fallback)
+	if v is float:
+		var f: float = v
+		return f
+	if v is int:
+		var iv: int = v
+		return float(iv)
+	return fallback
+
+
+static func _dict_vec2(d: Dictionary, key: String, fallback: Vector2 = Vector2.ZERO) -> Vector2:
+	var v: Variant = d.get(key, fallback)
+	if v is Vector2:
+		var vec: Vector2 = v
+		return vec
+	return fallback

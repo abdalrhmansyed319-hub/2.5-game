@@ -18,11 +18,12 @@ void fragment() {
 	vec4 base = texture(TEXTURE, UV);
 	vec2 wp = floor_origin_world + UV * tex_size;
 
-	// Detect ocean & tidepool water pixels cleanly (cool blue/turquoise/jade tones)
-	bool is_ocean_or_pool = (base.b > base.r + 0.09) && (base.g > base.r + 0.02);
-	// Fixed V10.0 wet-sand detection: matches both glistening sky-wet slate-sand (#7d969c/#5f737a)
-	// AND warm capillary-damp sand (#6b533c/#846648) near the shoreline!
-	bool is_wet_slate = (!is_ocean_or_pool) && (base.b > base.r - 0.03) && (base.g > 0.36) && (base.r < 0.56);
+	// Detect ocean & tidepool water pixels cleanly (cool blue/turquoise/jade tones; b-r >= 0.18)
+	// while keeping glistening sky-wet slate sand (b-r ~ 0.10..0.12) in the wet-sand sheen path!
+	bool is_ocean_or_pool = (base.b > base.r + 0.15) && (base.g > base.r + 0.06);
+	// V12.0 wet-sand detection: matches both glistening sky-wet slate-sand (#4c5f67..#95aeb4)
+	// AND warm capillary-damp sand (#6b533c..#846648) near the shoreline!
+	bool is_wet_slate = (!is_ocean_or_pool) && (base.b > base.r + 0.06) && (base.g > 0.36) && (base.r > 0.26) && (base.r < 0.62);
 	bool is_damp_foreshore = (!is_ocean_or_pool) && (wp.y > 2260.0) && (base.r > 0.36) && (base.r < 0.58) && (base.g < 0.48) && (base.b < 0.36);
 	bool is_wet_sand = is_wet_slate || is_damp_foreshore;
 

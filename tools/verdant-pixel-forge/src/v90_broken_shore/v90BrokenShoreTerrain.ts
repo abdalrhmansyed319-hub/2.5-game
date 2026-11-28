@@ -9,6 +9,11 @@ import {
   getBrokenShoreWaterlineY,
   getCoastalVegBeltY,
 } from './v90BrokenShoreWorldDef';
+import {
+  type ArtisanalSandCategoryId,
+  generateArtisanalSandCollection,
+  sampleArtisanalSandPixel,
+} from '../v120_artisanal_sand/v120ArtisanalSandCollection';
 
 function hash2(x: number, y: number, s = 0): number {
   let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1442695041);
@@ -304,8 +309,43 @@ export function buildV90BrokenShoreTerrain(
 
   const v80Floor = loadPngRgba(v80ForestFloorPath);
 
+  // V12.0 ARTISANAL HANDCRAFTED PIXEL-ART SAND COLLECTION (10 categories x 8 seamless 32x32 tiles)
+  const sandCollection = generateArtisanalSandCollection();
+  const sandCatIdx = new Map<ArtisanalSandCategoryId, number>();
+  for (let ci = 0; ci < sandCollection.categories.length; ci++) {
+    sandCatIdx.set(sandCollection.categories[ci].meta.id, ci);
+  }
+  const sampleSand = (
+    catId: ArtisanalSandCategoryId,
+    wx: number,
+    wy: number,
+    subgroup?: 'cool' | 'warm'
+  ): RGB => {
+    const idx = sandCatIdx.get(catId) ?? 0;
+    const range: [number, number] | undefined =
+      subgroup === 'cool' ? [0, 4] : subgroup === 'warm' ? [4, 4] : undefined;
+    return sampleArtisanalSandPixel(sandCollection, idx, wx, wy, range);
+  };
+
+  /**
+   * Artisanal organic scalloped contour-lobe blending (ZERO random salt-and-pepper pixel noise!):
+   * Uses cohesive multi-scale organic noise lobes (14px & 6px) so sand materials flow into
+   * one another as smooth, hand-painted coastal tongues rather than speckled static!
+   */
+  const lobePick = (
+    weightB: number,
+    wx: number,
+    wy: number,
+    seed: number
+  ): boolean => {
+    if (weightB <= 0.0) return false;
+    if (weightB >= 1.0) return true;
+    const lobe = vnoise(wx, wy, 14, seed) * 0.68 + vnoise(wx, wy, 6, seed + 17) * 0.32;
+    return weightB + (lobe - 0.5) * 0.44 > 0.50;
+  };
+
   // =========================================================================
-  // PASS 1: 8-ZONE ALIEN OCEAN, FEATHERED FORESHORE, SCULPTED SAND & TIDEPOOLS
+  // PASS 1: 8-ZONE ALIEN OCEAN, FEATHERED FORESHORE, ARTISANAL SAND & TIDEPOOLS
   // =========================================================================
   for (let ly = 0; ly < H; ly++) {
     const gy = V90_SHORE_ORIGIN_Y + ly;
@@ -379,32 +419,120 @@ export function buildV90BrokenShoreTerrain(
         } else if (bestPoolD < 1.18) {
           // Irregular wet dark basalt & capillary-damp tidepool rock lip!
           col = bestPoolD < 1.07 ? (nFine > 0.48 ? rockDark : sWetDark) : sDampDeep;
-        } else if (hShore < 18 + (nMed - 0.5) * 10 + Math.sin(x * 0.05) * 3) {
-          // Receding glistening sky-reflecting wet foreshore with horizontal wave-wash film!
-          const washStreak = Math.sin(gy * 0.55 + nMed * 3.6);
-          if (hShore < 6 && nFine > 0.45) col = oFoamSoft;
-          else if (washStreak > 0.38 || hShore < 9) col = sWetReflect;
-          else col = sWetDark;
-        } else if (hShore < 44 + (nBroad - 0.5) * 18 + (nFine - 0.5) * 7) {
-          // Feathered damp beach capillary zone (smooth multi-step fade, zero cliff edge!)
-          const dampT = (hShore - 18) / 28 + (nFine - 0.5) * 0.25;
-          if (dampT < 0.34) col = sDampDeep;
-          else if (dampT < 0.68) col = sDamp;
-          else col = sDryDark;
-        } else if (vegDist < 0) {
-          // TACTILE CALM GOLDEN BEACH EXPANSE (broad wind-sculpted dune swells — zero zebra stripes!)
-          const dune = nBroad * 0.72 + nMed * 0.28;
-          const gentleCurve = Math.sin(gy * 0.075 - x * 0.016 + nBroad * 4.4);
-          if (hShore < 54 + (nFine - 0.5) * 9) {
-            col = nFine > 0.52 ? sDryMid : sDryDark;
-          } else if (dune > 0.65 && gentleCurve > 0.48) {
-            col = sDryCream;
-          } else if (dune > 0.48 || (dune > 0.36 && gentleCurve > 0.58)) {
-            col = sDryHi;
-          } else if (dune > 0.27) {
-            col = sDryWarm;
+        } else if (hShore < 20 + (nMed - 0.5) * 10 + Math.sin(x * 0.05) * 3) {
+          // V12.0 ARTISANAL WET COASTAL SAND (cool sky-reflecting wave-wash foreshore, shader-synced!)
+          if (hShore < 6 && nFine > 0.45) {
+            col = oFoamSoft;
           } else {
-            col = sDryMid;
+            const warmBlend = Math.max(0, Math.min(1, (hShore - 13) / 8));
+            col = lobePick(warmBlend, x, gy, 1301)
+              ? sampleSand('sand_05_wet_coastal', x, gy, 'warm')
+              : sampleSand('sand_05_wet_coastal', x, gy, 'cool');
+          }
+        } else if (hShore < 52 + (nBroad - 0.5) * 18 + (nFine - 0.5) * 7) {
+          // V12.0 ORGANIC SCALLOPED CAPILLARY-DAMP -> ERODED WATER-WASHED SWASH ZONE
+          const dampT = (hShore - 20) / 34 + (nMed - 0.5) * 0.22;
+          if (dampT < 0.40) {
+            col = sampleSand('sand_05_wet_coastal', x, gy, 'warm');
+          } else if (dampT < 0.74) {
+            const erodeW = (dampT - 0.40) / 0.34;
+            col = lobePick(erodeW, x, gy, 1319)
+              ? sampleSand('sand_09_eroded_washed', x, gy)
+              : sampleSand('sand_05_wet_coastal', x, gy, 'warm');
+          } else {
+            // Smooth scalloped step from eroded swash -> coarse/pebbled/fine upper beach sand
+            const dryW = (dampT - 0.74) / 0.30;
+            const upperCat: ArtisanalSandCategoryId =
+              x > 1440 || bestPoolD < 1.95
+                ? 'sand_08_stones_pebbles'
+                : x < 540
+                  ? 'sand_02_coarse_grain'
+                  : 'sand_01_fine_natural';
+            col = lobePick(dryW, x, gy, 1327)
+              ? sampleSand(upperCat, x, gy)
+              : sampleSand('sand_09_eroded_washed', x, gy);
+          }
+        } else if (vegDist < 0) {
+          // V12.0 ARTISANAL HANDCRAFTED COASTAL SAND BIOME MOSAIC (Zones A, B, C, D!)
+          // Smooth multi-scale geological fields + organic scalloped contour lobes (ZERO pixel static!)
+          const nZoneA = vnoise(x, gy, 128, 1409);
+          const nZoneB = vnoise(x, gy, 92, 1423);
+          const nPatch = vnoise(x, gy, 54, 1439);
+          const dryFrac = Math.max(0, Math.min(1, (hShore - 52) / Math.max(80, sy - vy - 52)));
+
+          const nearTidepool = bestPoolD < 2.20 || (x > 1520 && hShore < 155);
+          const westBasalt = Math.max(0, Math.min(1, (520 - x) / 260));
+          const crashDist = Math.hypot((x - 1190) / 220, (gy - 2210) / 120);
+          const crashHalo = Math.max(0, Math.min(1, (1.22 - crashDist) / 0.55));
+          const wakingSun = Math.max(0, Math.min(1, 1 - Math.abs(x - 790) / 360));
+
+          const ochreScore = (westBasalt * 0.70 + crashHalo * 0.58) * (0.58 + nZoneA * 0.60);
+          const pebbleScore =
+            (nearTidepool ? 0.62 : 0.0) + (x > 1440 ? 0.22 : westBasalt * 0.20) + (nPatch - 0.50) * 0.62;
+          const coarseScore =
+            crashHalo * 0.30 + (1 - dryFrac) * 0.28 + (nZoneB - 0.44) * 0.64;
+          const rippleScore =
+            (wakingSun * 0.46 + 0.24) * (dryFrac > 0.22 && dryFrac < 0.84 ? 1.0 : 0.32) +
+            (nZoneA - 0.46) * 0.74;
+          const driftScore =
+            dryFrac * 0.50 + westBasalt * 0.18 + crashHalo * 0.14 + (nZoneB - 0.52) * 0.70;
+          const goldenScore =
+            wakingSun * 0.56 + dryFrac * 0.20 + (nPatch - 0.46) * 0.64;
+
+          // Step smoothly through cohesive scalloped sand pockets, with feathered ridge fade-out
+          // on Wind Ripples & Accumulations so ridges melt gently into surrounding sand flats!
+          let cat: ArtisanalSandCategoryId = 'sand_01_fine_natural';
+          let softFade: number | null = null;
+
+          const evalWeight = (raw: number, seed: number): number => {
+            const lobe = vnoise(x, gy, 14, seed) * 0.68 + vnoise(x, gy, 6, seed + 17) * 0.32;
+            return raw + (lobe - 0.5) * 0.44;
+          };
+
+          const wOchre = evalWeight((ochreScore - 0.38) / 0.26, 1451);
+          const wPebble = evalWeight((pebbleScore - 0.36) / 0.26, 1459);
+          const wDrift = evalWeight((driftScore - 0.42) / 0.24, 1481);
+          const wRipple = evalWeight((rippleScore - 0.40) / 0.24, 1483);
+          const wGolden = evalWeight((goldenScore - 0.38) / 0.24, 1487);
+          const wCoarse = evalWeight((coarseScore - 0.32) / 0.24, 1489);
+
+          if (wOchre > 0.50) {
+            cat = evalWeight((ochreScore - 0.50) / 0.20, 1453) > 0.50
+              ? 'sand_04_ochre_amber'
+              : 'sand_02_coarse_grain';
+          } else if (wPebble > 0.50) {
+            cat =
+              bestPoolD < 1.48 && evalWeight((1.48 - bestPoolD) / 0.30, 1471) > 0.50
+                ? 'sand_09_eroded_washed'
+                : 'sand_08_stones_pebbles';
+          } else if (wDrift > 0.44) {
+            cat = 'sand_07_accumulations';
+            softFade = Math.max(0, Math.min(1, (wDrift - 0.44) / 0.22));
+          } else if (wRipple > 0.44) {
+            cat = 'sand_06_wind_ripples';
+            softFade = Math.max(0, Math.min(1, (wRipple - 0.44) / 0.22));
+          } else if (wGolden > 0.50) {
+            cat = 'sand_03_warm_golden';
+          } else if (wCoarse > 0.50) {
+            cat = 'sand_02_coarse_grain';
+          }
+
+          if (softFade !== null && softFade < 0.99) {
+            const baseCol = sampleSand(
+              wGolden > 0.42 ? 'sand_03_warm_golden' : 'sand_01_fine_natural',
+              x,
+              gy
+            );
+            const ridgeCol = sampleSand(cat, x, gy);
+            // Smoothly fade ripple/accumulation crest height into flat sand (3-step pixel-art ramp)
+            const q = softFade < 0.33 ? 0.33 : softFade < 0.67 ? 0.67 : 1.0;
+            col = {
+              r: Math.round(baseCol.r * (1 - q) + ridgeCol.r * q),
+              g: Math.round(baseCol.g * (1 - q) + ridgeCol.g * q),
+              b: Math.round(baseCol.b * (1 - q) + ridgeCol.b * q),
+            };
+          } else {
+            col = sampleSand(cat, x, gy);
           }
         } else {
           // ZONE E COASTAL VEGETATION BELT -> ZONE F INLAND GATEWAY (100% ZERO-SEAM ORGANIC ECOTONE!)
@@ -424,21 +552,25 @@ export function buildV90BrokenShoreTerrain(
                 trailDist < trailWidth * 0.56
                   ? nFine > 0.48
                     ? humus2
-                    : sDamp
+                    : sampleSand('sand_05_wet_coastal', x, gy, 'warm')
                   : humus1;
             } else if (forestFactor > 0.18) {
               col =
                 trailDist < trailWidth * 0.58
-                  ? nMed > 0.52
-                    ? sDryMid
-                    : sDryDark
-                  : sDamp;
+                  ? sampleSand('sand_02_coarse_grain', x, gy)
+                  : sampleSand('sand_09_eroded_washed', x, gy);
             } else {
-              col = trailDist < trailWidth * 0.58 ? (nMed > 0.52 ? sDryHi : sDryWarm) : sDryMid;
+              col =
+                trailDist < trailWidth * 0.58
+                  ? sampleSand('sand_03_warm_golden', x, gy)
+                  : sampleSand('sand_01_fine_natural', x, gy);
             }
           } else if (vegDist < 48 + (nBroad - 0.5) * 26) {
-            if (vegDist < 18 + (nFine - 0.5) * 12) {
-              col = nFine > 0.54 ? sage1 : sDryMid;
+            if (vegDist < 22 + (nFine - 0.5) * 12) {
+              const grassW = Math.max(0, Math.min(1, vegDist / 20));
+              col = lobePick(grassW, x, gy, 1511)
+                ? (nMed > 0.48 ? sage1 : g1)
+                : sampleSand(nBroad > 0.52 ? 'sand_02_coarse_grain' : 'sand_01_fine_natural', x, gy);
             } else {
               col = nMed > 0.58 ? g2 : nMed > 0.34 ? sage0 : g1;
             }
@@ -818,21 +950,16 @@ export function buildV90BrokenShoreTerrain(
           setRgb(rgba, W, H, x + 1, ly - 1, oFoamHi);
         }
       }
-    } else if (gy < sy - 50 && hash2(i, 8, 821) < 0.016) {
-      // Tactile dry beach pebbles, crushed shell bits & wind-blown dune tufts!
+    } else if (gy < sy - 50 && hash2(i, 8, 821) < 0.008) {
+      // Tasteful bleached seashells & occasional sea-worn shoreline accent pebbles
+      // (artisanal sand grains, wind ripples, drift crests & gravel beds are rendered directly by V12.0 tiles!)
       const kind = hash2(i, 9, 821);
-      if (kind > 0.56) {
+      if (kind > 0.55) {
         drawFlatStone(rgba, W, H, x, ly, 2, 1, sDamp, rockMid, rockHi);
-      } else if (kind > 0.22) {
+      } else {
         setRgb(rgba, W, H, x, ly, oFoamHi);
         setRgb(rgba, W, H, x + 1, ly, sDryCream);
         setRgb(rgba, W, H, x, ly + 1, sDryDark);
-      } else {
-        // Subtle 5px sunlit wind-sand micro-facet
-        for (let dx = -2; dx <= 2; dx++) {
-          setRgb(rgba, W, H, x + dx, ly, Math.abs(dx) < 2 ? sDryCream : sDryHi);
-          setRgb(rgba, W, H, x + dx, ly + 1, sDryMid);
-        }
       }
       botanicalStamps++;
     }
@@ -862,8 +989,9 @@ export function buildV90BrokenShoreTerrain(
           const n = vnoise(lx + dx, ly + dy, 14, 921);
           if (d < 0.88) {
             blendRgb(rgba, W, H, lx + dx, ly + dy, charPlum, (1 - d / 0.88) * 0.44);
-          } else if (dy > -4 && n > 0.40) {
-            setRgb(rgba, W, H, lx + dx, ly + dy, dy > 7 ? sDryCream : sDryHi);
+          } else if (skewY > 2 && n > 0.46) {
+            const bermAlpha = Math.max(0, Math.min(1, (1.22 - d) / 0.34)) * 0.65;
+            blendRgb(rgba, W, H, lx + dx, ly + dy, skewY > 10 ? sDryCream : sDryHi, bermAlpha);
           }
         }
       }

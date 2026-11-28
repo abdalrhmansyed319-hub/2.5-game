@@ -24,7 +24,7 @@ const CAM_LIMIT_BOTTOM: int = 2860
 
 const DEFAULT_SPAWN_POS: Vector2 = Vector2(1024.0, 822.0)
 
-const GRASS_POOL_SIZE: int = 144
+const GRASS_POOL_SIZE: int = 192
 const FOOTSTEP_BEND_DURATION: float = 0.48
 const FOOTSTEP_BEND_RELEASE: float = 0.14
 
@@ -130,6 +130,8 @@ var _tuft_phase: PackedFloat32Array = PackedFloat32Array()
 var _tuft_sens: PackedFloat32Array = PackedFloat32Array()
 var _tuft_bend_timer: PackedFloat32Array = PackedFloat32Array()
 var _tuft_bend_side: PackedInt32Array = PackedInt32Array()
+var _tuft_slot: PackedInt32Array = PackedInt32Array()
+var _free_tuft_slots: Array[int] = []
 var _active_bend_indices: Array[int] = []
 var _tuft_pool: Array[Sprite2D] = []
 
@@ -326,8 +328,7 @@ func get_warp_point(index_zero_based: int) -> Dictionary:
 func scan_ecological_sites(world_pos: Vector2, scan_radius: float) -> PackedStringArray:
 	var hits: PackedStringArray = PackedStringArray()
 	for site: Dictionary in ECOLOGICAL_SCAN_SITES:
-		var pos_v: Variant = site.get("pos", Vector2.ZERO)
-		var site_pos: Vector2 = pos_v as Vector2 if pos_v is Vector2 else Vector2.ZERO
+		var site_pos: Vector2 = _dict_vec2(site, "pos", Vector2.ZERO)
 		var site_r: float = _dict_float(site, "radius", 96.0)
 		var combined_r: float = maxf(scan_radius, site_r)
 		if world_pos.distance_to(site_pos) <= combined_r:
@@ -343,8 +344,7 @@ func sample_nearest_feature(world_pos: Vector2, max_dist: float = 115.0) -> Stri
 	var best_name: String = ""
 	var best_d: float = max_dist
 	for site: Dictionary in ECOLOGICAL_SCAN_SITES:
-		var pos_v: Variant = site.get("pos", Vector2.ZERO)
-		var site_pos: Vector2 = pos_v as Vector2 if pos_v is Vector2 else Vector2.ZERO
+		var site_pos: Vector2 = _dict_vec2(site, "pos", Vector2.ZERO)
 		var d: float = world_pos.distance_to(site_pos)
 		if d < best_d:
 			best_d = d
@@ -352,7 +352,7 @@ func sample_nearest_feature(world_pos: Vector2, max_dist: float = 115.0) -> Stri
 	return best_name
 
 
-func step_living_ecosystem(delta: float, player: PlayerController) -> void:
+func step_living_ecosystem(delta: float, player: PlayerController, apply_player_atmosphere: bool = true) -> void:
 	_tracked_player = player
 	_time_sec += delta
 	if _manual_gust_timer > 0.0:
@@ -398,7 +398,7 @@ func step_living_ecosystem(delta: float, player: PlayerController) -> void:
 		var floor_mat: ShaderMaterial = _forest_floor.material as ShaderMaterial
 		floor_mat.set_shader_parameter("player_world_pos", player.global_position)
 
-	# Frustum-cull & animate 718 living grass/fern/wildflower tufts into 144 pooled Sprite2Ds
+	# Frustum-cull & animate living grass/fern/wildflower tufts with persistent stable slot ownership
 	var cam: Camera2D = player.get_camera()
 	var cam_center: Vector2 = cam.get_screen_center_position() if cam != null else player.global_position
 	var vx0: float = cam_center.x - 356.0
@@ -408,9 +408,22 @@ func step_living_ecosystem(delta: float, player: PlayerController) -> void:
 
 	var p_pos: Vector2 = player.global_position
 	var is_moving: bool = player.velocity.length_squared() > 25.0
-	var pool_idx: int = 0
 	var total_tufts: int = _tuft_x.size()
 
+	# Pass 1: Release slots for tufts that left the camera frustum first.
+	for i: int in range(total_tufts):
+		var slot: int = _tuft_slot[i]
+		if slot < 0:
+			continue
+		var tx: float = _tuft_x[i]
+		var ty: float = _tuft_y[i]
+		if tx < vx0 or tx > vx1 or ty < vy0 or ty > vy1:
+			_tuft_pool[slot].visible = false
+			_free_tuft_slots.append(slot)
+			_tuft_slot[i] = -1
+
+	# Pass 2: Animate visible tufts in place (zero physics-interpolation streaking / Y-sort flicker).
+	var visible_count: int = 0
 	for i: int in range(total_tufts):
 		var tx: float = _tuft_x[i]
 		var ty: float = _tuft_y[i]
@@ -425,16 +438,27 @@ func step_living_ecosystem(delta: float, player: PlayerController) -> void:
 				_tuft_bend_timer[i] = FOOTSTEP_BEND_DURATION
 				_tuft_bend_side[i] = 1 if tx >= p_pos.x else -1
 
-		if pool_idx >= GRASS_POOL_SIZE:
-			continue
-		var spr: Sprite2D = _tuft_pool[pool_idx]
-		pool_idx += 1
-		spr.visible = true
-		spr.position = Vector2(tx, ty)
+		var slot: int = _tuft_slot[i]
+		if slot < 0:
+			if _free_tuft_slots.is_empty():
+				continue
+			var last_free: int = _free_tuft_slots.size() - 1
+			slot = _free_tuft_slots[last_free]
+			_free_tuft_slots.remove_at(last_free)
+			_tuft_slot[i] = slot
+			var acquired: Sprite2D = _tuft_pool[slot]
+			acquired.position = Vector2(tx, ty)
+			acquired.reset_physics_interpolation()
+			acquired.visible = true
+
+		visible_count += 1
+		var spr: Sprite2D = _tuft_pool[slot]
 
 		var f_col: int = 0
 		if _tuft_bend_timer[i] > FOOTSTEP_BEND_RELEASE:
 			f_col = 4 if _tuft_bend_side[i] < 0 else 5
+		elif _tuft_bend_timer[i] > 0.0:
+			f_col = 3 if _tuft_bend_side[i] < 0 else 1
 		else:
 			var travel: float = sin(_time_sec * (1.35 + gust_strength * 1.1) - tx * 0.011 + ty * 0.0038)
 			var local_w: float = (
@@ -451,10 +475,8 @@ func step_living_ecosystem(delta: float, player: PlayerController) -> void:
 				f_col = 3
 		spr.frame_coords = Vector2i(f_col, _tuft_row[i])
 
-	_visible_tufts_drawn = pool_idx
+	_visible_tufts_drawn = visible_count
 	_active_bent_tufts = _active_bend_indices.size()
-	for r: int in range(pool_idx, GRASS_POOL_SIZE):
-		_tuft_pool[r].visible = false
 
 	# Animate reactive woodland butterflies & glowing twilight moths (V11.0 stealth/sprint/lens aware!)
 	var critter_total: int = _critter_nodes.size()
@@ -486,8 +508,8 @@ func step_living_ecosystem(delta: float, player: PlayerController) -> void:
 			# Calm curiosity when Mara crouches softly nearby!
 			target = target.lerp(p_pos + Vector2(0.0, -28.0), 0.22)
 			flutter_rate = 7.5
-		cs.position = cs.position.lerp(target, minf(1.0, delta * 5.0)) if cs.position != Vector2.ZERO else target
-		cs.frame_coords = Vector2i(int(_time_sec * flutter_rate + ph * 4.0) % 4, _critter_kind[ci])
+		cs.position = cs.position.lerp(target, minf(1.0, delta * 5.0))
+		cs.frame_coords = Vector2i(posmod(int(floor(_time_sec * flutter_rate + ph * 4.0)), 4), _critter_kind[ci])
 		if _critter_kind[ci] == 2:
 			var glow: float = (0.86 + 0.14 * sin(_time_sec * 3.8 + ph)) * twilight_glow
 			cs.modulate = Color(glow, glow, glow, 0.96)
@@ -504,8 +526,9 @@ func step_living_ecosystem(delta: float, player: PlayerController) -> void:
 		var mp: float = (0.86 + 0.14 * sin(_time_sec * 2.1) + _biolum_scan_boost * 0.25) * twilight_glow
 		_v110_nw_mycelium.modulate = Color(mp, mp, mp, 1.0)
 
-	# V10.0: RimlandsPrototype blends lighting tint & occlusion seamlessly across Forest <-> Broken Shore!
-	if p_pos.y < 1360.0:
+	# V12.0: Single-authority player tint & occlusion — RimlandsPrototype owns unified blending
+	# across Forest <-> Broken Shore (passing apply_player_atmosphere=false).
+	if apply_player_atmosphere and p_pos.y < 1360.0:
 		player.set_lighting_tint(_compute_player_lighting_tint(p_pos))
 		player.set_occluded_peek(_compute_player_occluded(p_pos))
 
@@ -582,54 +605,61 @@ func _load_living_ecosystem_data() -> void:
 	if not (parsed is Dictionary):
 		push_error("VerdantLivingForest: Failed to parse living ecosystem JSON.")
 		return
-	var root_dict: Dictionary = parsed as Dictionary
+	var root_dict: Dictionary = parsed
 
 	var tufts_v: Variant = root_dict.get("tufts", [])
 	if tufts_v is Array:
-		var tufts_arr: Array = tufts_v as Array
+		var tufts_arr: Array = tufts_v
 		for item: Variant in tufts_arr:
 			if item is Dictionary:
-				var d: Dictionary = item as Dictionary
-				_tuft_x.append(_dict_float(d, "x", 0.0))
-				_tuft_y.append(_dict_float(d, "y", 0.0))
-				_tuft_row.append(_dict_int(d, "row", 0))
+				var d: Dictionary = item
+				_tuft_x.append(roundf(_dict_float(d, "x", 0.0)))
+				_tuft_y.append(roundf(_dict_float(d, "y", 0.0)))
+				_tuft_row.append(clampi(_dict_int(d, "row", 0), 0, 7))
 				_tuft_phase.append(_dict_float(d, "phase", 0.0))
 				_tuft_sens.append(_dict_float(d, "sens", 1.0))
 				_tuft_bend_timer.append(0.0)
 				_tuft_bend_side.append(0)
+				_tuft_slot.append(-1)
 
 	var critters_v: Variant = root_dict.get("critters", [])
 	if critters_v is Array:
-		var critters_arr: Array = critters_v as Array
+		var critters_arr: Array = critters_v
 		for item: Variant in critters_arr:
 			if item is Dictionary:
-				var d: Dictionary = item as Dictionary
+				var d: Dictionary = item
 				_critter_x.append(_dict_float(d, "x", 0.0))
 				_critter_y.append(_dict_float(d, "y", 0.0))
 				_critter_rx.append(_dict_float(d, "rx", 36.0))
 				_critter_ry.append(_dict_float(d, "ry", 24.0))
 				_critter_speed.append(_dict_float(d, "speed", 0.65))
 				_critter_phase.append(_dict_float(d, "phase", 0.0))
-				_critter_kind.append(_dict_int(d, "kind", 0))
+				_critter_kind.append(clampi(_dict_int(d, "kind", 0), 0, 2))
 
-	# Pre-allocate fixed frustum-culled Sprite2D pool inside YSortWorld
-	for _i: int in range(GRASS_POOL_SIZE):
+	# Pre-allocate fixed frustum-culled Sprite2D pool inside YSortWorld (interpolation disabled for static roots)
+	_free_tuft_slots.clear()
+	for i: int in range(GRASS_POOL_SIZE):
 		var s := Sprite2D.new()
+		s.name = "ForestTuftPool_%03d" % i
 		s.texture = TEX_TUFTS
 		s.hframes = 6
 		s.vframes = 8
-		s.offset = Vector2(0.0, -9.0)
+		s.offset = Vector2(0.0, -10.0)
 		s.visible = false
+		s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		_ysort_world.add_child(s)
 		_tuft_pool.append(s)
+		_free_tuft_slots.append(GRASS_POOL_SIZE - 1 - i)
 
-	# Create lightweight animated butterflies & glowing twilight moths
+	# Create lightweight animated butterflies & glowing twilight moths initialized at patrol origins
 	for ci: int in range(_critter_x.size()):
 		var cs := Sprite2D.new()
 		cs.texture = TEX_CRITTERS
 		cs.hframes = 4
 		cs.vframes = 3
 		cs.frame_coords = Vector2i(0, _critter_kind[ci])
+		cs.position = Vector2(_critter_x[ci], _critter_y[ci])
+		cs.reset_physics_interpolation()
 		_critters_layer.add_child(cs)
 		_critter_nodes.append(cs)
 
@@ -639,8 +669,7 @@ func _spawn_embedded_scannable_flora() -> void:
 		var flora_node: Node = FLORA_SCENE.instantiate()
 		if flora_node is FloraProp:
 			var flora: FloraProp = flora_node as FloraProp
-			var pos_v: Variant = entry.get("pos", Vector2.ZERO)
-			flora.position = pos_v as Vector2 if pos_v is Vector2 else Vector2.ZERO
+			flora.position = _dict_vec2(entry, "pos", Vector2.ZERO)
 			flora.configure(
 				_dict_int(entry, "species", 2),
 				_dict_int(entry, "variant", 0),
@@ -749,13 +778,12 @@ func _on_debug_draw() -> void:
 		var poly_v: Variant = item.get("poly")
 		if not (node_v is Node2D) or not (poly_v is PackedVector2Array):
 			continue
-		var node: Node2D = node_v as Node2D
-		var poly: PackedVector2Array = poly_v as PackedVector2Array
-		if poly.is_empty():
+		var node: Node2D = node_v
+		var poly: PackedVector2Array = poly_v
+		if poly.size() < 3:
 			continue
 		var role: String = _dict_str(item, "role", "solid_trunk")
-		var col_v: Variant = role_colors.get(role, Color.RED)
-		var col: Color = col_v as Color if col_v is Color else Color.RED
+		var col: Color = _dict_color(role_colors, role, Color.RED)
 		var world_pts := PackedVector2Array()
 		for pt: Vector2 in poly:
 			world_pts.append(node.global_position + pt)
@@ -769,13 +797,12 @@ func _on_debug_draw() -> void:
 		var poly_v: Variant = item.get("poly")
 		if not (node_v is Node2D) or not (poly_v is PackedVector2Array):
 			continue
-		var node: Node2D = node_v as Node2D
-		var poly: PackedVector2Array = poly_v as PackedVector2Array
-		if poly.is_empty():
+		var node: Node2D = node_v
+		var poly: PackedVector2Array = poly_v
+		if poly.size() < 3:
 			continue
 		var role: String = _dict_str(item, "role", "slow_thicket")
-		var col_v: Variant = role_colors.get(role, Color.GREEN)
-		var col: Color = col_v as Color if col_v is Color else Color.GREEN
+		var col: Color = _dict_color(role_colors, role, Color.GREEN)
 		var world_pts := PackedVector2Array()
 		for pt: Vector2 in poly:
 			world_pts.append(node.global_position + pt)
@@ -795,18 +822,22 @@ func _on_debug_draw() -> void:
 func _dict_float(d: Dictionary, key: String, fallback: float) -> float:
 	var v: Variant = d.get(key, fallback)
 	if v is float:
-		return v as float
+		var f: float = v
+		return f
 	if v is int:
-		return float(v as int)
+		var n: int = v
+		return float(n)
 	return fallback
 
 
 func _dict_int(d: Dictionary, key: String, fallback: int) -> int:
 	var v: Variant = d.get(key, fallback)
 	if v is int:
-		return v as int
+		var n: int = v
+		return n
 	if v is float:
-		return int(v as float)
+		var f: float = v
+		return int(f)
 	return fallback
 
 
@@ -815,3 +846,19 @@ func _dict_str(d: Dictionary, key: String, fallback: String) -> String:
 	if v == null:
 		return fallback
 	return str(v)
+
+
+func _dict_vec2(d: Dictionary, key: String, fallback: Vector2) -> Vector2:
+	var v: Variant = d.get(key, fallback)
+	if v is Vector2:
+		var p: Vector2 = v
+		return p
+	return fallback
+
+
+func _dict_color(d: Dictionary, key: String, fallback: Color) -> Color:
+	var v: Variant = d.get(key, fallback)
+	if v is Color:
+		var c: Color = v
+		return c
+	return fallback

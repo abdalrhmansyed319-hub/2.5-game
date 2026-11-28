@@ -25,6 +25,7 @@ const SCRIPTS_TO_CHECK: PackedStringArray = [
 	"res://world/world_chunk_streamer.gd",
 	"res://world/living_forest/verdant_living_forest.gd",
 	"res://world/broken_shore/verdant_broken_shore.gd",
+	"res://world/broken_shore/sand_showcase_preview.gd",
 	"res://world/rimlands_prototype.gd",
 	"res://world/props/singing_reedwood_tree.gd",
 	"res://world/flora/flora_prop.gd",
@@ -42,6 +43,7 @@ const SCENES_TO_CHECK: PackedStringArray = [
 	"res://world/landmarks/drop_pod_clearing.tscn",
 	"res://world/living_forest/verdant_living_forest.tscn",
 	"res://world/broken_shore/verdant_broken_shore.tscn",
+	"res://world/broken_shore/sand_showcase_preview.tscn",
 	"res://ui/prototype_hud.tscn",
 	"res://world/rimlands_prototype.tscn",
 ]
@@ -67,7 +69,7 @@ var _prototype_instance: Node = null
 
 
 func _ready() -> void:
-	print("[SMOKE] === VERDANT SIGNAL Production V9.0 + V8.0 Godot 4.7.2 Headless Smoke Runner ===")
+	print("[SMOKE] === VERDANT SIGNAL Production V12.0 Godot 4.7.2 Headless Smoke Runner ===")
 	_check_autoloads_and_inputs()
 	_check_scripts_and_scenes()
 	_check_assets_and_tileset()
@@ -164,6 +166,32 @@ func _check_assets_and_tileset() -> void:
 		_record_fail("Missing V11.0 Art of Immersion assets/audio: " + ", ".join(missing_v110))
 	else:
 		print("[SMOKE] V11.0 Art of Immersion micro-storytelling sprites & audio verified (%d paths)" % AssetPaths.V110_REQUIRED_PATHS.size())
+
+	var missing_v120: PackedStringArray = AssetPaths.verify_v120_artisanal_sand_assets()
+	if not missing_v120.is_empty():
+		_record_fail("Missing V12.0 Artisanal Sand assets: " + ", ".join(missing_v120))
+	else:
+		print("[SMOKE] V12.0 Artisanal Sand collection verified (%d paths)" % AssetPaths.V120_REQUIRED_PATHS.size())
+
+	var showcase_res: Resource = ResourceLoader.load("res://world/broken_shore/sand_showcase_preview.tscn")
+	if showcase_res is PackedScene:
+		var showcase_scene: PackedScene = showcase_res
+		var showcase_node: Node = showcase_scene.instantiate()
+		add_child(showcase_node)
+		if showcase_node.has_method("get_showcase_summary"):
+			var summary_raw: Variant = showcase_node.call("get_showcase_summary")
+			if summary_raw is Dictionary:
+				var summary: Dictionary = summary_raw
+				if not bool(summary.get("atlas_loaded", false)) or int(summary.get("category_count", 0)) != 10:
+					_record_fail("SandShowcasePreview failed summary check: " + str(summary))
+				else:
+					print("[SMOKE] SandShowcasePreview OK (categories=%d, tiling_sprites=%d)" % [
+						int(summary.get("category_count", 0)),
+						int(summary.get("tiling_sprites", 0)),
+					])
+		showcase_node.queue_free()
+	else:
+		_record_fail("Cannot instantiate SandShowcasePreview scene")
 
 	var char_paths: PackedStringArray = PackedStringArray([
 		AssetPaths.MARA_ORIG_IDLE_PATH,
@@ -329,9 +357,11 @@ func _finish_smoke_run() -> void:
 		if forest_n is VerdantLivingForest and player_ctrl != null:
 			var vlf2: VerdantLivingForest = forest_n as VerdantLivingForest
 			player_ctrl.position = VerdantLivingForest.DEFAULT_SPAWN_POS
+			player_ctrl.reset_physics_interpolation()
 			if player_ctrl.get_camera() != null:
 				player_ctrl.get_camera().reset_smoothing()
-			vlf2.step_living_ecosystem(0.016, player_ctrl)
+				player_ctrl.get_camera().reset_physics_interpolation()
+			vlf2.step_living_ecosystem(0.016, player_ctrl, false)
 			var total_tufts: int = vlf2.get_total_tuft_count()
 			var visible_tufts: int = vlf2.get_visible_tuft_count()
 			var critters: int = vlf2.get_critter_count()
@@ -356,6 +386,9 @@ func _finish_smoke_run() -> void:
 			var sample_name: String = vlf2.sample_nearest_feature(Vector2(1694.0, 466.0))
 			if sample_name.is_empty():
 				_record_fail("Field sample near Waystone Spiral returned empty feature")
+
+			# 3. Verify V12.0 strict 4-direction movement matrix (12 cases + zero-diagonal guarantee)
+			_verify_four_direction_movement(player_ctrl)
 		else:
 			_record_fail("VerdantLivingForest missing from RimlandsPrototype")
 
@@ -367,3 +400,101 @@ func _finish_smoke_run() -> void:
 		return
 	print("[SMOKE] RESULT: FAIL (%d failures)" % _failures.size())
 	get_tree().quit(1)
+
+
+func _verify_four_direction_movement(p: PlayerController) -> void:
+	var spd: float = 96.0
+	# Case 1-4: Single cardinal directions
+	p.reset_cardinal_input_state()
+	var v_up: Vector2 = p.resolve_cardinal_velocity_from_flags(true, false, false, false, spd)
+	if v_up != Vector2(0.0, -spd) or p.facing_row != PlayerController.DIR_UP:
+		_record_fail("4-dir Case 1 (UP) failed: vel=%s facing=%d" % [str(v_up), p.facing_row])
+
+	p.reset_cardinal_input_state()
+	var v_down: Vector2 = p.resolve_cardinal_velocity_from_flags(false, true, false, false, spd)
+	if v_down != Vector2(0.0, spd) or p.facing_row != PlayerController.DIR_DOWN:
+		_record_fail("4-dir Case 2 (DOWN) failed: vel=%s facing=%d" % [str(v_down), p.facing_row])
+
+	p.reset_cardinal_input_state()
+	var v_left: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, true, false, spd)
+	if v_left != Vector2(-spd, 0.0) or p.facing_row != PlayerController.DIR_LEFT:
+		_record_fail("4-dir Case 3 (LEFT) failed: vel=%s facing=%d" % [str(v_left), p.facing_row])
+
+	p.reset_cardinal_input_state()
+	var v_right: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, false, true, spd)
+	if v_right != Vector2(spd, 0.0) or p.facing_row != PlayerController.DIR_RIGHT:
+		_record_fail("4-dir Case 4 (RIGHT) failed: vel=%s facing=%d" % [str(v_right), p.facing_row])
+
+	# Case 5: Hold RIGHT, then press UP -> stays RIGHT, then release RIGHT -> switches cleanly to UP
+	p.reset_cardinal_input_state()
+	p.resolve_cardinal_velocity_from_flags(false, false, false, true, spd)
+	var v_ru: Vector2 = p.resolve_cardinal_velocity_from_flags(true, false, false, true, spd)
+	if v_ru != Vector2(spd, 0.0) or p.facing_row != PlayerController.DIR_RIGHT:
+		_record_fail("4-dir Case 5a (RIGHT+UP priority) failed: vel=%s facing=%d" % [str(v_ru), p.facing_row])
+	var v_ru_rel: Vector2 = p.resolve_cardinal_velocity_from_flags(true, false, false, false, spd)
+	if v_ru_rel != Vector2(0.0, -spd) or p.facing_row != PlayerController.DIR_UP:
+		_record_fail("4-dir Case 5b (release RIGHT -> UP) failed: vel=%s facing=%d" % [str(v_ru_rel), p.facing_row])
+
+	# Case 6: Hold UP, then press RIGHT -> stays UP, then release UP -> switches cleanly to RIGHT
+	p.reset_cardinal_input_state()
+	p.resolve_cardinal_velocity_from_flags(true, false, false, false, spd)
+	var v_ur: Vector2 = p.resolve_cardinal_velocity_from_flags(true, false, false, true, spd)
+	if v_ur != Vector2(0.0, -spd) or p.facing_row != PlayerController.DIR_UP:
+		_record_fail("4-dir Case 6a (UP+RIGHT priority) failed: vel=%s facing=%d" % [str(v_ur), p.facing_row])
+	var v_ur_rel: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, false, true, spd)
+	if v_ur_rel != Vector2(spd, 0.0) or p.facing_row != PlayerController.DIR_RIGHT:
+		_record_fail("4-dir Case 6b (release UP -> RIGHT) failed: vel=%s facing=%d" % [str(v_ur_rel), p.facing_row])
+
+	# Case 7: Hold LEFT, then press DOWN -> stays LEFT, then release LEFT -> switches cleanly to DOWN
+	p.reset_cardinal_input_state()
+	p.resolve_cardinal_velocity_from_flags(false, false, true, false, spd)
+	var v_ld: Vector2 = p.resolve_cardinal_velocity_from_flags(false, true, true, false, spd)
+	if v_ld != Vector2(-spd, 0.0) or p.facing_row != PlayerController.DIR_LEFT:
+		_record_fail("4-dir Case 7a (LEFT+DOWN priority) failed: vel=%s facing=%d" % [str(v_ld), p.facing_row])
+	var v_ld_rel: Vector2 = p.resolve_cardinal_velocity_from_flags(false, true, false, false, spd)
+	if v_ld_rel != Vector2(0.0, spd) or p.facing_row != PlayerController.DIR_DOWN:
+		_record_fail("4-dir Case 7b (release LEFT -> DOWN) failed: vel=%s facing=%d" % [str(v_ld_rel), p.facing_row])
+
+	# Case 8: Hold DOWN, then press LEFT -> stays DOWN, then release DOWN -> switches cleanly to LEFT
+	p.reset_cardinal_input_state()
+	p.resolve_cardinal_velocity_from_flags(false, true, false, false, spd)
+	var v_dl: Vector2 = p.resolve_cardinal_velocity_from_flags(false, true, true, false, spd)
+	if v_dl != Vector2(0.0, spd) or p.facing_row != PlayerController.DIR_DOWN:
+		_record_fail("4-dir Case 8a (DOWN+LEFT priority) failed: vel=%s facing=%d" % [str(v_dl), p.facing_row])
+	var v_dl_rel: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, true, false, spd)
+	if v_dl_rel != Vector2(-spd, 0.0) or p.facing_row != PlayerController.DIR_LEFT:
+		_record_fail("4-dir Case 8b (release DOWN -> LEFT) failed: vel=%s facing=%d" % [str(v_dl_rel), p.facing_row])
+
+	# Case 9 & 10: Opposite-direction conflicts (LEFT+RIGHT and UP+DOWN) cancel cleanly without jitter
+	p.reset_cardinal_input_state()
+	p.resolve_cardinal_velocity_from_flags(false, false, true, false, spd)
+	var v_lr: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, true, true, spd)
+	if v_lr != Vector2.ZERO or p.facing_row != PlayerController.DIR_LEFT:
+		_record_fail("4-dir Case 9 (LEFT+RIGHT cancel) failed: vel=%s facing=%d" % [str(v_lr), p.facing_row])
+
+	p.reset_cardinal_input_state()
+	p.resolve_cardinal_velocity_from_flags(true, false, false, false, spd)
+	var v_ud: Vector2 = p.resolve_cardinal_velocity_from_flags(true, true, false, false, spd)
+	if v_ud != Vector2.ZERO or p.facing_row != PlayerController.DIR_UP:
+		_record_fail("4-dir Case 10 (UP+DOWN cancel) failed: vel=%s facing=%d" % [str(v_ud), p.facing_row])
+
+	# Case 11: Rapid alternating presses across all 16 input combinations NEVER produce diagonal velocity
+	p.reset_cardinal_input_state()
+	for mask: int in range(16):
+		var u: bool = (mask & 1) != 0
+		var d: bool = (mask & 2) != 0
+		var l: bool = (mask & 4) != 0
+		var r: bool = (mask & 8) != 0
+		var v: Vector2 = p.resolve_cardinal_velocity_from_flags(u, d, l, r, spd)
+		if absf(v.x) > 0.001 and absf(v.y) > 0.001:
+			_record_fail("4-dir Case 11 (mask %d) produced diagonal velocity: %s" % [mask, str(v)])
+
+	# Case 12: Idle preserves last valid facing direction after releasing all keys
+	p.reset_cardinal_input_state()
+	p.resolve_cardinal_velocity_from_flags(false, false, true, false, spd)
+	var v_idle: Vector2 = p.resolve_cardinal_velocity_from_flags(false, false, false, false, spd)
+	if v_idle != Vector2.ZERO or p.facing_row != PlayerController.DIR_LEFT:
+		_record_fail("4-dir Case 12 (idle facing preserve) failed: vel=%s facing=%d" % [str(v_idle), p.facing_row])
+
+	p.reset_cardinal_input_state()
+	print("[SMOKE] Strict 4-direction movement matrix PASSED (12/12 cases + all 16 key masks)")

@@ -92,6 +92,23 @@ const V110_REQUIRED_PATHS: PackedStringArray = [
 	"res://audio/ambient/waymarker_resonance.wav",
 ]
 
+const V120_REQUIRED_PATHS: PackedStringArray = [
+	"res://assets/world/broken_shore/sand_artisanal/v120_artisanal_sand_master_atlas_256x320.png",
+	"res://assets/world/broken_shore/sand_artisanal/v120_artisanal_sand_catalog.json",
+	"res://assets/world/broken_shore/sand_artisanal/sand_01_fine_natural_256x32.png",
+	"res://assets/world/broken_shore/sand_artisanal/sand_02_coarse_grain_256x32.png",
+	"res://assets/world/broken_shore/sand_artisanal/sand_03_warm_golden_256x32.png",
+	"res://assets/world/broken_shore/sand_artisanal/sand_04_ochre_amber_256x32.png",
+	"res://assets/world/broken_shore/sand_artisanal/sand_05_wet_coastal_256x32.png",
+	"res://assets/world/broken_shore/sand_artisanal/sand_06_wind_ripples_256x32.png",
+	"res://assets/world/broken_shore/sand_artisanal/sand_07_accumulations_256x32.png",
+	"res://assets/world/broken_shore/sand_artisanal/sand_08_stones_pebbles_256x32.png",
+	"res://assets/world/broken_shore/sand_artisanal/sand_09_eroded_washed_256x32.png",
+	"res://assets/world/broken_shore/sand_artisanal/sand_10_transitions_256x32.png",
+	"res://world/broken_shore/sand_showcase_preview.tscn",
+	"res://world/broken_shore/sand_showcase_preview.gd",
+]
+
 
 static func get_production_path(asset_id: String) -> String:
 	match asset_id:
@@ -207,6 +224,14 @@ static func verify_v100_living_world_assets() -> PackedStringArray:
 static func verify_v110_immersion_assets() -> PackedStringArray:
 	var missing: PackedStringArray = PackedStringArray()
 	for res_path: String in V110_REQUIRED_PATHS:
+		if not ResourceLoader.exists(res_path) and not FileAccess.file_exists(res_path):
+			missing.append(res_path)
+	return missing
+
+
+static func verify_v120_artisanal_sand_assets() -> PackedStringArray:
+	var missing: PackedStringArray = PackedStringArray()
+	for res_path: String in V120_REQUIRED_PATHS:
 		if not ResourceLoader.exists(res_path) and not FileAccess.file_exists(res_path):
 			missing.append(res_path)
 	return missing

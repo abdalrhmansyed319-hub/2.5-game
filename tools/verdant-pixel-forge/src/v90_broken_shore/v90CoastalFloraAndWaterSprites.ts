@@ -11,6 +11,24 @@ function setPx(bmp: SpriteBitmap, x: number, y: number, c: RGB, a = 255): void {
   bmp.rgba[o + 3] = a;
 }
 
+/** Cell-clamped pixel writer with 1px transparent perimeter gutter (zero cross-cell bleed!). */
+function setCellPx(
+  bmp: SpriteBitmap,
+  ox: number,
+  oy: number,
+  cw: number,
+  ch: number,
+  x: number,
+  y: number,
+  c: RGB,
+  a = 255
+): void {
+  const ix = Math.round(x);
+  const iy = Math.round(y);
+  if (ix <= ox || ix >= ox + cw - 1 || iy <= oy || iy >= oy + ch - 1) return;
+  setPx(bmp, ix, iy, c, a);
+}
+
 function addOutline(bmp: SpriteBitmap, x0: number, y0: number, cw: number, ch: number, ink: RGB): void {
   const snap = new Uint8Array(cw * ch);
   for (let y = 0; y < ch; y++) {
@@ -42,17 +60,33 @@ function drawCurvedBlade(
   cBase: RGB,
   cMid: RGB,
   cTip: RGB,
-  thick = false
+  thick = false,
+  cellBounds?: { ox: number; oy: number; cw: number; ch: number }
 ): void {
   const steps = Math.max(4, Math.ceil(h * 1.5));
+  let safeLean = lean;
+  if (cellBounds) {
+    const minTipX = cellBounds.ox + 2;
+    const maxTipX = cellBounds.ox + cellBounds.cw - (thick ? 4 : 3);
+    const desiredTipX = bx + lean;
+    if (desiredTipX < minTipX) safeLean = minTipX - bx;
+    else if (desiredTipX > maxTipX) safeLean = maxTipX - bx;
+  }
+  const put = (x: number, y: number, c: RGB) => {
+    if (cellBounds) {
+      setCellPx(bmp, cellBounds.ox, cellBounds.oy, cellBounds.cw, cellBounds.ch, x, y, c);
+    } else {
+      setPx(bmp, x, y, c);
+    }
+  };
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
-    const x = bx + lean * t * t;
+    const x = bx + safeLean * t * t;
     const y = by - h * t;
     const c = t < 0.35 ? cBase : t < 0.78 ? cMid : cTip;
-    setPx(bmp, x, y, c);
+    put(x, y, c);
     if (thick && t < 0.65) {
-      setPx(bmp, x + 1, y, t < 0.3 ? cBase : cMid);
+      put(x + 1, y, t < 0.3 ? cBase : cMid);
     }
   }
 }
@@ -98,11 +132,13 @@ export function buildCoastalLivingGrassAtlas(): SpriteBitmap {
       const by = oy + 20;
       const wind = frameLeans[f];
       const hs = frameScaleH[f];
+      const bounds = { ox, oy, cw, ch };
+      const put = (x: number, y: number, c: RGB, a = 255) => setCellPx(bmp, ox, oy, cw, ch, x, y, c, a);
 
       // Grounded shaded botanical base pad (prevents floating hairs!)
       for (let dx = -4; dx <= 4; dx++) {
-        setPx(bmp, cx + dx, by, row === 5 ? amberDark : g0);
-        if (Math.abs(dx) <= 3) setPx(bmp, cx + dx, by - 1, row === 5 ? amberDark : g1);
+        put(cx + dx, by, row === 5 ? amberDark : g0);
+        if (Math.abs(dx) <= 3) put(cx + dx, by - 1, row === 5 ? amberDark : g1);
       }
 
       if (row === 0) {
@@ -111,12 +147,12 @@ export function buildCoastalLivingGrassAtlas(): SpriteBitmap {
           [-5, 8, -4.5], [-3, 12, -2.5], [-1, 14, 0.6], [1, 13, 2.2], [3, 11, 4.2], [5, 7, 5.4],
         ];
         for (const [dx, bh, bl] of blades) {
-          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind, g2, sandMid, sandTip);
+          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind, g2, sandMid, sandTip, false, bounds);
           if (bh >= 11) {
-            const tx = cx + dx + (bl + wind);
+            const tx = Math.max(ox + 2, Math.min(ox + cw - 3, cx + dx + (bl + wind)));
             const ty = by - 1 - bh * hs;
-            setPx(bmp, tx, ty, ivory);
-            setPx(bmp, tx + (wind >= 0 ? 1 : -1), ty + 1, sandTip);
+            put(tx, ty, ivory);
+            put(tx + (wind >= 0 ? 1 : -1), ty + 1, sandTip);
           }
         }
       } else if (row === 1) {
@@ -125,7 +161,7 @@ export function buildCoastalLivingGrassAtlas(): SpriteBitmap {
           [-5, 7, -4.8], [-3, 10, -2.4], [0, 11, 0.4], [2, 10, 2.8], [5, 7, 5.2],
         ];
         for (const [dx, bh, bl] of blades) {
-          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind * 0.9, g1, sage, tealHi, true);
+          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind * 0.9, g1, sage, tealHi, true, bounds);
         }
       } else if (row === 2) {
         // Emerald Coastal Bunch-Grass (vegetation belt)
@@ -133,61 +169,62 @@ export function buildCoastalLivingGrassAtlas(): SpriteBitmap {
           [-6, 7, -5.0], [-4, 11, -3.0], [-1, 13, -0.6], [1, 13, 1.4], [4, 10, 3.6], [6, 7, 5.4],
         ];
         for (const [dx, bh, bl] of blades) {
-          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind, g1, g3, g6, Math.abs(dx) <= 2);
+          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind, g1, g3, g6, Math.abs(dx) <= 2, bounds);
         }
       } else if (row === 3) {
         // Luminous Cyan-Tipped Tide-Blossom Clump
         const blades = [[-4, 8, -3.5], [-2, 11, -1.5], [1, 12, 1.2], [4, 9, 3.8]];
         for (const [dx, bh, bl] of blades) {
-          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind * 0.85, g1, g3, g5);
+          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind * 0.85, g1, g3, g5, false, bounds);
         }
-        const bx1 = cx - 2 + (-1.5 + wind * 0.85);
+        const bx1 = Math.max(ox + 3, Math.min(ox + cw - 4, cx - 2 + (-1.5 + wind * 0.85)));
         const by1 = by - 1 - 11 * hs;
-        const bx2 = cx + 2 + (1.8 + wind * 0.85);
+        const bx2 = Math.max(ox + 3, Math.min(ox + cw - 4, cx + 2 + (1.8 + wind * 0.85)));
         const by2 = by - 1 - 10 * hs;
         for (const [fx, fy] of [[bx1, by1], [bx2, by2]]) {
-          setPx(bmp, fx, fy - 1, tealHi);
-          setPx(bmp, fx - 1, fy, tealMid);
-          setPx(bmp, fx + 1, fy, tealMid);
-          setPx(bmp, fx, fy, ivory);
+          put(fx, fy - 1, tealHi);
+          put(fx - 1, fy, tealMid);
+          put(fx + 1, fy, tealMid);
+          put(fx, fy, ivory);
         }
       } else if (row === 4) {
         // Fleshy Jade-Teal Coastal Succulent Sprig
         const petals = [[-4, 6, -4.5], [-2, 9, -2.0], [0, 10, 0.3], [2, 9, 2.3], [4, 6, 4.5]];
         for (const [dx, bh, bl] of petals) {
-          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind * 0.45, tealDark, sage, tealHi, true);
-          setPx(bmp, cx + dx + bl + wind * 0.45, by - 1 - bh * hs, amberHi);
+          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind * 0.45, tealDark, sage, tealHi, true, bounds);
+          const tx = Math.max(ox + 2, Math.min(ox + cw - 4, cx + dx + bl + wind * 0.45));
+          put(tx, by - 1 - bh * hs, amberHi);
         }
       } else if (row === 5) {
         // Golden Amber Tide-Kelp Ribbon Frond (swaying in shallow tidepools!)
         const ribbons = [[-4, 9, -3.2], [-1, 13, 0.8], [2, 11, 3.0], [5, 8, 4.5]];
         for (const [dx, bh, bl] of ribbons) {
-          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind * 1.05, amberDark, amberMid, amberHi, true);
+          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind * 1.05, amberDark, amberMid, amberHi, true, bounds);
         }
         // Luminous honey gas-bladders
-        const gx = cx - 1 + (0.8 + wind * 1.05) * 0.8;
+        const gx = Math.max(ox + 2, Math.min(ox + cw - 6, cx - 1 + (0.8 + wind * 1.05) * 0.8));
         const gy = by - 1 - 10 * hs;
-        setPx(bmp, gx, gy, amberCore);
-        setPx(bmp, gx + 1, gy, amberHi);
-        setPx(bmp, gx, gy + 1, amberHi);
-        setPx(bmp, gx + 3, gy + 2, amberCore);
+        put(gx, gy, amberCore);
+        put(gx + 1, gy, amberHi);
+        put(gx, gy + 1, amberHi);
+        put(gx + 3, gy + 2, amberCore);
       } else if (row === 6) {
         // Rock-Crevice Fern & Coastal Moss Wrap (embeds basalt bases!)
         const fronds = [[-6, 6, -5.5], [-3, 9, -3.0], [0, 10, 0.4], [3, 9, 3.4], [6, 6, 5.8]];
         for (const [dx, bh, bl] of fronds) {
-          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind * 0.7, g0, g2, g5, true);
+          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind * 0.7, g0, g2, g5, true, bounds);
         }
       } else {
         // Inland Ecotone Meadow Grass (seamlessly matches V8.0 forest floor!)
         const blades = [[-5, 8, -4.4], [-3, 12, -2.0], [0, 13, 0.4], [3, 11, 2.8], [5, 8, 4.8]];
         for (const [dx, bh, bl] of blades) {
-          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind, g1, g4, g6, Math.abs(dx) <= 2);
+          drawCurvedBlade(bmp, cx + dx, by - 1, bh * hs, bl + wind, g1, g4, g6, Math.abs(dx) <= 2, bounds);
         }
       }
       // Crisp micro-outline on bottom shadow edge only so tufts stay lush & soft
-      setPx(bmp, cx - 3, by + 1, ink, 160);
-      setPx(bmp, cx, by + 1, ink, 175);
-      setPx(bmp, cx + 3, by + 1, ink, 160);
+      put(cx - 3, by + 1, ink, 160);
+      put(cx, by + 1, ink, 175);
+      put(cx + 3, by + 1, ink, 160);
     }
   }
   return bmp;
