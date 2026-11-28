@@ -21,7 +21,8 @@ var _hud_timer: float = 0.0
 var _region_cooldown: float = 0.0
 var _current_region_name: String = ""
 var _adapter_short: String = "unknown"
-var _last_scan_text: String = "hold Q/RMB to scan | press E to sample | Tab/J Journal"
+var _last_scan_text: String = "hold Q/RMB to scan | press E to sample | Tab/J Journal | L Light Quality"
+var _magical_lighting: MagicalWorldLighting = null
 
 @onready var _world_streamer: WorldChunkStreamer = $WorldChunkStreamer
 @onready var _living_forest: VerdantLivingForest = $VerdantLivingForest
@@ -52,6 +53,7 @@ func _ready() -> void:
 	_player.footstep_triggered.connect(_on_player_footstep)
 
 	_world_streamer.update_around_world_pos(_player.global_position)
+	_mount_magical_world_lighting()
 	_apply_lighting_mood()
 	_broken_shore.step_broken_shore(0.016, _player)
 	_living_forest.step_living_ecosystem(0.016, _player, false)
@@ -79,6 +81,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_T, KEY_F5:
 				_mood_index = (_mood_index + 1) % VerdantLivingForest.MOOD_NAMES.size()
 				_apply_lighting_mood()
+			KEY_L:
+				if _magical_lighting != null:
+					_magical_lighting.cycle_quality_preset()
+			KEY_B:
+				if _magical_lighting != null:
+					var next_on: bool = not _magical_lighting.is_lighting_enabled()
+					_magical_lighting.set_lighting_enabled(next_on)
+					_living_forest.set_legacy_sunbeams_scale(0.18 if next_on else 1.0)
 			KEY_F3:
 				_hud.toggle_telemetry()
 			KEY_F4:
@@ -139,6 +149,8 @@ func _physics_process(delta: float) -> void:
 
 	_broken_shore.step_broken_shore(delta, _player)
 	_living_forest.step_living_ecosystem(delta, _player, false)
+	if _magical_lighting != null:
+		_magical_lighting.step_lighting(delta)
 	_sync_unified_player_atmosphere(ppos)
 
 	if _region_cooldown > 0.0:
@@ -155,7 +167,11 @@ func _sync_unified_player_atmosphere(ppos: Vector2) -> void:
 	var ecotone_t: float = clampf((ppos.y - 1360.0) / 220.0, 0.0, 1.0)
 	var forest_tint: Color = _living_forest.compute_forest_player_tint(ppos)
 	var coastal_tint: Color = _broken_shore.compute_coastal_player_tint(ppos)
-	_player.set_lighting_tint(forest_tint.lerp(coastal_tint, ecotone_t))
+	var base_tint: Color = forest_tint.lerp(coastal_tint, ecotone_t)
+	if _magical_lighting != null and _magical_lighting.is_lighting_enabled():
+		var light_tint: Color = _magical_lighting.compute_player_tint(ppos)
+		base_tint = base_tint.lerp(light_tint, 0.55)
+	_player.set_lighting_tint(base_tint)
 
 	var occluded: bool = (
 		_living_forest.compute_forest_player_occlusion(ppos)
@@ -249,12 +265,44 @@ func _refresh_hud(delta: float, surf: String, in_shore: bool) -> void:
 	)
 
 
+func _mount_magical_world_lighting() -> void:
+	var shadow_anchor: Node2D = Node2D.new()
+	shadow_anchor.name = "V130UnifiedGroundShadows"
+	shadow_anchor.z_index = -4
+	add_child(shadow_anchor)
+
+	var pool_anchor: Node2D = Node2D.new()
+	pool_anchor.name = "V130UnifiedGroundPools"
+	pool_anchor.z_index = -2
+	add_child(pool_anchor)
+
+	_magical_lighting = MagicalWorldLighting.new()
+	_magical_lighting.name = "MagicalWorldLighting"
+	add_child(_magical_lighting)
+	var world_size := Vector2(2304.0, 2880.0)
+	var lmap: ImageTexture = MagicalWorldLighting.build_unified_world_lightmap(world_size)
+	var shafts: Array = MagicalWorldLighting.build_unified_world_shafts()
+	_magical_lighting.configure_world(
+		world_size,
+		lmap,
+		shadow_anchor,
+		pool_anchor,
+		[],
+		shafts
+	)
+	_living_forest.set_legacy_sunbeams_scale(0.18)
+
+
 func _apply_lighting_mood() -> void:
 	var modulate_tint: Color = _living_forest.apply_lighting_mood(_mood_index)
 	_broken_shore.apply_lighting_mood(_mood_index)
 	_time_modulate.color = modulate_tint
 	var is_twilight: bool = _living_forest.is_twilight_biolum_mood()
 	_world_streamer.set_night_mode(is_twilight)
+	if _magical_lighting != null:
+		_magical_lighting.apply_atmosphere_preset(
+			MagicalWorldLighting.get_unified_world_mood_preset(_mood_index)
+		)
 
 
 func _warp_to_zone(zone_idx: int) -> void:

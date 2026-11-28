@@ -106,6 +106,7 @@ const ZONE_WARP_POINTS: Array[Dictionary] = [
 
 var _time_sec: float = 0.0
 var _mood_idx: int = 0
+var _legacy_sunbeam_scale: float = 1.0
 var _manual_gust_timer: float = 0.0
 var _biolum_scan_boost: float = 0.0
 var _debug_collision: bool = false
@@ -190,8 +191,25 @@ func bind_player(player: PlayerController) -> void:
 func apply_lighting_mood(mood_idx: int) -> Color:
 	_mood_idx = posmod(mood_idx, MOOD_NAMES.size())
 	var beam_col: Color = MOOD_BEAM_COLORS[_mood_idx]
-	_sunbeams_sprite.modulate = beam_col
+	_sunbeams_sprite.modulate = Color(
+		beam_col.r,
+		beam_col.g,
+		beam_col.b,
+		beam_col.a * _legacy_sunbeam_scale
+	)
 	return MOOD_MODULATE_TINTS[_mood_idx]
+
+
+func set_legacy_sunbeams_scale(scale_val: float) -> void:
+	_legacy_sunbeam_scale = clampf(scale_val, 0.0, 1.0)
+	var beam_col: Color = MOOD_BEAM_COLORS[_mood_idx]
+	if _sunbeams_sprite != null:
+		_sunbeams_sprite.modulate = Color(
+			beam_col.r,
+			beam_col.g,
+			beam_col.b,
+			beam_col.a * _legacy_sunbeam_scale
+		)
 
 
 func get_mood_index() -> int:

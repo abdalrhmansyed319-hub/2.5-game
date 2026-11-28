@@ -1,0 +1,1829 @@
+{
+  "version": "v13.0-magical-lighting-showcase-r3",
+  "worldSize": [
+    1152,
+    720
+  ],
+  "lightmapSize": [
+    288,
+    180
+  ],
+  "nativeViewport": [
+    640,
+    360
+  ],
+  "presets": [
+    {
+      "id": "warm_morning_sunlight",
+      "displayName": "1. Warm Morning Sunlight (Sunlit Glade)",
+      "description": "Golden morning sunlight spilling across an open woodland glade framed by cool emerald canopy shade.",
+      "cameraCenter": [
+        810,
+        212
+      ],
+      "maraPos": [
+        774,
+        246
+      ],
+      "maraFacingRow": 2,
+      "shadowTint": [
+        0.49,
+        0.68,
+        0.82
+      ],
+      "sunMulTint": [
+        1.04,
+        1,
+        0.9
+      ],
+      "sunWarmLift": [
+        0.27,
+        0.195,
+        0.048
+      ],
+      "dappleContrast": 0.52,
+      "shaftStrength": 0.96,
+      "groundPoolStrength": 0.22,
+      "depthHazeColor": [
+        0.98,
+        0.91,
+        0.66
+      ],
+      "depthHazeStrength": 0.082,
+      "moteBrightness": 1.15,
+      "playerShadeTint": [
+        0.8,
+        0.91,
+        0.98
+      ],
+      "playerSunTint": [
+        1.07,
+        1.02,
+        0.91
+      ]
+    },
+    {
+      "id": "dense_canopy_shade",
+      "displayName": "2. Dense Canopy Shade (Cathedral Grove)",
+      "description": "Deep, luminous cool jade-teal canopy shadows preserving crisp fern, moss & bark details with piercing sun flecks.",
+      "cameraCenter": [
+        378,
+        224
+      ],
+      "maraPos": [
+        516,
+        342
+      ],
+      "maraFacingRow": 3,
+      "shadowTint": [
+        0.45,
+        0.65,
+        0.8
+      ],
+      "sunMulTint": [
+        1.03,
+        0.99,
+        0.89
+      ],
+      "sunWarmLift": [
+        0.26,
+        0.185,
+        0.042
+      ],
+      "dappleContrast": 0.58,
+      "shaftStrength": 0.9,
+      "groundPoolStrength": 0.21,
+      "depthHazeColor": [
+        0.46,
+        0.78,
+        0.84
+      ],
+      "depthHazeStrength": 0.07,
+      "moteBrightness": 1.08,
+      "playerShadeTint": [
+        0.79,
+        0.91,
+        0.99
+      ],
+      "playerSunTint": [
+        1.06,
+        1.01,
+        0.9
+      ]
+    },
+    {
+      "id": "sunlight_breaking_canopy",
+      "displayName": "3. Sunlight Breaking Through Canopy (Shaded Path)",
+      "description": "Sweeping multi-filament golden shafts cutting diagonally across a shaded forest trail, lighting dust & moss.",
+      "cameraCenter": [
+        564,
+        316
+      ],
+      "maraPos": [
+        554,
+        384
+      ],
+      "maraFacingRow": 2,
+      "shadowTint": [
+        0.47,
+        0.66,
+        0.81
+      ],
+      "sunMulTint": [
+        1.04,
+        1,
+        0.9
+      ],
+      "sunWarmLift": [
+        0.28,
+        0.2,
+        0.048
+      ],
+      "dappleContrast": 0.54,
+      "shaftStrength": 1.06,
+      "groundPoolStrength": 0.23,
+      "depthHazeColor": [
+        0.97,
+        0.89,
+        0.64
+      ],
+      "depthHazeStrength": 0.084,
+      "moteBrightness": 1.24,
+      "playerShadeTint": [
+        0.8,
+        0.91,
+        0.98
+      ],
+      "playerSunTint": [
+        1.06,
+        1.01,
+        0.91
+      ]
+    },
+    {
+      "id": "balanced_coastal_light",
+      "displayName": "4. Balanced Coastal Lighting (Artisanal Sand Ecotone)",
+      "description": "Crisp sunlit V12 artisanal sand cove meeting cool forest-edge shade — natural coastal brilliance without orange wash.",
+      "cameraCenter": [
+        596,
+        536
+      ],
+      "maraPos": [
+        586,
+        548
+      ],
+      "maraFacingRow": 2,
+      "shadowTint": [
+        0.55,
+        0.73,
+        0.87
+      ],
+      "sunMulTint": [
+        1.02,
+        1,
+        0.95
+      ],
+      "sunWarmLift": [
+        0.15,
+        0.115,
+        0.036
+      ],
+      "dappleContrast": 0.38,
+      "shaftStrength": 0.84,
+      "groundPoolStrength": 0.18,
+      "depthHazeColor": [
+        0.88,
+        0.95,
+        0.96
+      ],
+      "depthHazeStrength": 0.058,
+      "moteBrightness": 0.88,
+      "playerShadeTint": [
+        0.83,
+        0.92,
+        0.99
+      ],
+      "playerSunTint": [
+        1.05,
+        1.01,
+        0.94
+      ]
+    }
+  ],
+  "sunOpenings": [
+    {
+      "x": 806,
+      "y": 248,
+      "rx": 196,
+      "ry": 126,
+      "strength": 1,
+      "warmth": 1
+    },
+    {
+      "x": 930,
+      "y": 206,
+      "rx": 120,
+      "ry": 84,
+      "strength": 0.88,
+      "warmth": 0.88
+    },
+    {
+      "x": 540,
+      "y": 374,
+      "rx": 118,
+      "ry": 66,
+      "strength": 0.94,
+      "warmth": 0.95
+    },
+    {
+      "x": 666,
+      "y": 394,
+      "rx": 112,
+      "ry": 64,
+      "strength": 0.92,
+      "warmth": 0.92
+    },
+    {
+      "x": 404,
+      "y": 308,
+      "rx": 84,
+      "ry": 50,
+      "strength": 0.84,
+      "warmth": 0.88
+    },
+    {
+      "x": 256,
+      "y": 266,
+      "rx": 60,
+      "ry": 38,
+      "strength": 0.62,
+      "warmth": 0.65
+    },
+    {
+      "x": 590,
+      "y": 584,
+      "rx": 545,
+      "ry": 146,
+      "strength": 0.96,
+      "warmth": 0.56
+    },
+    {
+      "x": 940,
+      "y": 510,
+      "rx": 220,
+      "ry": 130,
+      "strength": 0.92,
+      "warmth": 0.6
+    }
+  ],
+  "sunShafts": [
+    {
+      "id": "shaft_glade_main",
+      "texture": "wide",
+      "x": 774,
+      "y": 162,
+      "scaleX": 1.32,
+      "scaleY": 1.14,
+      "intensity": 0.36,
+      "phase": 0.2,
+      "minQuality": 0,
+      "groundPoolX": 816,
+      "groundPoolY": 266,
+      "groundPoolRx": 1.62,
+      "groundPoolRy": 1.32
+    },
+    {
+      "id": "shaft_path_hero",
+      "texture": "wide",
+      "x": 502,
+      "y": 252,
+      "scaleX": 1.22,
+      "scaleY": 1.12,
+      "intensity": 0.38,
+      "phase": 1.4,
+      "minQuality": 0,
+      "groundPoolX": 548,
+      "groundPoolY": 374,
+      "groundPoolRx": 1.48,
+      "groundPoolRy": 1.24
+    },
+    {
+      "id": "shaft_path_east",
+      "texture": "mid",
+      "x": 626,
+      "y": 282,
+      "scaleX": 1.14,
+      "scaleY": 1.06,
+      "intensity": 0.32,
+      "phase": 2.7,
+      "minQuality": 1,
+      "groundPoolX": 668,
+      "groundPoolY": 396,
+      "groundPoolRx": 1.36,
+      "groundPoolRy": 1.14
+    },
+    {
+      "id": "shaft_cathedral_pierce",
+      "texture": "mid",
+      "x": 364,
+      "y": 204,
+      "scaleX": 1.1,
+      "scaleY": 1.06,
+      "intensity": 0.35,
+      "phase": 3.9,
+      "minQuality": 1,
+      "groundPoolX": 406,
+      "groundPoolY": 312,
+      "groundPoolRx": 1.18,
+      "groundPoolRy": 0.96
+    },
+    {
+      "id": "shaft_glade_rim",
+      "texture": "slender",
+      "x": 902,
+      "y": 134,
+      "scaleX": 1.04,
+      "scaleY": 0.98,
+      "intensity": 0.26,
+      "phase": 4.8,
+      "minQuality": 2,
+      "groundPoolX": 940,
+      "groundPoolY": 226,
+      "groundPoolRx": 1.14,
+      "groundPoolRy": 0.96
+    },
+    {
+      "id": "shaft_coastal_edge",
+      "texture": "wide",
+      "x": 734,
+      "y": 416,
+      "scaleX": 1.1,
+      "scaleY": 0.94,
+      "intensity": 0.23,
+      "phase": 5.4,
+      "minQuality": 1,
+      "groundPoolX": 774,
+      "groundPoolY": 508,
+      "groundPoolRx": 1.24,
+      "groundPoolRy": 0.98
+    }
+  ],
+  "props": [
+    {
+      "id": "cathedral_tree_nw",
+      "assetPath": "assets/world/living_forest/sprites/full_tree_broad_base.png",
+      "x": 134,
+      "y": 232,
+      "offsetY": -124,
+      "layer": "ysort",
+      "shadowRx": 146,
+      "shadowRy": 88,
+      "shadowOffX": 28,
+      "shadowOffY": -10,
+      "shadowStrength": 0.92,
+      "colRx": 42,
+      "colRy": 20,
+      "colOffY": -16
+    },
+    {
+      "id": "cathedral_tree_north",
+      "assetPath": "assets/world/living_forest/sprites/full_tree_redwood.png",
+      "x": 286,
+      "y": 196,
+      "offsetY": -148,
+      "layer": "ysort",
+      "shadowRx": 136,
+      "shadowRy": 84,
+      "shadowOffX": 24,
+      "shadowOffY": -10,
+      "shadowStrength": 0.9,
+      "colRx": 34,
+      "colRy": 18,
+      "colOffY": -14
+    },
+    {
+      "id": "cathedral_tree_mid",
+      "assetPath": "assets/world/living_forest/sprites/full_tree_rock.png",
+      "x": 454,
+      "y": 212,
+      "offsetY": -117,
+      "layer": "ysort",
+      "shadowRx": 132,
+      "shadowRy": 80,
+      "shadowOffX": 24,
+      "shadowOffY": -8,
+      "shadowStrength": 0.88,
+      "colRx": 38,
+      "colRy": 18,
+      "colOffY": -14
+    },
+    {
+      "id": "cathedral_tree_sw",
+      "assetPath": "assets/world/living_forest/sprites/full_tree_redwood.png",
+      "x": 148,
+      "y": 392,
+      "offsetY": -148,
+      "layer": "ysort",
+      "shadowRx": 140,
+      "shadowRy": 84,
+      "shadowOffX": 24,
+      "shadowOffY": -8,
+      "shadowStrength": 0.88,
+      "colRx": 36,
+      "colRy": 18,
+      "colOffY": -14
+    },
+    {
+      "id": "cathedral_hollow_log",
+      "assetPath": "assets/world/living_forest/sprites/fallen_hollow_log.png",
+      "x": 266,
+      "y": 344,
+      "offsetY": -71,
+      "layer": "ysort",
+      "shadowRx": 92,
+      "shadowRy": 44,
+      "shadowOffX": 12,
+      "shadowOffY": 4,
+      "shadowStrength": 0.58,
+      "colRx": 68,
+      "colRy": 20,
+      "colOffY": -12
+    },
+    {
+      "id": "cathedral_boulder_1",
+      "assetPath": "assets/world/living_forest/sprites/mossy_boulder_cluster.png",
+      "x": 432,
+      "y": 268,
+      "offsetY": -56,
+      "layer": "ysort",
+      "shadowRx": 66,
+      "shadowRy": 36,
+      "shadowOffX": 10,
+      "shadowOffY": 2,
+      "shadowStrength": 0.5,
+      "colRx": 44,
+      "colRy": 20,
+      "colOffY": -12
+    },
+    {
+      "id": "cathedral_bush_dark_1",
+      "assetPath": "assets/world/living_forest/sprites/bush_mid_dark.png",
+      "x": 194,
+      "y": 278,
+      "offsetY": -48,
+      "layer": "ysort",
+      "swayKind": 1,
+      "shadowRx": 60,
+      "shadowRy": 34,
+      "shadowOffX": 8,
+      "shadowOffY": 4,
+      "shadowStrength": 0.54
+    },
+    {
+      "id": "cathedral_fern_1",
+      "assetPath": "assets/world/living_forest/sprites/fern_cluster.png",
+      "x": 288,
+      "y": 246,
+      "offsetY": -30,
+      "layer": "ysort",
+      "swayKind": 1
+    },
+    {
+      "id": "cathedral_fern_2",
+      "assetPath": "assets/world/living_forest/sprites/fern_cluster_flip.png",
+      "x": 422,
+      "y": 332,
+      "offsetY": -30,
+      "layer": "ysort",
+      "swayKind": 1
+    },
+    {
+      "id": "cathedral_fern_3",
+      "assetPath": "assets/world/living_forest/sprites/fern_cluster_small.png",
+      "x": 234,
+      "y": 304,
+      "offsetY": -24,
+      "layer": "ysort",
+      "swayKind": 1
+    },
+    {
+      "id": "glade_tree_north_left",
+      "assetPath": "assets/world/living_forest/sprites/full_tree_broad_base.png",
+      "x": 626,
+      "y": 162,
+      "offsetY": -124,
+      "layer": "ysort",
+      "shadowRx": 136,
+      "shadowRy": 78,
+      "shadowOffX": 20,
+      "shadowOffY": -8,
+      "shadowStrength": 0.86,
+      "colRx": 40,
+      "colRy": 18,
+      "colOffY": -14
+    },
+    {
+      "id": "glade_tree_north_right",
+      "assetPath": "assets/world/living_forest/sprites/full_tree_redwood_flip.png",
+      "x": 1022,
+      "y": 184,
+      "offsetY": -148,
+      "layer": "ysort",
+      "shadowRx": 134,
+      "shadowRy": 82,
+      "shadowOffX": 16,
+      "shadowOffY": -8,
+      "shadowStrength": 0.86,
+      "colRx": 34,
+      "colRy": 18,
+      "colOffY": -14
+    },
+    {
+      "id": "glade_tree_east_frame",
+      "assetPath": "assets/world/living_forest/sprites/full_tree_rock_flip.png",
+      "x": 1044,
+      "y": 346,
+      "offsetY": -117,
+      "layer": "ysort",
+      "shadowRx": 130,
+      "shadowRy": 76,
+      "shadowOffX": 16,
+      "shadowOffY": -8,
+      "shadowStrength": 0.82,
+      "colRx": 40,
+      "colRy": 20,
+      "colOffY": -14
+    },
+    {
+      "id": "glade_waystone",
+      "assetPath": "assets/world/living_forest/sprites/waystone_landmark.png",
+      "x": 862,
+      "y": 234,
+      "offsetY": -74,
+      "layer": "ysort",
+      "shadowRx": 52,
+      "shadowRy": 26,
+      "shadowOffX": 14,
+      "shadowOffY": 4,
+      "shadowStrength": 0.42,
+      "colRx": 26,
+      "colRy": 14,
+      "colOffY": -10
+    },
+    {
+      "id": "glade_chime_outcrop",
+      "assetPath": "assets/world/living_forest/sprites/clearing_chime_outcrop.png",
+      "x": 928,
+      "y": 312,
+      "offsetY": -44,
+      "layer": "ysort",
+      "shadowRx": 56,
+      "shadowRy": 28,
+      "shadowOffX": 12,
+      "shadowOffY": 4,
+      "shadowStrength": 0.4,
+      "colRx": 36,
+      "colRy": 16,
+      "colOffY": -10
+    },
+    {
+      "id": "glade_boulder_small",
+      "assetPath": "assets/world/living_forest/sprites/mossy_boulder_small.png",
+      "x": 706,
+      "y": 222,
+      "offsetY": -37,
+      "layer": "ysort",
+      "shadowRx": 46,
+      "shadowRy": 24,
+      "shadowOffX": 10,
+      "shadowOffY": 4,
+      "shadowStrength": 0.38,
+      "colRx": 30,
+      "colRy": 14,
+      "colOffY": -8
+    },
+    {
+      "id": "glade_bush_mid_1",
+      "assetPath": "assets/world/living_forest/sprites/bush_mid.png",
+      "x": 684,
+      "y": 344,
+      "offsetY": -46,
+      "layer": "ysort",
+      "swayKind": 1,
+      "shadowRx": 52,
+      "shadowRy": 28,
+      "shadowOffX": 10,
+      "shadowOffY": 4,
+      "shadowStrength": 0.44
+    },
+    {
+      "id": "glade_fern_1",
+      "assetPath": "assets/world/living_forest/sprites/fern_cluster_small_flip.png",
+      "x": 842,
+      "y": 314,
+      "offsetY": -24,
+      "layer": "ysort",
+      "swayKind": 1
+    },
+    {
+      "id": "glade_fern_2",
+      "assetPath": "assets/world/living_forest/sprites/fern_cluster.png",
+      "x": 944,
+      "y": 256,
+      "offsetY": -30,
+      "layer": "ysort",
+      "swayKind": 1
+    },
+    {
+      "id": "path_root_arch",
+      "assetPath": "assets/world/living_forest/sprites/root_arch.png",
+      "x": 562,
+      "y": 302,
+      "offsetY": -66,
+      "layer": "ysort",
+      "shadowRx": 88,
+      "shadowRy": 44,
+      "shadowOffX": 12,
+      "shadowOffY": 4,
+      "shadowStrength": 0.58
+    },
+    {
+      "id": "path_flank_tree_left",
+      "assetPath": "assets/world/living_forest/sprites/full_tree_rock_flip.png",
+      "x": 318,
+      "y": 446,
+      "offsetY": -117,
+      "layer": "ysort",
+      "shadowRx": 132,
+      "shadowRy": 76,
+      "shadowOffX": 20,
+      "shadowOffY": -8,
+      "shadowStrength": 0.86,
+      "colRx": 38,
+      "colRy": 18,
+      "colOffY": -14
+    },
+    {
+      "id": "path_flank_tree_right",
+      "assetPath": "assets/world/living_forest/sprites/full_tree_rock.png",
+      "x": 836,
+      "y": 452,
+      "offsetY": -117,
+      "layer": "ysort",
+      "shadowRx": 132,
+      "shadowRy": 76,
+      "shadowOffX": 18,
+      "shadowOffY": -8,
+      "shadowStrength": 0.82,
+      "colRx": 38,
+      "colRy": 18,
+      "colOffY": -14
+    },
+    {
+      "id": "path_bush_left",
+      "assetPath": "assets/world/living_forest/sprites/bush_mid_dark.png",
+      "x": 458,
+      "y": 416,
+      "offsetY": -48,
+      "layer": "ysort",
+      "swayKind": 1,
+      "shadowRx": 56,
+      "shadowRy": 30,
+      "shadowOffX": 10,
+      "shadowOffY": 4,
+      "shadowStrength": 0.5
+    },
+    {
+      "id": "path_fern_1",
+      "assetPath": "assets/world/living_forest/sprites/fern_cluster_small.png",
+      "x": 626,
+      "y": 362,
+      "offsetY": -24,
+      "layer": "ysort",
+      "swayKind": 1
+    },
+    {
+      "id": "path_boulder_edge",
+      "assetPath": "assets/world/living_forest/sprites/mossy_boulder_small_flip.png",
+      "x": 690,
+      "y": 428,
+      "offsetY": -37,
+      "layer": "ysort",
+      "shadowRx": 46,
+      "shadowRy": 24,
+      "shadowOffX": 8,
+      "shadowOffY": 4,
+      "shadowStrength": 0.4,
+      "colRx": 28,
+      "colRy": 14,
+      "colOffY": -8
+    },
+    {
+      "id": "coast_ecotone_boulder_w",
+      "assetPath": "assets/world/broken_shore/sprites/ecotone_moss_boulder.png",
+      "x": 472,
+      "y": 486,
+      "offsetY": -31,
+      "layer": "ysort",
+      "shadowRx": 46,
+      "shadowRy": 22,
+      "shadowOffX": 10,
+      "shadowOffY": 4,
+      "shadowStrength": 0.42,
+      "colRx": 32,
+      "colRy": 14,
+      "colOffY": -8
+    },
+    {
+      "id": "coast_ecotone_fern_1",
+      "assetPath": "assets/world/broken_shore/sprites/coastal_canopy_fern_clump.png",
+      "x": 528,
+      "y": 468,
+      "offsetY": -25,
+      "layer": "ysort",
+      "swayKind": 1
+    },
+    {
+      "id": "coast_ecotone_fern_2",
+      "assetPath": "assets/world/broken_shore/sprites/coastal_canopy_fern_clump.png",
+      "x": 716,
+      "y": 474,
+      "offsetY": -25,
+      "layer": "ysort",
+      "swayKind": 1
+    },
+    {
+      "id": "coast_waymarker",
+      "assetPath": "assets/world/broken_shore/sprites/ancient_waymarker_stone.png",
+      "x": 670,
+      "y": 498,
+      "offsetY": -46,
+      "layer": "ysort",
+      "shadowRx": 40,
+      "shadowRy": 20,
+      "shadowOffX": 14,
+      "shadowOffY": 4,
+      "shadowStrength": 0.36,
+      "colRx": 22,
+      "colRy": 12,
+      "colOffY": -8
+    },
+    {
+      "id": "coast_driftwood",
+      "assetPath": "assets/world/broken_shore/sprites/coastal_driftwood_log.png",
+      "x": 374,
+      "y": 590,
+      "offsetY": -34,
+      "layer": "ysort",
+      "shadowRx": 64,
+      "shadowRy": 24,
+      "shadowOffX": 12,
+      "shadowOffY": 6,
+      "shadowStrength": 0.36,
+      "colRx": 48,
+      "colRy": 14,
+      "colOffY": -8
+    },
+    {
+      "id": "coast_salt_shrub_1",
+      "assetPath": "assets/world/broken_shore/sprites/coastal_salt_shrub.png",
+      "x": 348,
+      "y": 528,
+      "offsetY": -35,
+      "layer": "ysort",
+      "swayKind": 1,
+      "shadowRx": 46,
+      "shadowRy": 22,
+      "shadowOffX": 12,
+      "shadowOffY": 4,
+      "shadowStrength": 0.38
+    },
+    {
+      "id": "coast_salt_shrub_2",
+      "assetPath": "assets/world/broken_shore/sprites/coastal_salt_shrub_sm.png",
+      "x": 806,
+      "y": 522,
+      "offsetY": -24,
+      "layer": "ysort",
+      "swayKind": 1
+    },
+    {
+      "id": "coast_succulent_1",
+      "assetPath": "assets/world/broken_shore/sprites/coastal_succulent.png",
+      "x": 526,
+      "y": 526,
+      "offsetY": -28,
+      "layer": "ysort",
+      "swayKind": 1
+    },
+    {
+      "id": "coast_boulder_east",
+      "assetPath": "assets/world/broken_shore/sprites/coastal_boulder_cluster.png",
+      "x": 822,
+      "y": 582,
+      "offsetY": -35,
+      "layer": "ysort",
+      "shadowRx": 56,
+      "shadowRy": 26,
+      "shadowOffX": 14,
+      "shadowOffY": 5,
+      "shadowStrength": 0.38,
+      "colRx": 40,
+      "colRy": 16,
+      "colOffY": -10
+    },
+    {
+      "id": "coast_sea_stack_w",
+      "assetPath": "assets/world/broken_shore/sprites/basalt_sea_stack_med.png",
+      "x": 274,
+      "y": 618,
+      "offsetY": -53,
+      "layer": "ysort",
+      "shadowRx": 54,
+      "shadowRy": 26,
+      "shadowOffX": 16,
+      "shadowOffY": 5,
+      "shadowStrength": 0.44,
+      "colRx": 34,
+      "colRy": 16,
+      "colOffY": -10
+    },
+    {
+      "id": "coast_sea_stack_e",
+      "assetPath": "assets/world/broken_shore/sprites/basalt_sea_stack.png",
+      "x": 944,
+      "y": 598,
+      "offsetY": -75,
+      "layer": "ysort",
+      "shadowRx": 66,
+      "shadowRy": 30,
+      "shadowOffX": 18,
+      "shadowOffY": 5,
+      "shadowStrength": 0.46,
+      "colRx": 42,
+      "colRy": 18,
+      "colOffY": -12
+    },
+    {
+      "id": "canopy_nw_dome_1",
+      "assetPath": "assets/world/living_forest/sprites/crown_dome_a.png",
+      "x": 150,
+      "y": 74,
+      "offsetY": 0,
+      "layer": "canopy",
+      "swayKind": 2,
+      "shadowRx": 178,
+      "shadowRy": 114,
+      "shadowOffX": 34,
+      "shadowOffY": 96,
+      "shadowStrength": 0.9
+    },
+    {
+      "id": "canopy_nw_wide_2",
+      "assetPath": "assets/world/living_forest/sprites/crown_wide_b.png",
+      "x": 340,
+      "y": 62,
+      "offsetY": 0,
+      "layer": "canopy",
+      "swayKind": 2,
+      "shadowRx": 182,
+      "shadowRy": 108,
+      "shadowOffX": 36,
+      "shadowOffY": 98,
+      "shadowStrength": 0.86
+    },
+    {
+      "id": "canopy_mid_edge",
+      "assetPath": "assets/world/living_forest/sprites/crown_wide_b_flip.png",
+      "x": 562,
+      "y": 34,
+      "offsetY": 0,
+      "layer": "canopy",
+      "swayKind": 2,
+      "shadowRx": 168,
+      "shadowRy": 98,
+      "shadowOffX": 28,
+      "shadowOffY": 96,
+      "shadowStrength": 0.8
+    },
+    {
+      "id": "canopy_ne_frame",
+      "assetPath": "assets/world/living_forest/sprites/crown_dome_a.png",
+      "x": 1026,
+      "y": 64,
+      "offsetY": 0,
+      "layer": "canopy",
+      "swayKind": 2,
+      "shadowRx": 172,
+      "shadowRy": 102,
+      "shadowOffX": 16,
+      "shadowOffY": 98,
+      "shadowStrength": 0.8
+    },
+    {
+      "id": "canopy_west_lower",
+      "assetPath": "assets/world/living_forest/sprites/crown_wide_b.png",
+      "x": 122,
+      "y": 258,
+      "offsetY": 0,
+      "layer": "canopy",
+      "swayKind": 2,
+      "shadowRx": 164,
+      "shadowRy": 96,
+      "shadowOffX": 32,
+      "shadowOffY": 90,
+      "shadowStrength": 0.84
+    },
+    {
+      "id": "canopy_east_lower",
+      "assetPath": "assets/world/living_forest/sprites/crown_wide_b_flip.png",
+      "x": 1040,
+      "y": 404,
+      "offsetY": 0,
+      "layer": "canopy",
+      "swayKind": 2,
+      "shadowRx": 152,
+      "shadowRy": 86,
+      "shadowOffX": 14,
+      "shadowOffY": 82,
+      "shadowStrength": 0.72
+    }
+  ],
+  "tufts": [
+    {
+      "x": 349,
+      "y": 377,
+      "biome": "forest",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "x": 887,
+      "y": 419,
+      "biome": "forest",
+      "row": 4,
+      "col": 3
+    },
+    {
+      "x": 654,
+      "y": 253,
+      "biome": "forest",
+      "row": 5,
+      "col": 1
+    },
+    {
+      "x": 259,
+      "y": 468,
+      "biome": "forest",
+      "row": 6,
+      "col": 1
+    },
+    {
+      "x": 660,
+      "y": 379,
+      "biome": "forest",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "x": 1004,
+      "y": 246,
+      "biome": "forest",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "x": 994,
+      "y": 392,
+      "biome": "forest",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "x": 1053,
+      "y": 403,
+      "biome": "forest",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "x": 644,
+      "y": 271,
+      "biome": "forest",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "x": 429,
+      "y": 423,
+      "biome": "forest",
+      "row": 5,
+      "col": 2
+    },
+    {
+      "x": 892,
+      "y": 477,
+      "biome": "forest",
+      "row": 4,
+      "col": 0
+    },
+    {
+      "x": 727,
+      "y": 507,
+      "biome": "coastal",
+      "row": 3,
+      "col": 3
+    },
+    {
+      "x": 413,
+      "y": 325,
+      "biome": "forest",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "x": 85,
+      "y": 381,
+      "biome": "forest",
+      "row": 6,
+      "col": 2
+    },
+    {
+      "x": 715,
+      "y": 578,
+      "biome": "coastal",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "x": 922,
+      "y": 527,
+      "biome": "coastal",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "x": 135,
+      "y": 429,
+      "biome": "forest",
+      "row": 3,
+      "col": 1
+    },
+    {
+      "x": 532,
+      "y": 401,
+      "biome": "forest",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "x": 551,
+      "y": 166,
+      "biome": "forest",
+      "row": 6,
+      "col": 2
+    },
+    {
+      "x": 446,
+      "y": 375,
+      "biome": "forest",
+      "row": 6,
+      "col": 1
+    },
+    {
+      "x": 571,
+      "y": 373,
+      "biome": "forest",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "x": 977,
+      "y": 268,
+      "biome": "forest",
+      "row": 5,
+      "col": 1
+    },
+    {
+      "x": 440,
+      "y": 314,
+      "biome": "forest",
+      "row": 6,
+      "col": 2
+    },
+    {
+      "x": 788,
+      "y": 422,
+      "biome": "forest",
+      "row": 6,
+      "col": 3
+    },
+    {
+      "x": 620,
+      "y": 563,
+      "biome": "coastal",
+      "row": 4,
+      "col": 1
+    },
+    {
+      "x": 156,
+      "y": 481,
+      "biome": "forest",
+      "row": 3,
+      "col": 3
+    },
+    {
+      "x": 173,
+      "y": 538,
+      "biome": "coastal",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "x": 676,
+      "y": 386,
+      "biome": "forest",
+      "row": 4,
+      "col": 3
+    },
+    {
+      "x": 254,
+      "y": 571,
+      "biome": "coastal",
+      "row": 4,
+      "col": 0
+    },
+    {
+      "x": 735,
+      "y": 428,
+      "biome": "forest",
+      "row": 5,
+      "col": 3
+    },
+    {
+      "x": 343,
+      "y": 213,
+      "biome": "forest",
+      "row": 7,
+      "col": 0
+    },
+    {
+      "x": 332,
+      "y": 359,
+      "biome": "forest",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "x": 165,
+      "y": 293,
+      "biome": "forest",
+      "row": 7,
+      "col": 3
+    },
+    {
+      "x": 783,
+      "y": 531,
+      "biome": "coastal",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "x": 214,
+      "y": 241,
+      "biome": "forest",
+      "row": 6,
+      "col": 2
+    },
+    {
+      "x": 633,
+      "y": 380,
+      "biome": "forest",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "x": 485,
+      "y": 168,
+      "biome": "forest",
+      "row": 7,
+      "col": 0
+    },
+    {
+      "x": 356,
+      "y": 347,
+      "biome": "forest",
+      "row": 7,
+      "col": 2
+    },
+    {
+      "x": 819,
+      "y": 268,
+      "biome": "forest",
+      "row": 3,
+      "col": 1
+    },
+    {
+      "x": 761,
+      "y": 345,
+      "biome": "forest",
+      "row": 4,
+      "col": 3
+    },
+    {
+      "x": 646,
+      "y": 581,
+      "biome": "coastal",
+      "row": 4,
+      "col": 0
+    },
+    {
+      "x": 750,
+      "y": 285,
+      "biome": "forest",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "x": 744,
+      "y": 330,
+      "biome": "forest",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "x": 133,
+      "y": 270,
+      "biome": "forest",
+      "row": 7,
+      "col": 1
+    },
+    {
+      "x": 416,
+      "y": 552,
+      "biome": "coastal",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "x": 109,
+      "y": 459,
+      "biome": "forest",
+      "row": 6,
+      "col": 2
+    },
+    {
+      "x": 885,
+      "y": 249,
+      "biome": "forest",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "x": 408,
+      "y": 494,
+      "biome": "coastal",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "x": 465,
+      "y": 377,
+      "biome": "forest",
+      "row": 7,
+      "col": 0
+    },
+    {
+      "x": 860,
+      "y": 321,
+      "biome": "forest",
+      "row": 4,
+      "col": 1
+    },
+    {
+      "x": 747,
+      "y": 483,
+      "biome": "coastal",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "x": 373,
+      "y": 449,
+      "biome": "forest",
+      "row": 7,
+      "col": 2
+    },
+    {
+      "x": 105,
+      "y": 174,
+      "biome": "forest",
+      "row": 7,
+      "col": 2
+    },
+    {
+      "x": 434,
+      "y": 356,
+      "biome": "forest",
+      "row": 4,
+      "col": 2
+    },
+    {
+      "x": 768,
+      "y": 408,
+      "biome": "forest",
+      "row": 6,
+      "col": 1
+    },
+    {
+      "x": 158,
+      "y": 506,
+      "biome": "coastal",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "x": 330,
+      "y": 542,
+      "biome": "coastal",
+      "row": 2,
+      "col": 3
+    },
+    {
+      "x": 748,
+      "y": 542,
+      "biome": "coastal",
+      "row": 4,
+      "col": 2
+    },
+    {
+      "x": 538,
+      "y": 472,
+      "biome": "coastal",
+      "row": 3,
+      "col": 3
+    },
+    {
+      "x": 614,
+      "y": 180,
+      "biome": "forest",
+      "row": 5,
+      "col": 2
+    },
+    {
+      "x": 937,
+      "y": 257,
+      "biome": "forest",
+      "row": 7,
+      "col": 2
+    },
+    {
+      "x": 412,
+      "y": 457,
+      "biome": "forest",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "x": 969,
+      "y": 419,
+      "biome": "forest",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "x": 500,
+      "y": 169,
+      "biome": "forest",
+      "row": 6,
+      "col": 2
+    },
+    {
+      "x": 267,
+      "y": 445,
+      "biome": "forest",
+      "row": 6,
+      "col": 0
+    },
+    {
+      "x": 1036,
+      "y": 280,
+      "biome": "forest",
+      "row": 5,
+      "col": 0
+    },
+    {
+      "x": 339,
+      "y": 492,
+      "biome": "coastal",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "x": 301,
+      "y": 467,
+      "biome": "forest",
+      "row": 0,
+      "col": 3
+    },
+    {
+      "x": 933,
+      "y": 502,
+      "biome": "coastal",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "x": 732,
+      "y": 189,
+      "biome": "forest",
+      "row": 6,
+      "col": 0
+    },
+    {
+      "x": 437,
+      "y": 518,
+      "biome": "coastal",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "x": 98,
+      "y": 268,
+      "biome": "forest",
+      "row": 6,
+      "col": 0
+    },
+    {
+      "x": 334,
+      "y": 560,
+      "biome": "coastal",
+      "row": 2,
+      "col": 3
+    },
+    {
+      "x": 163,
+      "y": 484,
+      "biome": "coastal",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "x": 581,
+      "y": 363,
+      "biome": "forest",
+      "row": 7,
+      "col": 2
+    },
+    {
+      "x": 317,
+      "y": 484,
+      "biome": "coastal",
+      "row": 3,
+      "col": 1
+    },
+    {
+      "x": 627,
+      "y": 583,
+      "biome": "coastal",
+      "row": 3,
+      "col": 3
+    },
+    {
+      "x": 586,
+      "y": 417,
+      "biome": "forest",
+      "row": 3,
+      "col": 2
+    },
+    {
+      "x": 209,
+      "y": 157,
+      "biome": "forest",
+      "row": 7,
+      "col": 3
+    },
+    {
+      "x": 1000,
+      "y": 466,
+      "biome": "forest",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "x": 531,
+      "y": 385,
+      "biome": "forest",
+      "row": 5,
+      "col": 1
+    },
+    {
+      "x": 727,
+      "y": 433,
+      "biome": "forest",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "x": 824,
+      "y": 392,
+      "biome": "forest",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "x": 781,
+      "y": 219,
+      "biome": "forest",
+      "row": 6,
+      "col": 0
+    },
+    {
+      "x": 1049,
+      "y": 472,
+      "biome": "forest",
+      "row": 1,
+      "col": 3
+    },
+    {
+      "x": 305,
+      "y": 526,
+      "biome": "coastal",
+      "row": 3,
+      "col": 2
+    },
+    {
+      "x": 823,
+      "y": 311,
+      "biome": "forest",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "x": 762,
+      "y": 193,
+      "biome": "forest",
+      "row": 4,
+      "col": 3
+    },
+    {
+      "x": 978,
+      "y": 531,
+      "biome": "coastal",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "x": 1004,
+      "y": 410,
+      "biome": "forest",
+      "row": 6,
+      "col": 1
+    },
+    {
+      "x": 731,
+      "y": 495,
+      "biome": "coastal",
+      "row": 4,
+      "col": 3
+    },
+    {
+      "x": 503,
+      "y": 436,
+      "biome": "forest",
+      "row": 7,
+      "col": 2
+    },
+    {
+      "x": 143,
+      "y": 462,
+      "biome": "forest",
+      "row": 7,
+      "col": 2
+    },
+    {
+      "x": 1020,
+      "y": 522,
+      "biome": "coastal",
+      "row": 3,
+      "col": 1
+    },
+    {
+      "x": 178,
+      "y": 313,
+      "biome": "forest",
+      "row": 3,
+      "col": 1
+    },
+    {
+      "x": 179,
+      "y": 157,
+      "biome": "forest",
+      "row": 5,
+      "col": 1
+    },
+    {
+      "x": 596,
+      "y": 241,
+      "biome": "forest",
+      "row": 7,
+      "col": 2
+    },
+    {
+      "x": 777,
+      "y": 456,
+      "biome": "forest",
+      "row": 5,
+      "col": 1
+    },
+    {
+      "x": 346,
+      "y": 288,
+      "biome": "forest",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "x": 356,
+      "y": 537,
+      "biome": "coastal",
+      "row": 3,
+      "col": 2
+    },
+    {
+      "x": 138,
+      "y": 289,
+      "biome": "forest",
+      "row": 1,
+      "col": 3
+    },
+    {
+      "x": 787,
+      "y": 325,
+      "biome": "forest",
+      "row": 5,
+      "col": 3
+    },
+    {
+      "x": 771,
+      "y": 334,
+      "biome": "forest",
+      "row": 5,
+      "col": 0
+    },
+    {
+      "x": 492,
+      "y": 299,
+      "biome": "forest",
+      "row": 6,
+      "col": 2
+    },
+    {
+      "x": 630,
+      "y": 498,
+      "biome": "coastal",
+      "row": 4,
+      "col": 1
+    },
+    {
+      "x": 586,
+      "y": 331,
+      "biome": "forest",
+      "row": 4,
+      "col": 0
+    },
+    {
+      "x": 747,
+      "y": 368,
+      "biome": "forest",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "x": 458,
+      "y": 373,
+      "biome": "forest",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "x": 896,
+      "y": 326,
+      "biome": "forest",
+      "row": 5,
+      "col": 0
+    },
+    {
+      "x": 618,
+      "y": 290,
+      "biome": "forest",
+      "row": 6,
+      "col": 3
+    },
+    {
+      "x": 991,
+      "y": 512,
+      "biome": "coastal",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "x": 296,
+      "y": 530,
+      "biome": "coastal",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "x": 789,
+      "y": 400,
+      "biome": "forest",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "x": 640,
+      "y": 323,
+      "biome": "forest",
+      "row": 3,
+      "col": 3
+    },
+    {
+      "x": 874,
+      "y": 290,
+      "biome": "forest",
+      "row": 5,
+      "col": 1
+    },
+    {
+      "x": 635,
+      "y": 319,
+      "biome": "forest",
+      "row": 7,
+      "col": 1
+    },
+    {
+      "x": 582,
+      "y": 185,
+      "biome": "forest",
+      "row": 0,
+      "col": 3
+    },
+    {
+      "x": 807,
+      "y": 468,
+      "biome": "forest",
+      "row": 4,
+      "col": 2
+    },
+    {
+      "x": 1002,
+      "y": 420,
+      "biome": "forest",
+      "row": 3,
+      "col": 2
+    },
+    {
+      "x": 1066,
+      "y": 475,
+      "biome": "forest",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "x": 324,
+      "y": 467,
+      "biome": "forest",
+      "row": 6,
+      "col": 2
+    },
+    {
+      "x": 352,
+      "y": 269,
+      "biome": "forest",
+      "row": 6,
+      "col": 2
+    },
+    {
+      "x": 1043,
+      "y": 436,
+      "biome": "forest",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "x": 728,
+      "y": 490,
+      "biome": "coastal",
+      "row": 3,
+      "col": 2
+    },
+    {
+      "x": 105,
+      "y": 292,
+      "biome": "forest",
+      "row": 1,
+      "col": 1
+    }
+  ]
+}

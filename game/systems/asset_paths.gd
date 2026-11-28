@@ -109,6 +109,25 @@ const V120_REQUIRED_PATHS: PackedStringArray = [
 	"res://world/broken_shore/sand_showcase_preview.gd",
 ]
 
+const V130_REQUIRED_PATHS: PackedStringArray = [
+	"res://systems/magical_world_lighting.gd",
+	"res://shaders/magical_canopy_shade.gdshader",
+	"res://shaders/magical_sun_glow_and_depth.gdshader",
+	"res://shaders/magical_sun_shaft.gdshader",
+	"res://assets/world/lighting/canopy_dapple_tile_256x256.png",
+	"res://assets/world/lighting/sun_shaft_wide_192x288.png",
+	"res://assets/world/lighting/sun_shaft_mid_144x256.png",
+	"res://assets/world/lighting/sun_shaft_slender_112x224.png",
+	"res://assets/world/lighting/sun_ground_pool_192x112.png",
+	"res://assets/world/lighting/canopy_shade_blob_192x128.png",
+	"res://assets/world/lighting/sun_mote_sprites_16x8.png",
+	"res://assets/world/lighting/v130_showcase_floor_1152x720.png",
+	"res://assets/world/lighting/v130_showcase_lightmap_288x180.png",
+	"res://assets/world/lighting/v130_lighting_showcase_data.json",
+	"res://world/lighting_showcase/magical_lighting_showcase.tscn",
+	"res://world/lighting_showcase/magical_lighting_showcase.gd",
+]
+
 
 static func get_production_path(asset_id: String) -> String:
 	match asset_id:
@@ -232,6 +251,14 @@ static func verify_v110_immersion_assets() -> PackedStringArray:
 static func verify_v120_artisanal_sand_assets() -> PackedStringArray:
 	var missing: PackedStringArray = PackedStringArray()
 	for res_path: String in V120_REQUIRED_PATHS:
+		if not ResourceLoader.exists(res_path) and not FileAccess.file_exists(res_path):
+			missing.append(res_path)
+	return missing
+
+
+static func verify_v130_magical_lighting_assets() -> PackedStringArray:
+	var missing: PackedStringArray = PackedStringArray()
+	for res_path: String in V130_REQUIRED_PATHS:
 		if not ResourceLoader.exists(res_path) and not FileAccess.file_exists(res_path):
 			missing.append(res_path)
 	return missing

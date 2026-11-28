@@ -19,6 +19,7 @@ const SCRIPTS_TO_CHECK: PackedStringArray = [
 	"res://resources/weather_event_data.gd",
 	"res://systems/asset_paths.gd",
 	"res://systems/field_codex.gd",
+	"res://systems/magical_world_lighting.gd",
 	"res://scenes/boot/main.gd",
 	"res://characters/player/player.gd",
 	"res://world/rimlands_tileset_builder.gd",
@@ -26,6 +27,7 @@ const SCRIPTS_TO_CHECK: PackedStringArray = [
 	"res://world/living_forest/verdant_living_forest.gd",
 	"res://world/broken_shore/verdant_broken_shore.gd",
 	"res://world/broken_shore/sand_showcase_preview.gd",
+	"res://world/lighting_showcase/magical_lighting_showcase.gd",
 	"res://world/rimlands_prototype.gd",
 	"res://world/props/singing_reedwood_tree.gd",
 	"res://world/flora/flora_prop.gd",
@@ -44,6 +46,7 @@ const SCENES_TO_CHECK: PackedStringArray = [
 	"res://world/living_forest/verdant_living_forest.tscn",
 	"res://world/broken_shore/verdant_broken_shore.tscn",
 	"res://world/broken_shore/sand_showcase_preview.tscn",
+	"res://world/lighting_showcase/magical_lighting_showcase.tscn",
 	"res://ui/prototype_hud.tscn",
 	"res://world/rimlands_prototype.tscn",
 ]
@@ -172,6 +175,12 @@ func _check_assets_and_tileset() -> void:
 		_record_fail("Missing V12.0 Artisanal Sand assets: " + ", ".join(missing_v120))
 	else:
 		print("[SMOKE] V12.0 Artisanal Sand collection verified (%d paths)" % AssetPaths.V120_REQUIRED_PATHS.size())
+
+	var missing_v130: PackedStringArray = AssetPaths.verify_v130_magical_lighting_assets()
+	if not missing_v130.is_empty():
+		_record_fail("Missing V13.0 Magical Lighting assets: " + ", ".join(missing_v130))
+	else:
+		print("[SMOKE] V13.0 Magical Lighting System & Showcase verified (%d paths)" % AssetPaths.V130_REQUIRED_PATHS.size())
 
 	var showcase_res: Resource = ResourceLoader.load("res://world/broken_shore/sand_showcase_preview.tscn")
 	if showcase_res is PackedScene:
@@ -387,12 +396,15 @@ func _finish_smoke_run() -> void:
 			if sample_name.is_empty():
 				_record_fail("Field sample near Waystone Spiral returned empty feature")
 
-			# 3. Verify V12.0 strict 4-direction movement matrix (12 cases + zero-diagonal guarantee)
+			# 3. Verify V13.0 strict 4-direction LAST-PRESSED priority matrix (all 12 transitions + 16 masks + post-slide)
 			_verify_four_direction_movement(player_ctrl)
 		else:
 			_record_fail("VerdantLivingForest missing from RimlandsPrototype")
 
 		_prototype_instance.queue_free()
+
+	# 4. Verify V13.0 Dedicated Magical World Lighting Showcase scene + Low/Med/High tiers
+	_verify_v130_lighting_showcase()
 
 	if _failures.is_empty():
 		print("[SMOKE] RESULT: PASS (0 smoke assertion failures)")
@@ -402,97 +414,151 @@ func _finish_smoke_run() -> void:
 	get_tree().quit(1)
 
 
+func _verify_v130_lighting_showcase() -> void:
+	var packed: Resource = ResourceLoader.load("res://world/lighting_showcase/magical_lighting_showcase.tscn")
+	if not (packed is PackedScene):
+		_record_fail("Failed to load V13.0 MagicalLightingShowcase scene")
+		return
+	var ps: PackedScene = packed as PackedScene
+	var inst: Node = ps.instantiate()
+	if not (inst is MagicalLightingShowcase):
+		_record_fail("MagicalLightingShowcase root script mismatch")
+		if inst != null:
+			inst.queue_free()
+		return
+	var showcase: MagicalLightingShowcase = inst as MagicalLightingShowcase
+	add_child(showcase)
+
+	var preset_cnt: int = showcase.get_preset_count()
+	if preset_cnt != 4:
+		_record_fail("Expected 4 curated lighting presets in V13.0 showcase, got %d" % preset_cnt)
+
+	var lighting: MagicalWorldLighting = showcase.get_lighting_system()
+	if lighting == null:
+		_record_fail("MagicalWorldLighting missing from V13.0 showcase")
+	else:
+		for i: int in range(preset_cnt):
+			showcase.apply_showcase_view(i, true)
+			lighting.step_lighting(0.016)
+		lighting.set_quality_preset(MagicalWorldLighting.QualityPreset.LOW)
+		var low_shafts: int = lighting.get_active_shaft_count()
+		var low_motes: int = lighting.get_active_mote_count()
+		lighting.set_quality_preset(MagicalWorldLighting.QualityPreset.MEDIUM)
+		var med_shafts: int = lighting.get_active_shaft_count()
+		var med_motes: int = lighting.get_active_mote_count()
+		lighting.set_quality_preset(MagicalWorldLighting.QualityPreset.HIGH)
+		var high_shafts: int = lighting.get_active_shaft_count()
+		var high_motes: int = lighting.get_active_mote_count()
+		if not (low_shafts <= med_shafts and med_shafts <= high_shafts and low_motes < med_motes and med_motes < high_motes):
+			_record_fail("V13.0 quality scaling non-monotonic: shafts=(%d,%d,%d) motes=(%d,%d,%d)" % [
+				low_shafts, med_shafts, high_shafts, low_motes, med_motes, high_motes
+			])
+		lighting.set_lighting_enabled(false)
+		if lighting.get_active_shaft_count() != 0 or lighting.get_active_mote_count() != 0:
+			_record_fail("V13.0 lighting OFF toggle failed to hide shafts/motes")
+		lighting.set_lighting_enabled(true)
+		lighting.blend_atmosphere_presets(
+			MagicalWorldLighting.get_unified_world_mood_preset(0),
+			MagicalWorldLighting.get_unified_world_mood_preset(2),
+			0.5
+		)
+		print(
+			"[SMOKE] V13.0 MagicalLightingShowcase verified | presets=%d | shafts(L/M/H)=%d/%d/%d | motes(L/M/H)=%d/%d/%d"
+			% [preset_cnt, low_shafts, med_shafts, high_shafts, low_motes, med_motes, high_motes]
+		)
+
+	showcase.queue_free()
+
+
 func _verify_four_direction_movement(p: PlayerController) -> void:
 	var dt: float = 0.05
 	var orig_pos: Vector2 = p.global_position
-	var seq_passed: int = 0
+	var dirs: PackedInt32Array = PackedInt32Array([
+		PlayerController.DIR_UP,
+		PlayerController.DIR_DOWN,
+		PlayerController.DIR_LEFT,
+		PlayerController.DIR_RIGHT,
+	])
 
-	# 1-4: Single cardinal directions (movement velocity, facing, and sprite animation row match!)
-	if _verify_single_dir(p, orig_pos, PlayerController.DIR_UP, dt, "UP"):
-		seq_passed += 1
-	if _verify_single_dir(p, orig_pos, PlayerController.DIR_DOWN, dt, "DOWN"):
-		seq_passed += 1
-	if _verify_single_dir(p, orig_pos, PlayerController.DIR_LEFT, dt, "LEFT"):
-		seq_passed += 1
-	if _verify_single_dir(p, orig_pos, PlayerController.DIR_RIGHT, dt, "RIGHT"):
-		seq_passed += 1
+	# 1. All 4 individual directions (velocity, facing, and animation row match)
+	var singles_ok: int = 0
+	for d: int in dirs:
+		if _verify_single_dir(p, orig_pos, d, dt, "DIR_%d" % d):
+			singles_ok += 1
 
-	# 5-12: ALL 8 Active-Direction Lock perpendicular press & release sequences!
-	# (Active direction MUST retain control when a perpendicular key is pressed; pending key takes over on release.)
-	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_UP, PlayerController.DIR_RIGHT, dt, "UP->+RIGHT->-UP"):
-		seq_passed += 1
-	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_UP, PlayerController.DIR_LEFT, dt, "UP->+LEFT->-UP"):
-		seq_passed += 1
-	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_DOWN, PlayerController.DIR_RIGHT, dt, "DOWN->+RIGHT->-DOWN"):
-		seq_passed += 1
-	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_DOWN, PlayerController.DIR_LEFT, dt, "DOWN->+LEFT->-DOWN"):
-		seq_passed += 1
-	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_LEFT, PlayerController.DIR_UP, dt, "LEFT->+UP->-LEFT"):
-		seq_passed += 1
-	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_LEFT, PlayerController.DIR_DOWN, dt, "LEFT->+DOWN->-LEFT"):
-		seq_passed += 1
-	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_RIGHT, PlayerController.DIR_UP, dt, "RIGHT->+UP->-RIGHT"):
-		seq_passed += 1
-	if _verify_active_lock_pair(p, orig_pos, PlayerController.DIR_RIGHT, PlayerController.DIR_DOWN, dt, "RIGHT->+DOWN->-RIGHT"):
-		seq_passed += 1
+	# 2. ALL 12 ordered transitions between different cardinal directions (4 x 3 = 12, incl. 180-deg opposites!)
+	#    Step A: hold first -> moves first
+	#    Step B: press second while holding first -> IMMEDIATELY switches to second (LAST PRESSED WINS!)
+	#    Step C: repeat-press first (simulated key echo) -> MUST NOT steal priority from second!
+	#    Step D: release second while still holding first -> IMMEDIATELY resumes first!
+	var transitions_ok: int = 0
+	for first_dir: int in dirs:
+		for second_dir: int in dirs:
+			if first_dir == second_dir:
+				continue
+			if _verify_last_pressed_transition(p, orig_pos, first_dir, second_dir, dt, "T_%d_to_%d" % [first_dir, second_dir]):
+				transitions_ok += 1
 
-	# 13: Opposite-direction cancellation UP + DOWN -> zero velocity, facing preserved, then release UP -> DOWN
+	# 3. Exact required 6-step nested stack sequence:
+	#    1) Press UP -> UP
+	#    2) Hold UP, press LEFT -> LEFT
+	#    3) Hold UP+LEFT, press DOWN -> DOWN
+	#    4) Release DOWN -> LEFT
+	#    5) Release LEFT -> UP
+	#    6) Release UP -> STOP + UP idle
 	p.reset_movement_input_state()
 	p.global_position = orig_pos
 	p.press_cardinal_dir(PlayerController.DIR_UP)
-	p.simulate_cardinal_physics_step(true, false, false, false, dt)
-	p.press_cardinal_dir(PlayerController.DIR_DOWN)
-	var v_ud: Vector2 = p.simulate_cardinal_physics_step(true, true, false, false, dt)
-	if v_ud != Vector2.ZERO or p.get_active_move_dir() != PlayerController.DIR_NONE or p.get_facing_dir() != PlayerController.DIR_UP or p.get_animation_facing_row() != PlayerController.DIR_UP:
-		_record_fail("4-dir Seq 13a (UP+DOWN cancel) failed: vel=%s active=%d facing=%d anim=%d" % [str(v_ud), p.get_active_move_dir(), p.get_facing_dir(), p.get_animation_facing_row()])
-	else:
-		p.release_cardinal_dir(PlayerController.DIR_UP)
-		var v_ud_rel: Vector2 = p.simulate_cardinal_physics_step(false, true, false, false, dt)
-		if _assert_strict_cardinal(p, v_ud_rel, PlayerController.DIR_DOWN, "Seq 13b (release UP -> DOWN)"):
-			seq_passed += 1
-
-	# 14: Opposite-direction cancellation LEFT + RIGHT -> zero velocity, facing preserved, then release LEFT -> RIGHT
-	p.reset_movement_input_state()
-	p.global_position = orig_pos
+	var s1: bool = _assert_strict_cardinal(p, p.simulate_cardinal_physics_step(true, false, false, false, dt), PlayerController.DIR_UP, "6-step #1 UP")
 	p.press_cardinal_dir(PlayerController.DIR_LEFT)
-	p.simulate_cardinal_physics_step(false, false, true, false, dt)
-	p.press_cardinal_dir(PlayerController.DIR_RIGHT)
-	var v_lr: Vector2 = p.simulate_cardinal_physics_step(false, false, true, true, dt)
-	if v_lr != Vector2.ZERO or p.get_active_move_dir() != PlayerController.DIR_NONE or p.get_facing_dir() != PlayerController.DIR_LEFT or p.get_animation_facing_row() != PlayerController.DIR_LEFT:
-		_record_fail("4-dir Seq 14a (LEFT+RIGHT cancel) failed: vel=%s active=%d facing=%d anim=%d" % [str(v_lr), p.get_active_move_dir(), p.get_facing_dir(), p.get_animation_facing_row()])
-	else:
-		p.release_cardinal_dir(PlayerController.DIR_LEFT)
-		var v_lr_rel: Vector2 = p.simulate_cardinal_physics_step(false, false, false, true, dt)
-		if _assert_strict_cardinal(p, v_lr_rel, PlayerController.DIR_RIGHT, "Seq 14b (release LEFT -> RIGHT)"):
-			seq_passed += 1
-
-	# 15: Hold UP -> press RIGHT (locked UP) -> press DOWN (UP+DOWN cancel!) -> pending RIGHT takes control!
-	p.reset_movement_input_state()
-	p.global_position = orig_pos
-	p.press_cardinal_dir(PlayerController.DIR_UP)
-	p.simulate_cardinal_physics_step(true, false, false, false, dt)
-	p.press_cardinal_dir(PlayerController.DIR_RIGHT)
-	var v_ur_lock: Vector2 = p.simulate_cardinal_physics_step(true, false, false, true, dt)
-	var ok_15a: bool = _assert_strict_cardinal(p, v_ur_lock, PlayerController.DIR_UP, "Seq 15a (UP locked over RIGHT)")
+	var s2: bool = _assert_strict_cardinal(p, p.simulate_cardinal_physics_step(true, false, true, false, dt), PlayerController.DIR_LEFT, "6-step #2 +LEFT")
 	p.press_cardinal_dir(PlayerController.DIR_DOWN)
-	var v_urd: Vector2 = p.simulate_cardinal_physics_step(true, true, false, true, dt)
-	var ok_15b: bool = _assert_strict_cardinal(p, v_urd, PlayerController.DIR_RIGHT, "Seq 15b (UP+DOWN cancel -> pending RIGHT)")
-	if ok_15a and ok_15b:
-		seq_passed += 1
-
-	# 16: Idle preserves last valid facing & animation row after releasing all keys
-	p.reset_movement_input_state()
-	p.global_position = orig_pos
-	p.press_cardinal_dir(PlayerController.DIR_LEFT)
-	p.simulate_cardinal_physics_step(false, false, true, false, dt)
+	var s3: bool = _assert_strict_cardinal(p, p.simulate_cardinal_physics_step(true, true, true, false, dt), PlayerController.DIR_DOWN, "6-step #3 +DOWN")
+	p.release_cardinal_dir(PlayerController.DIR_DOWN)
+	var s4: bool = _assert_strict_cardinal(p, p.simulate_cardinal_physics_step(true, false, true, false, dt), PlayerController.DIR_LEFT, "6-step #4 -DOWN->LEFT")
 	p.release_cardinal_dir(PlayerController.DIR_LEFT)
+	var s5: bool = _assert_strict_cardinal(p, p.simulate_cardinal_physics_step(true, false, false, false, dt), PlayerController.DIR_UP, "6-step #5 -LEFT->UP")
+	p.release_cardinal_dir(PlayerController.DIR_UP)
 	p.simulate_cardinal_physics_step(false, false, false, false, dt)
-	if p.get_active_move_dir() != PlayerController.DIR_NONE or p.get_facing_dir() != PlayerController.DIR_LEFT or p.get_animation_facing_row() != PlayerController.DIR_LEFT:
-		_record_fail("4-dir Seq 16 (idle facing preserve) failed: active=%d facing=%d anim=%d" % [p.get_active_move_dir(), p.get_facing_dir(), p.get_animation_facing_row()])
-	else:
-		seq_passed += 1
+	var s6: bool = p.get_active_move_dir() == PlayerController.DIR_NONE and p.get_facing_dir() == PlayerController.DIR_UP and p.get_animation_facing_row() == PlayerController.DIR_UP
+	if not s6:
+		_record_fail("6-step #6 release UP -> idle failed: active=%d facing=%d anim=%d" % [p.get_active_move_dir(), p.get_facing_dir(), p.get_animation_facing_row()])
+	var nested_ok: bool = s1 and s2 and s3 and s4 and s5 and s6
 
-	# 17: Exhaustive 16-mask check under active-direction lock (ZERO diagonal velocity, animation == facing!)
+	# 4. Releasing an older/middle key while newest remains held MUST NOT interrupt newest,
+	#    and rapid 8-step switching across all directions stays strictly cardinal with matching anim row.
+	p.reset_movement_input_state()
+	p.global_position = orig_pos
+	p.press_cardinal_dir(PlayerController.DIR_RIGHT)
+	p.press_cardinal_dir(PlayerController.DIR_UP)
+	p.press_cardinal_dir(PlayerController.DIR_LEFT)
+	p.release_cardinal_dir(PlayerController.DIR_UP)
+	var mid_ok: bool = _assert_strict_cardinal(p, p.simulate_cardinal_physics_step(false, false, true, true, dt), PlayerController.DIR_LEFT, "Middle-release keeps newest LEFT")
+	p.release_cardinal_dir(PlayerController.DIR_LEFT)
+	var fallback_ok: bool = _assert_strict_cardinal(p, p.simulate_cardinal_physics_step(false, false, false, true, dt), PlayerController.DIR_RIGHT, "After newest release -> restores RIGHT")
+
+	# 5. Rapid direction switching & 180-degree immediate reversal check (zero reversed-sign velocity!)
+	p.reset_movement_input_state()
+	p.global_position = orig_pos
+	var rapid_seq: PackedInt32Array = PackedInt32Array([
+		PlayerController.DIR_UP,
+		PlayerController.DIR_RIGHT,
+		PlayerController.DIR_DOWN,
+		PlayerController.DIR_LEFT,
+		PlayerController.DIR_RIGHT,
+		PlayerController.DIR_UP,
+		PlayerController.DIR_DOWN,
+		PlayerController.DIR_LEFT,
+	])
+	var rapid_ok: bool = true
+	for rdir: int in rapid_seq:
+		p.press_cardinal_dir(rdir)
+		var v_r: Vector2 = _step_from_held_pair(p, rdir, PlayerController.DIR_NONE, dt)
+		if not _assert_strict_cardinal(p, v_r, rdir, "Rapid->%d" % rdir):
+			rapid_ok = false
+		p.release_cardinal_dir(rdir)
+
+	# 6. Exhaustive 16-mask check (ALL 16 bitmasks 0..15 -> ZERO diagonal velocity, anim == facing!)
 	var masks_ok: int = 0
 	for mask: int in range(16):
 		p.reset_movement_input_state()
@@ -503,17 +569,18 @@ func _verify_four_direction_movement(p: PlayerController) -> void:
 		var r: bool = (mask & 8) != 0
 		var v_mask: Vector2 = p.simulate_cardinal_physics_step(u, d, l, r, dt)
 		var is_diag: bool = absf(v_mask.x) > 0.001 and absf(v_mask.y) > 0.001
-		var opp_only: bool = (u and d and not (l != r)) or (l and r and not (u != d))
 		if is_diag:
 			_record_fail("4-dir Mask %d produced diagonal velocity: %s" % [mask, str(v_mask)])
-		elif opp_only and (v_mask != Vector2.ZERO or p.get_active_move_dir() != PlayerController.DIR_NONE):
-			_record_fail("4-dir Mask %d opposite-only conflict moved: vel=%s active=%d" % [mask, str(v_mask), p.get_active_move_dir()])
+		elif mask == 0 and (v_mask != Vector2.ZERO or p.get_active_move_dir() != PlayerController.DIR_NONE):
+			_record_fail("4-dir Mask 0 moved: vel=%s active=%d" % [str(v_mask), p.get_active_move_dir()])
+		elif mask != 0 and p.get_active_move_dir() == PlayerController.DIR_NONE:
+			_record_fail("4-dir Mask %d did not pick deterministic last-pressed direction" % mask)
 		elif p.get_animation_facing_row() != p.get_facing_dir():
 			_record_fail("4-dir Mask %d anim row %d != facing %d" % [mask, p.get_animation_facing_row(), p.get_facing_dir()])
 		else:
 			masks_ok += 1
 
-	# 18: Post-collision-slide clamp invariant across all 5 active_dir states (diagonal slide output MUST zero off-axis!)
+	# 7. Post-collision-slide clamp invariant across all 5 states (diagonal slide MUST zero off-axis!)
 	var slide_dirs: PackedInt32Array = PackedInt32Array([
 		PlayerController.DIR_UP,
 		PlayerController.DIR_DOWN,
@@ -529,7 +596,10 @@ func _verify_four_direction_movement(p: PlayerController) -> void:
 	p.reset_movement_input_state()
 	p.global_position = orig_pos
 	p.reset_physics_interpolation()
-	print("[SMOKE] Strict 4-direction ACTIVE-DIRECTION LOCK matrix PASSED (%d/16 sequences + %d/16 masks + post-slide clamp)" % [seq_passed, masks_ok])
+	print(
+		"[SMOKE] V13.0 LAST-PRESSED 4-dir matrix PASSED (%d/4 singles, %d/12 transitions, nested=%s, mid=%s, rapid=%s, %d/16 masks)"
+		% [singles_ok, transitions_ok, str(nested_ok), str(mid_ok and fallback_ok), str(rapid_ok), masks_ok]
+	)
 
 
 func _verify_single_dir(p: PlayerController, orig_pos: Vector2, exp_dir: int, dt: float, label: String) -> bool:
@@ -540,7 +610,7 @@ func _verify_single_dir(p: PlayerController, orig_pos: Vector2, exp_dir: int, dt
 	return _assert_strict_cardinal(p, vel, exp_dir, "Single " + label)
 
 
-func _verify_active_lock_pair(
+func _verify_last_pressed_transition(
 	p: PlayerController,
 	orig_pos: Vector2,
 	first_dir: int,
@@ -552,16 +622,22 @@ func _verify_active_lock_pair(
 	p.global_position = orig_pos
 	p.press_cardinal_dir(first_dir)
 	var v1: Vector2 = _step_from_held_pair(p, first_dir, PlayerController.DIR_NONE, dt)
-	var ok_a: bool = _assert_strict_cardinal(p, v1, first_dir, seq_name + " [step 1]")
+	var ok_a: bool = _assert_strict_cardinal(p, v1, first_dir, seq_name + " [step 1 first]")
 
 	p.press_cardinal_dir(second_dir)
 	var v2: Vector2 = _step_from_held_pair(p, first_dir, second_dir, dt)
-	var ok_b: bool = _assert_strict_cardinal(p, v2, first_dir, seq_name + " [step 2 lock]")
+	var ok_b: bool = _assert_strict_cardinal(p, v2, second_dir, seq_name + " [step 2 last-pressed wins]")
 
-	p.release_cardinal_dir(first_dir)
-	var v3: Vector2 = _step_from_held_pair(p, second_dir, PlayerController.DIR_NONE, dt)
-	var ok_c: bool = _assert_strict_cardinal(p, v3, second_dir, seq_name + " [step 3 release]")
-	return ok_a and ok_b and ok_c
+	# Repeated key-echo press on first_dir MUST NOT corrupt priority order while second_dir is active!
+	p.press_cardinal_dir(first_dir)
+	var v2_echo: Vector2 = _step_from_held_pair(p, first_dir, second_dir, dt)
+	var ok_echo: bool = _assert_strict_cardinal(p, v2_echo, second_dir, seq_name + " [step 2b echo immunity]")
+
+	# Release newest (second_dir) while first_dir remains held -> MUST immediately restore first_dir!
+	p.release_cardinal_dir(second_dir)
+	var v3: Vector2 = _step_from_held_pair(p, first_dir, PlayerController.DIR_NONE, dt)
+	var ok_c: bool = _assert_strict_cardinal(p, v3, first_dir, seq_name + " [step 3 restore older]")
+	return ok_a and ok_b and ok_echo and ok_c
 
 
 func _step_from_held_pair(p: PlayerController, dir_a: int, dir_b: int, dt: float) -> Vector2:

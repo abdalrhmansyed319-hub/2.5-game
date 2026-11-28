@@ -1,15 +1,20 @@
 class_name PlayerController
 extends CharacterBody2D
-## Dr. Mara Lin top-down controller for VERDANT SIGNAL (V12.0 Strict 4-Direction Movement).
+## Dr. Mara Lin top-down controller for VERDANT SIGNAL (V13.0 Last-Pressed 4-Direction Movement).
 ##
 ## Drives bit-for-bit unmodified 88x88 4-cardinal original character artwork
 ## (idle, walking, running — zero flip_h, zero fabricated frames), using a single
-## authoritative 4-direction cardinal movement system (UP / DOWN / LEFT / RIGHT only;
-## diagonal velocity is mathematically impossible, active held direction retains priority
-## over newly pressed perpendicular inputs until released, and opposite conflicts resolve
-## deterministically). Preserves every production gameplay system: crouch-stealth,
-## sprint/run, Acoustic Field Lens, field sampling, surface-aware wading & ripples,
-## canopy overlap & foliage peek occlusion.
+## authoritative 4-direction cardinal movement system (UP / DOWN / LEFT / RIGHT only):
+##   - LAST PRESSED HELD DIRECTION WINS: the most recently pressed still-held direction
+##     immediately becomes active and drives velocity, facing, and animation in lockstep.
+##   - Releasing the active direction immediately restores the next most recently pressed
+##     still-held direction; releasing all directions transitions cleanly to idle.
+##   - Repeated key-echo press events never reorder or corrupt the held priority stack.
+##   - Opposite directions never produce diagonal velocity (deterministic last-pressed wins
+##     with instant opposing-axis inertia reset so 180-degree reversals feel crisp).
+##   - Post-slide cardinal clamping guarantees move_and_slide() can never leave diagonal velocity.
+## Preserves every production gameplay system: crouch-stealth, sprint/run, Acoustic Field Lens,
+## field sampling, surface-aware wading & ripples, canopy overlap & foliage peek occlusion.
 
 signal acoustic_pulse_emitted(world_pos: Vector2, scan_radius: float)
 signal water_ripple_requested(world_pos: Vector2)
@@ -141,11 +146,7 @@ func simulate_cardinal_physics_step(
 	var move_vec: Vector2 = cardinal_dir_to_vector(resolved_dir)
 	var prev_pos: Vector2 = global_position
 	var target_speed: float = _resolve_move_speed()
-	var opposite_conflict: bool = (up_held and down_held) or (left_held and right_held)
-	if resolved_dir == DIR_NONE and opposite_conflict:
-		velocity = Vector2.ZERO
-	else:
-		velocity = _compute_strict_cardinal_velocity(velocity, resolved_dir, target_speed, delta)
+	velocity = _compute_strict_cardinal_velocity(velocity, resolved_dir, target_speed, delta)
 	move_and_slide()
 
 	# Strictly strip any off-axis or reversed velocity induced by collision sliding on angled walls.
@@ -159,10 +160,12 @@ func simulate_cardinal_physics_step(
 func press_cardinal_dir(dir_code: int) -> void:
 	if dir_code == DIR_UP or dir_code == DIR_DOWN or dir_code == DIR_LEFT or dir_code == DIR_RIGHT:
 		_register_dir_pressed(dir_code)
+		_sync_active_from_held_stack()
 
 
 func release_cardinal_dir(dir_code: int) -> void:
 	_held_dirs.erase(dir_code)
+	_sync_active_from_held_stack()
 
 
 func step_cardinal_direction_state(
@@ -171,13 +174,16 @@ func step_cardinal_direction_state(
 	left_held: bool,
 	right_held: bool
 ) -> int:
-	# 1. Reconcile FIFO press-order queue with authoritative live held state (prevents stuck keys).
+	# 1. Reconcile ordered press-history stack with authoritative live held state (prevents stuck keys
+	#    while NEVER reordering already-held directions on repeated frames or OS key-echo events).
 	var i: int = _held_dirs.size() - 1
 	while i >= 0:
 		if not _is_dir_held(_held_dirs[i], up_held, down_held, left_held, right_held):
 			_held_dirs.remove_at(i)
 		i -= 1
 
+	# Deterministic fallback registration order if a direction became held outside _input()
+	# (e.g. simultaneous flag-mask test or focus regain while keys are down).
 	if up_held and not _held_dirs.has(DIR_UP):
 		_held_dirs.append(DIR_UP)
 	if down_held and not _held_dirs.has(DIR_DOWN):
@@ -187,32 +193,21 @@ func step_cardinal_direction_state(
 	if right_held and not _held_dirs.has(DIR_RIGHT):
 		_held_dirs.append(DIR_RIGHT)
 
-	# 2. Deterministic opposite-axis cancellation (UP+DOWN or LEFT+RIGHT never produce movement).
-	var vertical_conflict: bool = up_held and down_held
-	var horizontal_conflict: bool = left_held and right_held
-	var effective_dirs: Array[int] = []
-	for d: int in _held_dirs:
-		if vertical_conflict and (d == DIR_UP or d == DIR_DOWN):
-			continue
-		if horizontal_conflict and (d == DIR_LEFT or d == DIR_RIGHT):
-			continue
-		effective_dirs.append(d)
+	# 2. LAST-PRESSED HELD DIRECTION WINS:
+	#    The most recently pressed still-held direction (stack top) immediately becomes active —
+	#    including across perpendicular AND opposite directions (deterministic, zero diagonals).
+	#    Releasing the top direction immediately restores the previous still-held direction.
+	_sync_active_from_held_stack()
+	return _active_move_dir
 
-	# 3. ACTIVE-DIRECTION LOCK: the currently active direction retains control over newly
-	#    pressed perpendicular directions until it is released (or cancelled by its opposite).
-	#    Pending perpendicular directions stay queued in FIFO order and take over on release.
-	if _active_move_dir != DIR_NONE and effective_dirs.has(_active_move_dir):
-		pass
-	elif not effective_dirs.is_empty():
-		_active_move_dir = effective_dirs[0]
+
+func _sync_active_from_held_stack() -> void:
+	if not _held_dirs.is_empty():
+		_active_move_dir = _held_dirs[_held_dirs.size() - 1]
+		_facing_dir = _active_move_dir
 	else:
 		_active_move_dir = DIR_NONE
-
-	# 4. Single authoritative direction drives both movement velocity and facing animation.
-	if _active_move_dir != DIR_NONE:
-		_facing_dir = _active_move_dir
-
-	return _active_move_dir
+	_apply_animation_frame(_active_move_dir != DIR_NONE and velocity.length_squared() >= 16.0)
 
 
 func _is_dir_held(
@@ -416,7 +411,10 @@ func _resolve_move_speed() -> float:
 
 
 func _update_animation(delta: float, move_vec: Vector2, actual_speed: float) -> void:
-	var is_moving: bool = move_vec.length_squared() > 0.01 and actual_speed >= 8.0
+	var is_moving: bool = (
+		move_vec.length_squared() > 0.01
+		and (actual_speed >= 4.0 or velocity.length() >= 4.0)
+	)
 	var next_state: int = STATE_IDLE
 	if is_scanning:
 		next_state = STATE_LENS
@@ -449,6 +447,8 @@ func _update_animation(delta: float, move_vec: Vector2, actual_speed: float) -> 
 
 
 func _apply_animation_frame(is_moving: bool = false) -> void:
+	if _body_sprite == null or _peek_sprite == null:
+		return
 	# Strictly use ONLY the three unmodified original strips (never fabricate missing states)
 	var target_tex: Texture2D = TEX_IDLE
 	if _anim_state == STATE_RUN:

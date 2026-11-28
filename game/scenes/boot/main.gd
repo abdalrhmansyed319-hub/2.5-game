@@ -6,6 +6,7 @@ extends Control
 ## Living World + Immersion + unmodified Mara assets before launching the playable world.
 
 const PROTOTYPE_SCENE_PATH: String = "res://world/rimlands_prototype.tscn"
+const LIGHTING_SHOWCASE_SCENE_PATH: String = "res://world/lighting_showcase/magical_lighting_showcase.tscn"
 
 @onready var _status_label: Label = $SafeMargin/FramePanel/ContentPad/Layout/DiagnosticsLabel
 
@@ -18,6 +19,8 @@ func _ready() -> void:
 
 	if "--capture-production-proofs" in OS.get_cmdline_user_args():
 		call_deferred("_open_main_world")
+	elif "--capture-v130-showcase" in OS.get_cmdline_user_args():
+		call_deferred("_open_lighting_showcase")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -26,6 +29,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if key_ev.pressed and not key_ev.echo:
 			if key_ev.keycode == KEY_ENTER or key_ev.keycode == KEY_SPACE:
 				_open_main_world()
+			elif key_ev.keycode == KEY_L:
+				_open_lighting_showcase()
 
 
 func _open_main_world() -> void:
@@ -33,6 +38,13 @@ func _open_main_world() -> void:
 	var err: Error = get_tree().change_scene_to_file(PROTOTYPE_SCENE_PATH)
 	if err != OK:
 		push_warning("Could not open VERDANT SIGNAL Living World: %d" % err)
+
+
+func _open_lighting_showcase() -> void:
+	GameState.set_phase(&"verdant_lighting_showcase")
+	var err: Error = get_tree().change_scene_to_file(LIGHTING_SHOWCASE_SCENE_PATH)
+	if err != OK:
+		push_warning("Could not open VERDANT SIGNAL V13.0 Lighting Showcase: %d" % err)
 
 
 func _build_diagnostics_report() -> String:
@@ -60,17 +72,17 @@ func _build_diagnostics_report() -> String:
 	var missing_v90: PackedStringArray = AssetPaths.verify_v90_broken_shore_assets()
 	var missing_v100: PackedStringArray = AssetPaths.verify_v100_living_world_assets()
 	var missing_v110: PackedStringArray = AssetPaths.verify_v110_immersion_assets()
+	var missing_v120: PackedStringArray = AssetPaths.verify_v120_artisanal_sand_assets()
+	var missing_v130: PackedStringArray = AssetPaths.verify_v130_magical_lighting_assets()
 	var art_status: String = (
-		"V11 (%d/%d) + V10 (%d/%d) + V9 (%d/%d) + V8 (%d/%d) | 0/%d placeholders"
+		"V13 (%d/%d) + V12 (%d/%d) + V11 (%d/%d) + V10..V8 OK | 0/%d placeholders"
 		% [
+			AssetPaths.V130_REQUIRED_PATHS.size() - missing_v130.size(),
+			AssetPaths.V130_REQUIRED_PATHS.size(),
+			AssetPaths.V120_REQUIRED_PATHS.size() - missing_v120.size(),
+			AssetPaths.V120_REQUIRED_PATHS.size(),
 			AssetPaths.V110_REQUIRED_PATHS.size() - missing_v110.size(),
 			AssetPaths.V110_REQUIRED_PATHS.size(),
-			AssetPaths.V100_REQUIRED_PATHS.size() - missing_v100.size(),
-			AssetPaths.V100_REQUIRED_PATHS.size(),
-			AssetPaths.V90_REQUIRED_PATHS.size() - missing_v90.size(),
-			AssetPaths.V90_REQUIRED_PATHS.size(),
-			AssetPaths.V80_REQUIRED_PATHS.size() - missing_v80.size(),
-			AssetPaths.V80_REQUIRED_PATHS.size(),
 			total_assets,
 		]
 		if (
@@ -79,9 +91,20 @@ func _build_diagnostics_report() -> String:
 			and missing_v90.is_empty()
 			and missing_v100.is_empty()
 			and missing_v110.is_empty()
+			and missing_v120.is_empty()
+			and missing_v130.is_empty()
 		)
-		else "WARNING: M01=%d/%d | V8=%d | V9=%d | V10=%d | V11=%d"
-		% [placeholder_count, total_assets, missing_v80.size(), missing_v90.size(), missing_v100.size(), missing_v110.size()]
+		else "WARNING: M01=%d/%d | V8=%d | V9=%d | V10=%d | V11=%d | V12=%d | V13=%d"
+		% [
+			placeholder_count,
+			total_assets,
+			missing_v80.size(),
+			missing_v90.size(),
+			missing_v100.size(),
+			missing_v110.size(),
+			missing_v120.size(),
+			missing_v130.size(),
+		]
 	)
 
 	var lines: PackedStringArray = PackedStringArray([
@@ -104,7 +127,7 @@ func _build_diagnostics_report() -> String:
 		],
 		"AUDIO BUS : %s" % bus_status,
 		"ART GATE  : %s" % art_status,
-		"NEXT STEP : Press [ENTER] or [SPACE] to enter VERDANT SIGNAL Living World",
+		"NEXT STEP : [ENTER]/[SPACE] Living World  |  [L] V13.0 Magical Lighting Showcase",
 	])
 	return "\n".join(lines)
 
