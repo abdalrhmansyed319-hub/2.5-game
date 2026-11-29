@@ -17,6 +17,15 @@ describe('V16.1 production wiring static checks (not gameplay)', () => {
     expect(world).not.toContain('GreatForestChunkStreamer.new()');
     expect(world).not.toContain('register_regional_entries');
   });
+  it('retains an authored scenery halo and avoids tile erasure for authored chunks', () => {
+    const streamer = read('game/world/world_chunk_streamer.gd');
+    expect(streamer).toContain('const GLF_HALO_RADIUS: int = 2');
+    expect(streamer).toContain('if not desired.has(existing) and not halo.has(existing)');
+    expect(streamer).toContain('if ground_bucket == null:');
+    expect(streamer).toContain('full_tree_broad_base.png');
+    expect(streamer).toContain('crown_wide_b_flip.png');
+    expect(streamer).toContain('[V161 PROFILE] load');
+  });
   it('provides explicit production capture and gateway controls', () => {
     const world = read('game/world/rimlands_prototype.gd');
     expect(world).toContain('--capture-v161-proofs');

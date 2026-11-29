@@ -257,9 +257,15 @@ func _finish_smoke_run() -> void:
 		if streamer_n is WorldChunkStreamer:
 			var wcs: WorldChunkStreamer = streamer_n as WorldChunkStreamer
 			var chunk_count: int = wcs.get_active_chunk_count()
-			print("[SMOKE] WorldChunkStreamer active chunks: %d/9" % chunk_count)
-			if chunk_count != 9:
-				_record_fail("Expected 9 active chunks, got %d" % chunk_count)
+			var center: Vector2i = wcs.get_center_chunk()
+			print("[SMOKE] WorldChunkStreamer active chunks: %d (core 9 plus optional GLF halo)" % chunk_count)
+			for dy: int in range(-1, 2):
+				for dx: int in range(-1, 2):
+					var coord := center + Vector2i(dx, dy)
+					if not wcs.has_active_chunk(coord):
+						_record_fail("Missing core chunk %s" % str(coord))
+			if chunk_count < 9 or chunk_count > 25:
+				_record_fail("Unexpected active chunk count %d" % chunk_count)
 		else:
 			_record_fail("WorldChunkStreamer missing from RimlandsPrototype")
 

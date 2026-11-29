@@ -3,8 +3,8 @@ extends Node2D
 ## Deterministic 32x32-tile (512x512 px) 3x3 chunk streaming prototype for
 ## VERDANT SIGNAL Milestone 01 (Amber Kelp Littoral -> Singing Reedwood Canopy).
 ##
-## Maintains 9 active chunks around the player across 5 TileMapLayers plus
-## chunk-scoped Y-sorted props so draw calls and RAM stay bounded on Intel HD 3000.
+## Maintains a core 3x3 and an optional authored Great Forest scenery halo.
+## Resource and frame-time costs on target hardware have not been measured.
 
 const CHUNK_TILES: int = 32
 const TILE_PX: int = 16
@@ -52,6 +52,13 @@ var _glf_ground_parent: Node2D = null
 var _glf_ground_buckets: Dictionary = {}
 var _glf_animations: Array[Sprite2D] = []
 var _glf_time: float = 0.0
+# Extra Great Forest halo prevents tall crowns owned by an adjacent chunk from
+# disappearing at the viewport edge. Work is scheduled one halo chunk per frame.
+const GLF_HALO_RADIUS: int = 2
+var _glf_pending: Array[Vector2i] = []
+var _glf_data_cache: Dictionary = {}
+var _glf_texture_cache: Dictionary = {}
+var _glf_profile: bool = false
 const GLF_CHUNKS: String = "res://assets/world/great_living_forest/chunks"
 const GLF_SPRITES: String = "res://assets/world/great_living_forest/sprites/"
 const V80_SPRITES: String = "res://assets/world/living_forest/sprites/"
@@ -65,6 +72,7 @@ const V80_SPRITES: String = "res://assets/world/living_forest/sprites/"
 
 
 func _ready() -> void:
+	_glf_profile = "--v161-profile" in OS.get_cmdline_user_args()
 	_tileset = RimlandsTileSetBuilder.build_tileset()
 	_water_layer.tile_set = _tileset
 	_ground_layer.tile_set = _tileset
@@ -80,6 +88,10 @@ func configure_great_forest(ysort: Node2D, ground_parent: Node2D) -> void:
 
 func _process(delta: float) -> void:
 	_glf_time += delta
+	if not _glf_pending.is_empty():
+		var pending_coord: Vector2i = _glf_pending.pop_front()
+		if not _loaded_coords.has(pending_coord):
+			_load_chunk(pending_coord)
 	for sprite: Sprite2D in _glf_animations:
 		if is_instance_valid(sprite):
 			var fps: float = float(sprite.get_meta("glf_fps", 3.0))
@@ -103,6 +115,10 @@ func world_to_chunk(world_pos: Vector2) -> Vector2i:
 
 func get_active_chunk_count() -> int:
 	return _loaded_coords.size()
+
+
+func has_active_chunk(coord: Vector2i) -> bool:
+	return _loaded_coords.has(coord)
 
 
 func get_center_chunk() -> Vector2i:
@@ -147,20 +163,38 @@ func _sync_active_chunks(center: Vector2i) -> void:
 	for dy: int in range(-STREAM_RADIUS, STREAM_RADIUS + 1):
 		for dx: int in range(-STREAM_RADIUS, STREAM_RADIUS + 1):
 			desired.append(Vector2i(center.x + dx, center.y + dy))
+	# Keep a wider halo only for authored GLF chunks: large sprites can extend
+	# across their owner's chunk edge. Other biomes retain their original ring.
+	var halo: Array[Vector2i] = []
+	for dy: int in range(-GLF_HALO_RADIUS, GLF_HALO_RADIUS + 1):
+		for dx: int in range(-GLF_HALO_RADIUS, GLF_HALO_RADIUS + 1):
+			var candidate := Vector2i(center.x + dx, center.y + dy)
+			if _glf_ysort != null and _is_glf_chunk(candidate) and not desired.has(candidate):
+				halo.append(candidate)
+
+	# Essential 3x3 chunks remain synchronous; the halo is prepared ahead of
+	# the boundary on subsequent frames. Do not discard current floor first.
+	for needed: Vector2i in desired:
+		if not _loaded_coords.has(needed):
+			_load_chunk(needed)
+	halo.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		return (a - center).length_squared() < (b - center).length_squared()
+	)
+	_glf_pending.clear()
+	for needed: Vector2i in halo:
+		if not _loaded_coords.has(needed):
+			_glf_pending.append(needed)
 
 	var i: int = _loaded_coords.size() - 1
 	while i >= 0:
 		var existing: Vector2i = _loaded_coords[i]
-		if not desired.has(existing):
+		if not desired.has(existing) and not halo.has(existing):
 			_unload_chunk_at(i)
 		i -= 1
 
-	for needed: Vector2i in desired:
-		if not _loaded_coords.has(needed):
-			_load_chunk(needed)
-
 
 func _load_chunk(chunk_coord: Vector2i) -> void:
+	var started: int = Time.get_ticks_usec()
 	var prop_bucket := Node2D.new()
 	prop_bucket.name = "ChunkProps_%d_%d" % [chunk_coord.x, chunk_coord.y]
 	prop_bucket.y_sort_enabled = true
@@ -174,6 +208,8 @@ func _load_chunk(chunk_coord: Vector2i) -> void:
 
 	if is_glf:
 		_load_glf_chunk(chunk_coord, prop_bucket)
+		if _glf_profile:
+			print("[V161 PROFILE] load %s %.3f ms" % [str(chunk_coord), float(Time.get_ticks_usec() - started) / 1000.0])
 		return
 
 	var origin_x: int = chunk_coord.x * CHUNK_TILES
@@ -210,15 +246,18 @@ func _unload_chunk_at(index: int) -> void:
 		ground_bucket.queue_free()
 		_glf_ground_buckets.erase(chunk_coord)
 
-	for ly: int in range(CHUNK_TILES):
-		var ty: int = origin_y + ly
-		for lx: int in range(CHUNK_TILES):
-			var cell := Vector2i(origin_x + lx, ty)
-			_water_layer.erase_cell(cell)
-			_ground_layer.erase_cell(cell)
-			_ecotone_layer.erase_cell(cell)
-			_cliff_layer.erase_cell(cell)
-			_decal_layer.erase_cell(cell)
+	# GLF chunks never populate TileMapLayers. Avoid 5120 unnecessary erase
+	# calls when one of those ground/prop buckets leaves the ring.
+	if ground_bucket == null:
+		for ly: int in range(CHUNK_TILES):
+			var ty: int = origin_y + ly
+			for lx: int in range(CHUNK_TILES):
+				var cell := Vector2i(origin_x + lx, ty)
+				_water_layer.erase_cell(cell)
+				_ground_layer.erase_cell(cell)
+				_ecotone_layer.erase_cell(cell)
+				_cliff_layer.erase_cell(cell)
+				_decal_layer.erase_cell(cell)
 
 	if is_instance_valid(bucket):
 		bucket.queue_free()
@@ -426,7 +465,11 @@ func _load_glf_chunk(coord: Vector2i, bucket: Node2D) -> void:
 	if not FileAccess.file_exists(json_path):
 		push_error("Great Forest chunk missing: " + json_path)
 		return
-	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(json_path))
+	var raw: Variant = _glf_data_cache.get(coord)
+	if raw == null:
+		raw = JSON.parse_string(FileAccess.get_file_as_string(json_path))
+		if raw is Dictionary:
+			_glf_data_cache[coord] = raw
 	if not (raw is Dictionary):
 		push_error("Invalid Great Forest chunk: " + json_path)
 		return
@@ -436,7 +479,7 @@ func _load_glf_chunk(coord: Vector2i, bucket: Node2D) -> void:
 	ground.z_index = -1
 	_glf_ground_parent.add_child(ground)
 	_glf_ground_buckets[coord] = ground
-	var floor_texture: Texture2D = load(str(data.get("floorTexture", ""))) as Texture2D
+	var floor_texture: Texture2D = _get_glf_texture(str(data.get("floorTexture", "")))
 	if floor_texture == null:
 		push_error("Great Forest floor failed to load: " + json_path)
 		return
@@ -449,7 +492,7 @@ func _load_glf_chunk(coord: Vector2i, bucket: Node2D) -> void:
 	for raw_prop: Variant in data.get("props", []):
 		if raw_prop is Dictionary:
 			_add_glf_prop(raw_prop, bucket, ground)
-	var tuft_texture: Texture2D = load(GLF_SPRITES + "glf_tufts_meadow_gorge_24x24_6x8.png") as Texture2D
+	var tuft_texture: Texture2D = _get_glf_texture(GLF_SPRITES + "glf_tufts_meadow_gorge_24x24_6x8.png")
 	if tuft_texture != null:
 		for raw_tuft: Variant in data.get("tufts", []):
 			if not (raw_tuft is Dictionary):
@@ -466,7 +509,7 @@ func _load_glf_chunk(coord: Vector2i, bucket: Node2D) -> void:
 
 func _add_glf_prop(prop: Dictionary, bucket: Node2D, ground: Node2D) -> void:
 	var sprite_path: String = (V80_SPRITES if str(prop.get("source", "")) == "v80" else GLF_SPRITES) + str(prop.get("sprite", ""))
-	var texture: Texture2D = load(sprite_path) as Texture2D
+	var texture: Texture2D = _get_glf_texture(sprite_path)
 	if texture == null:
 		push_error("Great Forest sprite failed to load: " + sprite_path)
 		return
@@ -485,6 +528,18 @@ func _add_glf_prop(prop: Dictionary, bucket: Node2D, ground: Node2D) -> void:
 		sprite.position = Vector2(0, -float(texture.get_height()) * scale_factor * 0.5 + 14.0)
 		bucket.add_child(parent)
 		parent.add_child(sprite)
+		# V80 broad-base is deliberately cropped at its top and used with a
+		# separate wide crown in S01; pair it the same way in the new forest.
+		if str(prop.get("sprite", "")) == "full_tree_broad_base.png":
+			var crown_texture: Texture2D = _get_glf_texture(V80_SPRITES + "crown_wide_b_flip.png")
+			if crown_texture != null:
+				var crown := Sprite2D.new()
+				crown.texture = crown_texture
+				crown.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				crown.position = sprite.position + Vector2(6.0 * scale_factor, -182.0 * scale_factor)
+				crown.scale = Vector2(scale_factor, scale_factor)
+				crown.z_index = 10
+				parent.add_child(crown)
 		var collider_raw: Variant = prop.get("collider")
 		if collider_raw is Dictionary:
 			var c: Dictionary = collider_raw
@@ -510,3 +565,13 @@ func _add_glf_prop(prop: Dictionary, bucket: Node2D, ground: Node2D) -> void:
 	if sprite.hframes > 1:
 		sprite.set_meta("glf_fps", float(prop.get("animFps", 3.0)))
 		_glf_animations.append(sprite)
+
+
+func _get_glf_texture(resource_path: String) -> Texture2D:
+	if _glf_texture_cache.has(resource_path):
+		var cached: Texture2D = _glf_texture_cache[resource_path]
+		return cached
+	var texture: Texture2D = load(resource_path) as Texture2D
+	if texture != null:
+		_glf_texture_cache[resource_path] = texture
+	return texture

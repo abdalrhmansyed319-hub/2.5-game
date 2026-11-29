@@ -31,6 +31,8 @@ var _suit_invuln_timer: float = 0.0
 var _suit_regen_timer: float = 0.0
 var _r05_warp_cycle: int = 0
 var _glf_warp_cycle: int = 0
+var _v161_profile_enabled: bool = false
+var _v161_profile_frames: Array[float] = []
 
 @onready var _world_streamer: WorldChunkStreamer = $WorldChunkStreamer
 @onready var _living_forest: VerdantLivingForest = $VerdantLivingForest
@@ -80,6 +82,7 @@ func _ready() -> void:
 	_sync_unified_player_atmosphere(_player.global_position)
 
 	var user_args: PackedStringArray = OS.get_cmdline_user_args()
+	_v161_profile_enabled = "--v161-profile" in user_args
 	if "--r05-start" in user_args:
 		_warp_to_r05_zone(0)
 	else:
@@ -92,6 +95,20 @@ func _ready() -> void:
 		call_deferred("_run_automated_v152_capture")
 	elif "--capture-production-proofs" in user_args:
 		call_deferred("_run_automated_production_capture")
+
+
+func _process(delta: float) -> void:
+	if not _v161_profile_enabled:
+		return
+	_v161_profile_frames.append(delta * 1000.0)
+	if _v161_profile_frames.size() >= 600:
+		_v161_profile_frames.sort()
+		var count: int = _v161_profile_frames.size()
+		print("[V161 PROFILE] frame ms median=%.3f p95=%.3f p99=%.3f max=%.3f (%d frames)" % [
+			_v161_profile_frames[count / 2], _v161_profile_frames[int(float(count) * 0.95)],
+			_v161_profile_frames[int(float(count) * 0.99)], _v161_profile_frames[count - 1], count
+		])
+		_v161_profile_frames.clear()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -330,7 +347,7 @@ func _refresh_hud(delta: float, surf: String, in_shore: bool, in_r05: bool = fal
 			else ("Living Forest: " + _living_forest.get_zone_status_label(_player.global_position))
 		)
 	)
-	var world_line: String = "CHUNK:(%d,%d)[%d/9] | TUFTS:%d/%d (bent:%d) | %s" % [
+	var world_line: String = "CHUNK:(%d,%d)[%d] | TUFTS:%d/%d (bent:%d) | %s" % [
 		chunk_c.x,
 		chunk_c.y,
 		_world_streamer.get_active_chunk_count(),
