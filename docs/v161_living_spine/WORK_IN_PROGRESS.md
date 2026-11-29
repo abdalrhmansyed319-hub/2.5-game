@@ -1,6 +1,15 @@
 # V16.1 Living Spine — work in progress
 
-**Incomplete: not yet integrated or playable.** The approved narrative direction has changed. See `NARRATIVE_COMPATIBILITY_AUDIT.md` for the safe/deferred classification and preserved legacy conflicts, and `IMPLEMENTATION_AND_VERIFICATION.md` for detailed implementation state and Windows verification steps. Do not start V16.2 or implement civilization systems.
+## Current production wiring (supersedes earlier historical status below)
+
+`rimlands_prototype.gd` configures the existing `WorldChunkStreamer`, temporarily opens two northern S01 perimeter bodies/canopies, builds the manifest's proposed solid rectangles, extends northern movement/camera bounds, provides F8 viewpoints and a runtime capture command, applies a simple ford slowdown, and adds positional meadow/river audio. `world_chunk_streamer.gd` adds V16.1 floor, vegetation, props, animations and prop collision to the existing 3×3 lifecycle; the prior separate ground-only streamer remains unused. `verdant_living_forest.gd` ignores hidden perimeter sprites for player occlusion. The existing player scene and story content were not modified. No V16.1 Codex entries are registered.
+
+**All of this is unverified in Godot.** Ground and asset streaming use dynamic resource loading: project imports and exported-build inclusion of JSON/PNG must be verified. The existing V13 lightmap does not extend above y=0; only existing global mood modulation applies there, so northern lighting continuity is not complete. The river is painted with animated overlays, the ford has a rectangular slowdown, and proposed collision rectangles are approximate; river current, full water surface classification, fauna, tuft sway and actual collision alignment remain unfinished. Visual seams, performance, crossings, Y-sort, gateway, old regions and accessibility need real testing and likely corrections. No actual runtime screenshot or hardware metric exists yet. `game/tools/run_v161_vertical_slice_verification.bat` supplies an import, production smoke and graphical capture procedure; F8 cycles five candidate viewpoints. A static parser does not validate the Godot runtime.
+
+Static results: TypeScript passed; 19 Vitest files / 97 tests passed; third-party gdparse passed for the three modified GDScript files; 18 sprite SHA-256 hashes match. No Godot binary or GPU device is available in this environment. Earlier status entries below are historical and should not be read as the current wiring state.
+
+
+**Production wiring is implemented but unverified: do not consider it playable or complete until tested in Godot.** The approved narrative direction has changed. See `NARRATIVE_COMPATIBILITY_AUDIT.md` for the safe/deferred classification and preserved legacy conflicts, and `IMPLEMENTATION_AND_VERIFICATION.md` for detailed implementation state and Windows verification steps. Do not start V16.2 or implement civilization systems.
 
 ## Protected baseline
 

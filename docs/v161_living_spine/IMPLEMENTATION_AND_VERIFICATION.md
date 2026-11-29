@@ -1,5 +1,16 @@
 # V16.1 implementation and verification status
 
+## Current status — production wiring added, runtime acceptance pending
+
+The production world now calls the existing world chunk streamer for V16.1, opens a narrow S01 gateway at runtime, mounts manifest terrain and prop colliders, expands bounds/camera, includes a ford slowdown, environmental audio, F8 warps and a proposed live capture command. The separate `GreatForestChunkStreamer` is **not used**. No runtime load, scene instantiation, traversal or visual result has been verified. V16.1 is not complete. Earlier sections below describe the historical baseline; where they say integration is absent, this current section supersedes them.
+
+Changed scripts: `game/world/world_chunk_streamer.gd`, `game/world/rimlands_prototype.gd`, `game/world/living_forest/verdant_living_forest.gd`; no scene or controller changes. New static checks and Windows script are `tools/verdant-pixel-forge/src/__tests__/v161ProductionWiring.test.ts` and `game/tools/run_v161_vertical_slice_verification.bat`. Static TypeScript passed, 19 suites/97 Vitest tests passed, 18 sprite hashes match, and a third-party GDScript syntax parser passed. None of these is Godot project-load or gameplay evidence.
+
+**Known gaps:** Northern V13 lightmap coverage, water current and accurate surface masks, dynamic fauna/tuft animation, physics tuning and visual/pixel-art review remain outstanding. Dynamic JSON/PNG loading in exported builds needs explicit export inclusion testing. The proposed static rectangular colliders and warp locations have not been physically tested. Rendered snapshots from the prior three passes remain offline only. Missing Godot executable and lack of a graphical display/GPU prevent project-load checks, scene instantiation, screenshots, movement/collision/streaming verification and actual Intel HD 3000 measurements here.
+
+For reproducible Windows verification, run `game\tools\run_v161_vertical_slice_verification.bat "C:\path\Godot_v4.7.2-stable_win64_console.exe"`. This imports resources, runs the pre-existing production smoke runner, and invokes a graphical five-view production capture. Do not interpret script success as a completed visual/gameplay or hardware test: walk the full route, record errors and captures, test chunk boundaries and both old regions, and measure real hardware. F8 cycles the gateway, crossroads, amphitheater, bridge and falls.
+
+
 **Incomplete: offline foundation only. No V16.1 Godot production integration has been implemented.** This report explicitly separates proposed data from verified playability. The existing S01, Broken Shore and R05 production systems are untouched by this V16.1 working tree.
 
 ## Starting baseline and preservation

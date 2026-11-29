@@ -30,6 +30,7 @@ var _suit_integrity: int = R05_MAX_SUIT_INTEGRITY
 var _suit_invuln_timer: float = 0.0
 var _suit_regen_timer: float = 0.0
 var _r05_warp_cycle: int = 0
+var _glf_warp_cycle: int = 0
 
 @onready var _world_streamer: WorldChunkStreamer = $WorldChunkStreamer
 @onready var _living_forest: VerdantLivingForest = $VerdantLivingForest
@@ -46,6 +47,10 @@ func _ready() -> void:
 	_adapter_short = _build_adapter_label()
 
 	var ysort_target: Node2D = _living_forest.get_ysort_world()
+	_world_streamer.configure_great_forest(ysort_target, self)
+	_open_northern_gateway()
+	_build_great_forest_boundaries()
+	_mount_great_forest_ambience()
 	_broken_shore.mount_into_unified_ysort(ysort_target)
 	_basalt_steppe.open_rimlands_ne_corridor(_living_forest)
 	_basalt_steppe.mount_into_unified_ysort(ysort_target)
@@ -81,7 +86,9 @@ func _ready() -> void:
 		_current_region_name = _broken_shore.get_region_display_name(_player.global_position)
 		_hud.announce_region(_current_region_name)
 
-	if "--capture-v152-proofs" in user_args:
+	if "--capture-v161-proofs" in user_args:
+		call_deferred("_run_v161_capture")
+	elif "--capture-v152-proofs" in user_args:
 		call_deferred("_run_automated_v152_capture")
 	elif "--capture-production-proofs" in user_args:
 		call_deferred("_run_automated_production_capture")
@@ -128,6 +135,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_F6, KEY_G:
 				_broken_shore.trigger_wind_gust(3.0)
 				_living_forest.trigger_wind_gust(3.0)
+			KEY_F8:
+				_warp_great_forest(_glf_warp_cycle)
+				_glf_warp_cycle = (_glf_warp_cycle + 1) % 5
 			KEY_F7:
 				_warp_to_r05_zone(_r05_warp_cycle)
 				_r05_warp_cycle = (_r05_warp_cycle + 1) % 5
@@ -196,6 +206,9 @@ func _physics_process(delta: float) -> void:
 			else _living_forest.compute_terrain_speed_multiplier(ppos)
 		)
 	)
+	if ppos.y >= -318.0 and ppos.y <= -194.0 and ppos.x >= -288.0 and ppos.x <= 108.0:
+		surf = "shallow_water"
+		speed_mul = minf(speed_mul, 0.78)
 	_player.set_surface_type(surf)
 	_player.set_terrain_speed_multiplier(speed_mul)
 
@@ -448,6 +461,8 @@ func _clamp_player_to_unified_world(pos: Vector2) -> Vector2:
 	#   - Rimlands (Broken Shore + Living Forest): x in [330, 1974], y in [290, 2520]
 	#   - Continuous Waystone Ridge NE Corridor: y in [365, 565] crosses smoothly across x = 1974!
 	#   - R05 Basalt Steppe (x >= 1974): x in [1974, 3828], y in [-244, 718]
+	if pos.y < 290.0 and pos.x < 1880.0:
+		return Vector2(clampf(pos.x, -426.0, 1806.0), clampf(pos.y, -1370.0, 290.0))
 	if pos.x >= 1974.0:
 		var clamped_r05_x: float = clampf(pos.x, VerdantBasaltSteppe.PLAYABLE_MIN_WORLD.x, VerdantBasaltSteppe.PLAYABLE_MAX_WORLD.x)
 		var clamped_r05_y: float = clampf(pos.y, VerdantBasaltSteppe.PLAYABLE_MIN_WORLD.y, VerdantBasaltSteppe.PLAYABLE_MAX_WORLD.y)
@@ -460,6 +475,12 @@ func _clamp_player_to_unified_world(pos: Vector2) -> Vector2:
 func _update_unified_camera_limits(ppos: Vector2) -> void:
 	var cam: Camera2D = _player.get_camera()
 	if cam == null:
+		return
+	if ppos.y < 290.0 and ppos.x < 1880.0:
+		cam.limit_left = -512
+		cam.limit_right = 2048
+		cam.limit_top = -1536
+		cam.limit_bottom = 2860
 		return
 	var in_r05_wing: bool = ppos.x >= 1860.0 and ppos.y <= 840.0
 	if in_r05_wing:
@@ -973,3 +994,91 @@ func _dict_str(d: Dictionary, key: String, fallback: String) -> String:
 	if v == null:
 		return fallback
 	return str(v)
+
+
+func _open_northern_gateway() -> void:
+	# Disable only the two perimeter trees and their overlapping roof sprites;
+	# original scene nodes/assets remain intact for review and future restoration.
+	for name: String in ["perim_n_tr4", "perim_n_tr5"]:
+		var tree: Node = _living_forest.get_ysort_world().get_node_or_null(name)
+		if tree is StaticBody2D:
+			(tree as StaticBody2D).collision_layer = 0
+			(tree as StaticBody2D).visible = false
+	var canopy: Node = _living_forest.get_node_or_null("PerimeterCanopyLayer")
+	if canopy != null:
+		for name: String in ["perim_n_tr4_crown", "perim_n_tr5_crown", "perim_n_roof_5", "perim_n_roof_6"]:
+			var item: Node = canopy.get_node_or_null(name)
+			if item is CanvasItem:
+				var gateway_sprite: CanvasItem = item
+				gateway_sprite.visible = false
+
+
+func _build_great_forest_boundaries() -> void:
+	var manifest_path: String = "res://assets/world/great_living_forest/data/v161_living_spine_manifest.json"
+	if not FileAccess.file_exists(manifest_path):
+		push_error("Great Forest manifest missing")
+		return
+	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+	if not (raw is Dictionary):
+		push_error("Great Forest manifest invalid")
+		return
+	var data: Dictionary = raw
+	var boundary := StaticBody2D.new()
+	boundary.name = "GreatForestBoundaries"
+	boundary.collision_layer = 1
+	boundary.collision_mask = 0
+	add_child(boundary)
+	for raw_rect: Variant in data.get("colliders", []):
+		if not (raw_rect is Dictionary):
+			continue
+		var rect: Dictionary = raw_rect
+		var shape := CollisionShape2D.new()
+		var box := RectangleShape2D.new()
+		box.size = Vector2(float(rect.get("w", 1)), float(rect.get("h", 1)))
+		shape.shape = box
+		shape.position = Vector2(float(rect.get("x", 0)), float(rect.get("y", 0))) + box.size * 0.5
+		boundary.add_child(shape)
+
+
+func _warp_great_forest(index: int) -> void:
+	var positions: Array[Vector2] = [Vector2(1106, 350), Vector2(1024, -92), Vector2(1180, -542), Vector2(-103, -680), Vector2(250, -1082)]
+	_player.position = positions[posmod(index, positions.size())]
+	_player.reset_physics_interpolation()
+	_world_streamer.update_around_world_pos(_player.global_position)
+	_update_unified_camera_limits(_player.global_position)
+	var camera: Camera2D = _player.get_camera()
+	if camera != null:
+		camera.reset_smoothing()
+		camera.reset_physics_interpolation()
+
+
+func _mount_great_forest_ambience() -> void:
+	# Existing audio director remains responsible for global ambience and footsteps.
+	for spec: Dictionary in [
+		{"path": "res://audio/ambient/glf_meadow_breeze_loop.wav", "pos": Vector2(1000, -550), "distance": 900.0},
+		{"path": "res://audio/ambient/glf_river_cascade_loop.wav", "pos": Vector2(0, -1150), "distance": 650.0},
+	]:
+		var audio: AudioStream = load(str(spec["path"])) as AudioStream
+		if audio == null:
+			push_warning("Great Forest ambient audio missing: " + str(spec["path"]))
+			continue
+		var emitter := AudioStreamPlayer2D.new()
+		emitter.stream = audio
+		emitter.position = spec["pos"]
+		emitter.max_distance = float(spec["distance"])
+		emitter.volume_db = -17.0
+		emitter.finished.connect(emitter.play)
+		add_child(emitter)
+		emitter.play()
+
+
+func _run_v161_capture() -> void:
+	_hud.set_telemetry_visible(false)
+	for i: int in range(5):
+		_warp_great_forest(i)
+		await get_tree().physics_frame
+		await get_tree().process_frame
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		_save_production_capture("v161_runtime_%02d.png" % (i + 1))
+	get_tree().quit(0)

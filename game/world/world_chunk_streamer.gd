@@ -47,6 +47,14 @@ var _loaded_buckets: Array[Node2D] = []
 var _current_center_chunk: Vector2i = Vector2i(99999, 99999)
 var _is_night: bool = false
 var _tileset: TileSet = null
+var _glf_ysort: Node2D = null
+var _glf_ground_parent: Node2D = null
+var _glf_ground_buckets: Dictionary = {}
+var _glf_animations: Array[Sprite2D] = []
+var _glf_time: float = 0.0
+const GLF_CHUNKS: String = "res://assets/world/great_living_forest/chunks"
+const GLF_SPRITES: String = "res://assets/world/great_living_forest/sprites/"
+const V80_SPRITES: String = "res://assets/world/living_forest/sprites/"
 
 @onready var _water_layer: TileMapLayer = $WaterBaseLayer
 @onready var _ground_layer: TileMapLayer = $GroundLayer
@@ -63,6 +71,19 @@ func _ready() -> void:
 	_ecotone_layer.tile_set = _tileset
 	_cliff_layer.tile_set = _tileset
 	_decal_layer.tile_set = _tileset
+
+
+func configure_great_forest(ysort: Node2D, ground_parent: Node2D) -> void:
+	_glf_ysort = ysort
+	_glf_ground_parent = ground_parent
+
+
+func _process(delta: float) -> void:
+	_glf_time += delta
+	for sprite: Sprite2D in _glf_animations:
+		if is_instance_valid(sprite):
+			var fps: float = float(sprite.get_meta("glf_fps", 3.0))
+			sprite.frame = int(_glf_time * fps) % sprite.hframes
 
 
 func update_around_world_pos(world_pos: Vector2) -> void:
@@ -143,9 +164,17 @@ func _load_chunk(chunk_coord: Vector2i) -> void:
 	var prop_bucket := Node2D.new()
 	prop_bucket.name = "ChunkProps_%d_%d" % [chunk_coord.x, chunk_coord.y]
 	prop_bucket.y_sort_enabled = true
-	_ysort_layer.add_child(prop_bucket)
+	var is_glf: bool = _is_glf_chunk(chunk_coord) and _glf_ysort != null and _glf_ground_parent != null
+	if is_glf:
+		_glf_ysort.add_child(prop_bucket)
+	else:
+		_ysort_layer.add_child(prop_bucket)
 	_loaded_coords.append(chunk_coord)
 	_loaded_buckets.append(prop_bucket)
+
+	if is_glf:
+		_load_glf_chunk(chunk_coord, prop_bucket)
+		return
 
 	var origin_x: int = chunk_coord.x * CHUNK_TILES
 	var origin_y: int = chunk_coord.y * CHUNK_TILES
@@ -173,6 +202,13 @@ func _unload_chunk_at(index: int) -> void:
 	var bucket: Node2D = _loaded_buckets[index]
 	var origin_x: int = chunk_coord.x * CHUNK_TILES
 	var origin_y: int = chunk_coord.y * CHUNK_TILES
+	var ground_bucket: Node = _glf_ground_buckets.get(chunk_coord) as Node
+	_glf_animations = _glf_animations.filter(func(sprite: Sprite2D) -> bool:
+		return is_instance_valid(sprite) and not bucket.is_ancestor_of(sprite) and (ground_bucket == null or not ground_bucket.is_ancestor_of(sprite))
+	)
+	if ground_bucket != null:
+		ground_bucket.queue_free()
+		_glf_ground_buckets.erase(chunk_coord)
 
 	for ly: int in range(CHUNK_TILES):
 		var ty: int = origin_y + ly
@@ -379,3 +415,98 @@ func _hash_2d(x: int, y: int, seed_val: int) -> int:
 	var n: int = (x * 374761393 + y * 668265263 + seed_val * 1442695041) & 0x7FFFFFFF
 	n = ((n >> 13) ^ n) & 0x7FFFFFFF
 	return ((n * 1274126177) & 0x7FFFFFFF) >> 8
+
+
+func _is_glf_chunk(coord: Vector2i) -> bool:
+	return (coord.x >= -1 and coord.x <= 3 and coord.y >= -3 and coord.y <= -1) or (coord.x >= 0 and coord.x <= 3 and coord.y == 0)
+
+
+func _load_glf_chunk(coord: Vector2i, bucket: Node2D) -> void:
+	var json_path: String = "%s/chunk_%d_%d.json" % [GLF_CHUNKS, coord.x, coord.y]
+	if not FileAccess.file_exists(json_path):
+		push_error("Great Forest chunk missing: " + json_path)
+		return
+	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(json_path))
+	if not (raw is Dictionary):
+		push_error("Invalid Great Forest chunk: " + json_path)
+		return
+	var data: Dictionary = raw
+	var ground := Node2D.new()
+	ground.name = "GreatForestGround_%d_%d" % [coord.x, coord.y]
+	ground.z_index = -1
+	_glf_ground_parent.add_child(ground)
+	_glf_ground_buckets[coord] = ground
+	var floor_texture: Texture2D = load(str(data.get("floorTexture", ""))) as Texture2D
+	if floor_texture == null:
+		push_error("Great Forest floor failed to load: " + json_path)
+		return
+	var floor_sprite := Sprite2D.new()
+	floor_sprite.centered = false
+	floor_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	floor_sprite.texture = floor_texture
+	floor_sprite.position = Vector2(coord.x * CHUNK_PX, coord.y * CHUNK_PX)
+	ground.add_child(floor_sprite)
+	for raw_prop: Variant in data.get("props", []):
+		if raw_prop is Dictionary:
+			_add_glf_prop(raw_prop, bucket, ground)
+	var tuft_texture: Texture2D = load(GLF_SPRITES + "glf_tufts_meadow_gorge_24x24_6x8.png") as Texture2D
+	if tuft_texture != null:
+		for raw_tuft: Variant in data.get("tufts", []):
+			if not (raw_tuft is Dictionary):
+				continue
+			var tuft: Dictionary = raw_tuft
+			var tuft_sprite := Sprite2D.new()
+			tuft_sprite.texture = tuft_texture
+			tuft_sprite.hframes = 6
+			tuft_sprite.vframes = 8
+			tuft_sprite.frame = clampi(int(tuft.get("species", 0)), 0, 7) * 6
+			tuft_sprite.position = Vector2(float(tuft.get("x", 0)), float(tuft.get("y", 0)))
+			bucket.add_child(tuft_sprite)
+
+
+func _add_glf_prop(prop: Dictionary, bucket: Node2D, ground: Node2D) -> void:
+	var sprite_path: String = (V80_SPRITES if str(prop.get("source", "")) == "v80" else GLF_SPRITES) + str(prop.get("sprite", ""))
+	var texture: Texture2D = load(sprite_path) as Texture2D
+	if texture == null:
+		push_error("Great Forest sprite failed to load: " + sprite_path)
+		return
+	var layer: String = str(prop.get("layer", "ysort"))
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.hframes = maxi(1, int(prop.get("animFrames", 1)))
+	sprite.flip_h = bool(prop.get("flipH", false))
+	var scale_factor: float = float(prop.get("scale", 1.0))
+	sprite.scale = Vector2(scale_factor, scale_factor)
+	sprite.position = Vector2(float(prop.get("x", 0)), float(prop.get("y", 0)))
+	if layer == "ysort":
+		var parent := Node2D.new()
+		parent.position = sprite.position
+		sprite.position = Vector2(0, -float(texture.get_height()) * scale_factor * 0.5 + 14.0)
+		bucket.add_child(parent)
+		parent.add_child(sprite)
+		var collider_raw: Variant = prop.get("collider")
+		if collider_raw is Dictionary:
+			var c: Dictionary = collider_raw
+			var body := StaticBody2D.new()
+			body.collision_layer = 1
+			body.collision_mask = 0
+			var shape := CollisionShape2D.new()
+			var ellipse := ConvexPolygonShape2D.new()
+			var points := PackedVector2Array()
+			for point_index: int in range(12):
+				var angle: float = TAU * float(point_index) / 12.0
+				points.append(Vector2(cos(angle) * float(c.get("rx", 1)), sin(angle) * float(c.get("ry", 1))))
+			ellipse.points = points
+			shape.shape = ellipse
+			shape.position = Vector2(float(c.get("ox", 0)), float(c.get("oy", 0)))
+			parent.add_child(body)
+			body.add_child(shape)
+	elif layer == "canopy":
+		sprite.z_index = 10
+		bucket.add_child(sprite)
+	else:
+		ground.add_child(sprite)
+	if sprite.hframes > 1:
+		sprite.set_meta("glf_fps", float(prop.get("animFps", 3.0)))
+		_glf_animations.append(sprite)

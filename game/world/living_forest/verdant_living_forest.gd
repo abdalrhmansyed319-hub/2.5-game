@@ -757,7 +757,7 @@ func _compute_player_occluded(p_pos: Vector2) -> bool:
 		return true
 	var p_rect := Rect2(p_pos + Vector2(-15.0, -54.0), Vector2(30.0, 50.0))
 	for spr: Sprite2D in _occluders:
-		if spr.texture == null:
+		if not spr.is_visible_in_tree() or spr.texture == null:
 			continue
 		var parent_n: Node = spr.get_parent()
 		var sort_y: float = spr.global_position.y
@@ -770,7 +770,7 @@ func _compute_player_occluded(p_pos: Vector2) -> bool:
 		if p_rect.intersects(spr_rect):
 			return true
 	for cspr: Sprite2D in _canopy_sprites:
-		if cspr.texture == null:
+		if not cspr.is_visible_in_tree() or cspr.texture == null:
 			continue
 		var sz: Vector2 = cspr.texture.get_size()
 		var crect := Rect2(cspr.global_position - sz * 0.36, sz * 0.72)
