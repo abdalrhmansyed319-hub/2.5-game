@@ -34,3 +34,9 @@ Critical integration work remains: production scene/3×3 chunk streamer and corr
 5. On actual Intel HD 3000 hardware record adapter/driver, quality settings, frame-time samples (median, 95th/99th percentile and worst spikes), FPS, memory, chunk load/unload and stutter while crossing boundaries, and shader-on/off comparison. Document methodology, duration and failures, not just theoretical budgets. If Godot or driver compatibility prevents this, report the failure rather than a pass.
 
 V16.2 and civilization implementation remain out of scope. PR #1 must not be merged.
+
+## Partial ground-streamer prototype after preservation
+
+Preservation commit `5ab8b7ef4a2ecea4e917b17405410a3757f224d8` was pushed to the Arena branch. `game/world/great_living_forest/forest_chunk_streamer.gd` now contains an isolated ground-only 3×3 streamer, and `game/tests/v161_ground_streamer_smoke.gd` proposes checks for negative coordinates, ring movement and loading/unloading. They are not mounted in the production scene, and have not run under Godot. Static `gdparse` accepted their syntax; `gdlint` reported nine style issues. Neither result establishes Godot compatibility, correct rendering, memory behavior or playability.
+
+After importing the project in Godot 4.7.2, run the separate proposed check with `Godot_v4.7.2-stable_win64_console.exe --headless --path game --script res://tests/v161_ground_streamer_smoke.gd`. Record the real output and exit code. This test, even if it passes, checks only the isolated floor streamer and cannot satisfy the integration or GPU verification gates.

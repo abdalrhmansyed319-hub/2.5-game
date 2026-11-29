@@ -22,3 +22,9 @@ Pass 1 identified abstract ground, chopped tree tops and bridge/falls alignment 
 ## Remaining V16.1 work
 
 Integrate the forest into Godot without replacing approved assets: streaming, shared Y-sort, gateway opening and collisions, river/bridge/ford mechanics, camera and boundaries, lighting, ecological life and spatial audio. Verify real transitions and crossings and preserve S01, R01 and R05. The six new regional Codex entries are preserved but deferred for narrative review. Implement dedicated integration smoke/capture support, perform the Windows/GPU procedure, document actual metrics and remaining limitations, and complete the three-pass in-game review. Only then assess the acceptance gate and request review. The existing narrative content is still active and may conflict with the pivot; do not silently migrate it.
+
+## Preservation and partial streamer work
+
+The reviewed preservation baseline was committed and pushed as `5ab8b7ef4a2ecea4e917b17405410a3757f224d8`. The detailed categorization is in `audit/preservation_review.md`. Following that commit, an **isolated, unmounted, ground-only** 3×3 streamer was added at `game/world/great_living_forest/forest_chunk_streamer.gd`, together with `game/tests/v161_ground_streamer_smoke.gd`. Neither has been executed in Godot; the scripts are experimental, not production integration. Props, collisions, Y-sort, scene wiring, gateway, river interactions, camera and atmosphere remain unimplemented. No narrative entries were activated.
+
+A third-party `gdparse` syntax check passed for the two new files, but it is not the Godot parser or runtime. `gdlint` parsed them but reported nine style violations (line length and return count). TypeScript and the full Vitest suite passed again: 18 suites / 94 tests. Sprite hashes still match 18/18. Godot runtime, screenshots, visual quality gate and actual target hardware measurements remain **PENDING**.
