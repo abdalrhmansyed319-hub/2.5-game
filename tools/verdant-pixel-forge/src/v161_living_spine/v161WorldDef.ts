@@ -374,7 +374,7 @@ export const V161_SHOWCASE_WARPS: ReadonlyArray<{
   { id: 'whispering_crossroads', label: 'Whispering Crossroads (S02/S04 Fork)', x: 1024, y: -92, dir: 1 },
   { id: 'resonance_amphitheater', label: 'S02 The Resonance Amphitheater (GLF-L01)', x: 1180, y: -542, dir: 1 },
   { id: 'hollow_log_bridge', label: 'Lower S04 Hollow-Log River Bridge', x: BRIDGE_CENTER_X + 6, y: BRIDGE_CENTER_Y + 2, dir: 2 },
-  { id: 'chime_falls_basin', label: 'Lower S04 Chime Falls Plunge Basin', x: 136, y: -1082, dir: 2 },
+  { id: 'chime_falls_basin', label: 'Lower S04 Chime Falls Plunge Basin', x: 250, y: -1082, dir: 2 },
   { id: 'braided_ford', label: 'Lower S04 Braided Delta Ford', x: -162, y: -256, dir: 3 },
 ];
 

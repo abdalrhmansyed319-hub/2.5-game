@@ -4,6 +4,7 @@ import * as path from 'path';
 import { createHash } from 'crypto';
 import { fileURLToPath } from 'url';
 import { loadPngRgba } from '../v150_r05_basalt_steppe/r05PaletteAndBaker';
+import { V161_SHOWCASE_WARPS } from '../v161_living_spine/v161WorldDef';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const game = path.join(root, 'game');
@@ -50,6 +51,19 @@ describe('V16.1 offline living spine assets', () => {
     expect(new Set(manifest.codexEntries.map((entry: { id: string }) => entry.id)).size).toBe(6);
     expect(manifest.waterZones.some((zone: { kind: string }) => zone.kind === 'bridge_deck')).toBe(true);
     expect(manifest.waterZones.some((zone: { kind: string }) => zone.kind === 'shallow_ford')).toBe(true);
+  });
+
+  it('keeps proposed warps consistent and outside the proposed blocking rectangles', () => {
+    expect(manifest.showcaseWarps).toEqual(V161_SHOWCASE_WARPS);
+    for (const warp of manifest.showcaseWarps) {
+      for (const rect of manifest.colliders) {
+        const inside = warp.x >= rect.x && warp.x <= rect.x + rect.w &&
+          warp.y >= rect.y && warp.y <= rect.y + rect.h;
+        expect(inside, `${warp.id} intersects ${rect.id}`).toBe(false);
+      }
+    }
+    // This checks center points against proposed rectangles, not character shape,
+    // prop collisions, actual Godot physics, or walkability.
   });
 
   it('stores source reference art for portable rebuilding and offline review images', () => {
