@@ -1,0 +1,178 @@
+{
+  "version": "v16.1",
+  "cx": 0,
+  "cy": 0,
+  "worldOrigin": [
+    0,
+    0
+  ],
+  "chunkPx": 512,
+  "subregion": "S01_NORTHERN_GATEWAY",
+  "featheredGateway": true,
+  "floorTexture": "res://assets/world/great_living_forest/chunks/chunk_0_0.png",
+  "props": [
+    {
+      "id": "gw_v80_broad_nw",
+      "sprite": "full_tree_broad_base.png",
+      "source": "v80",
+      "x": 420,
+      "y": 164,
+      "layer": "ysort",
+      "flipH": false,
+      "scale": 1,
+      "collider": {
+        "ox": 0,
+        "oy": -22,
+        "rx": 38,
+        "ry": 20
+      },
+      "shadow": {
+        "ox": 8,
+        "oy": -6,
+        "rx": 80,
+        "ry": 36,
+        "strength": 0.4
+      }
+    },
+    {
+      "id": "s04_tree_delta_s",
+      "sprite": "full_tree_broad_base.png",
+      "source": "v80",
+      "x": 54,
+      "y": 42,
+      "layer": "ysort",
+      "flipH": false,
+      "scale": 0.96,
+      "collider": {
+        "ox": 0,
+        "oy": -22,
+        "rx": 36,
+        "ry": 19
+      },
+      "shadow": {
+        "ox": 8,
+        "oy": -6,
+        "rx": 77,
+        "ry": 35,
+        "strength": 0.4
+      }
+    }
+  ],
+  "tufts": [
+    {
+      "x": 162,
+      "y": 128,
+      "species": 1
+    },
+    {
+      "x": 400,
+      "y": 146,
+      "species": 0
+    },
+    {
+      "x": 71,
+      "y": 105,
+      "species": 0
+    },
+    {
+      "x": 99,
+      "y": 162,
+      "species": 2
+    },
+    {
+      "x": 458,
+      "y": 114,
+      "species": 1
+    },
+    {
+      "x": 441,
+      "y": 129,
+      "species": 5
+    },
+    {
+      "x": 201,
+      "y": 51,
+      "species": 4
+    },
+    {
+      "x": 316,
+      "y": 42,
+      "species": 1
+    },
+    {
+      "x": 246,
+      "y": 91,
+      "species": 1
+    },
+    {
+      "x": 182,
+      "y": 162,
+      "species": 0
+    },
+    {
+      "x": 453,
+      "y": 37,
+      "species": 0
+    },
+    {
+      "x": 430,
+      "y": 157,
+      "species": 0
+    },
+    {
+      "x": 177,
+      "y": 115,
+      "species": 2
+    },
+    {
+      "x": 77,
+      "y": 101,
+      "species": 5
+    },
+    {
+      "x": 190,
+      "y": 193,
+      "species": 5
+    },
+    {
+      "x": 162,
+      "y": 23,
+      "species": 2
+    },
+    {
+      "x": 80,
+      "y": 68,
+      "species": 0
+    },
+    {
+      "x": 246,
+      "y": 119,
+      "species": 1
+    },
+    {
+      "x": 276,
+      "y": 88,
+      "species": 1
+    },
+    {
+      "x": 110,
+      "y": 47,
+      "species": 1
+    },
+    {
+      "x": 239,
+      "y": 176,
+      "species": 1
+    },
+    {
+      "x": 303,
+      "y": 200,
+      "species": 4
+    },
+    {
+      "x": 493,
+      "y": 126,
+      "species": 0
+    }
+  ]
+}

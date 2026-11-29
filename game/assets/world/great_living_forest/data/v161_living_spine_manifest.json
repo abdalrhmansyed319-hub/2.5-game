@@ -1,0 +1,429 @@
+{
+  "version": "v16.1",
+  "milestone": "The Living Spine Foundation (S01 Gateway + S02 Chime Meadows + Lower S04 Reed-Chime Gorge)",
+  "chunkPx": 512,
+  "bounds": {
+    "originX": -512,
+    "originY": -1536,
+    "playableMinX": -430,
+    "playableMaxXNorth": 1810,
+    "playableMinY": -1420
+  },
+  "activeChunks": [
+    {
+      "key": "-1_-3",
+      "cx": -1,
+      "cy": -3,
+      "subregion": "S04_REED_CHIME_GORGE",
+      "featheredGateway": false,
+      "propCount": 6,
+      "tuftCount": 56
+    },
+    {
+      "key": "0_-3",
+      "cx": 0,
+      "cy": -3,
+      "subregion": "S04_REED_CHIME_GORGE",
+      "featheredGateway": false,
+      "propCount": 9,
+      "tuftCount": 56
+    },
+    {
+      "key": "1_-3",
+      "cx": 1,
+      "cy": -3,
+      "subregion": "S02_CHIME_MEADOWS",
+      "featheredGateway": false,
+      "propCount": 6,
+      "tuftCount": 76
+    },
+    {
+      "key": "2_-3",
+      "cx": 2,
+      "cy": -3,
+      "subregion": "S02_CHIME_MEADOWS",
+      "featheredGateway": false,
+      "propCount": 6,
+      "tuftCount": 76
+    },
+    {
+      "key": "3_-3",
+      "cx": 3,
+      "cy": -3,
+      "subregion": "S02_CHIME_MEADOWS",
+      "featheredGateway": false,
+      "propCount": 2,
+      "tuftCount": 58
+    },
+    {
+      "key": "-1_-2",
+      "cx": -1,
+      "cy": -2,
+      "subregion": "S04_REED_CHIME_GORGE",
+      "featheredGateway": false,
+      "propCount": 18,
+      "tuftCount": 54
+    },
+    {
+      "key": "0_-2",
+      "cx": 0,
+      "cy": -2,
+      "subregion": "S04_REED_CHIME_GORGE",
+      "featheredGateway": false,
+      "propCount": 10,
+      "tuftCount": 56
+    },
+    {
+      "key": "1_-2",
+      "cx": 1,
+      "cy": -2,
+      "subregion": "S02_CHIME_MEADOWS",
+      "featheredGateway": false,
+      "propCount": 9,
+      "tuftCount": 76
+    },
+    {
+      "key": "2_-2",
+      "cx": 2,
+      "cy": -2,
+      "subregion": "S02_CHIME_MEADOWS",
+      "featheredGateway": false,
+      "propCount": 17,
+      "tuftCount": 76
+    },
+    {
+      "key": "3_-2",
+      "cx": 3,
+      "cy": -2,
+      "subregion": "S02_CHIME_MEADOWS",
+      "featheredGateway": false,
+      "propCount": 3,
+      "tuftCount": 76
+    },
+    {
+      "key": "-1_-1",
+      "cx": -1,
+      "cy": -1,
+      "subregion": "S04_REED_CHIME_GORGE",
+      "featheredGateway": false,
+      "propCount": 29,
+      "tuftCount": 56
+    },
+    {
+      "key": "0_-1",
+      "cx": 0,
+      "cy": -1,
+      "subregion": "S04_REED_CHIME_GORGE",
+      "featheredGateway": false,
+      "propCount": 6,
+      "tuftCount": 56
+    },
+    {
+      "key": "1_-1",
+      "cx": 1,
+      "cy": -1,
+      "subregion": "S02_CHIME_MEADOWS",
+      "featheredGateway": false,
+      "propCount": 9,
+      "tuftCount": 76
+    },
+    {
+      "key": "2_-1",
+      "cx": 2,
+      "cy": -1,
+      "subregion": "S02_CHIME_MEADOWS",
+      "featheredGateway": false,
+      "propCount": 8,
+      "tuftCount": 76
+    },
+    {
+      "key": "3_-1",
+      "cx": 3,
+      "cy": -1,
+      "subregion": "S02_CHIME_MEADOWS",
+      "featheredGateway": false,
+      "propCount": 4,
+      "tuftCount": 76
+    },
+    {
+      "key": "0_0",
+      "cx": 0,
+      "cy": 0,
+      "subregion": "S01_NORTHERN_GATEWAY",
+      "featheredGateway": true,
+      "propCount": 2,
+      "tuftCount": 23
+    },
+    {
+      "key": "1_0",
+      "cx": 1,
+      "cy": 0,
+      "subregion": "S01_NORTHERN_GATEWAY",
+      "featheredGateway": true,
+      "propCount": 5,
+      "tuftCount": 21
+    },
+    {
+      "key": "2_0",
+      "cx": 2,
+      "cy": 0,
+      "subregion": "S01_NORTHERN_GATEWAY",
+      "featheredGateway": true,
+      "propCount": 6,
+      "tuftCount": 24
+    },
+    {
+      "key": "3_0",
+      "cx": 3,
+      "cy": 0,
+      "subregion": "S01_NORTHERN_GATEWAY",
+      "featheredGateway": true,
+      "propCount": 1,
+      "tuftCount": 11
+    }
+  ],
+  "colliders": [
+    {
+      "id": "river_deep_upper_pool",
+      "x": -18,
+      "y": -1245,
+      "w": 236,
+      "h": 175,
+      "kind": "waterfall"
+    },
+    {
+      "id": "river_deep_gorge_n",
+      "x": -67,
+      "y": -1028,
+      "w": 96,
+      "h": 282,
+      "kind": "deep_water"
+    },
+    {
+      "id": "river_deep_gorge_s",
+      "x": -230,
+      "y": -616,
+      "w": 96,
+      "h": 204,
+      "kind": "deep_water"
+    },
+    {
+      "id": "north_rim_west",
+      "x": -512,
+      "y": -1536,
+      "w": 1024,
+      "h": 160,
+      "kind": "cliff"
+    },
+    {
+      "id": "north_rim_east",
+      "x": 512,
+      "y": -1536,
+      "w": 1536,
+      "h": 120,
+      "kind": "boundary_ridge"
+    },
+    {
+      "id": "west_canyon_rim",
+      "x": -512,
+      "y": -1376,
+      "w": 86,
+      "h": 1376,
+      "kind": "cliff"
+    },
+    {
+      "id": "east_r05_buffer_ridge",
+      "x": 1806,
+      "y": -1416,
+      "w": 242,
+      "h": 1416,
+      "kind": "boundary_ridge"
+    },
+    {
+      "id": "sw_marsh_threshold",
+      "x": -512,
+      "y": -44,
+      "w": 840,
+      "h": 120,
+      "kind": "boundary_ridge"
+    }
+  ],
+  "waterZones": [
+    {
+      "id": "braided_ford_crossing",
+      "x": -288,
+      "y": -318,
+      "w": 396,
+      "h": 124,
+      "kind": "shallow_ford",
+      "currentX": -14,
+      "currentY": 10,
+      "speedMul": 0.78
+    },
+    {
+      "id": "hollow_log_bridge_deck",
+      "x": -221,
+      "y": -720,
+      "w": 224,
+      "h": 76,
+      "kind": "bridge_deck",
+      "currentX": 0,
+      "currentY": 0,
+      "speedMul": 1
+    },
+    {
+      "id": "chime_falls_spray_bank",
+      "x": -120,
+      "y": -1148,
+      "w": 448,
+      "h": 150,
+      "kind": "plunge_spray",
+      "currentX": 0,
+      "currentY": 0,
+      "speedMul": 0.94
+    },
+    {
+      "id": "resonance_amphitheater_ring",
+      "x": 1012,
+      "y": -788,
+      "w": 340,
+      "h": 300,
+      "kind": "amphitheater_ring",
+      "currentX": 0,
+      "currentY": 0,
+      "speedMul": 1
+    }
+  ],
+  "codexEntries": [
+    {
+      "id": "glf_northern_arch_crossing",
+      "region": "great_living_forest",
+      "zone": "Whispering Crossroads",
+      "name": "Northern Archway Ecotone",
+      "kind": "organic",
+      "x": 1054,
+      "y": 44,
+      "radius": 132,
+      "linked_id": "glf_resonance_amphitheater",
+      "scan_note": "Beyond the Exposed Root Archway, the dense sanctuary canopy parts into sunlit golden meadow glades and the rushing murmur of a gorge river to the northwest.",
+      "sample_note": "Logged S01->S02 transition humus: richer sunlit moss spores and pale limestone grit washed down from northern upland terraces."
+    },
+    {
+      "id": "glf_resonance_amphitheater",
+      "region": "great_living_forest",
+      "zone": "Chime Meadows",
+      "name": "The Resonance Amphitheater",
+      "kind": "harmonic",
+      "x": 1180,
+      "y": -640,
+      "radius": 158,
+      "linked_id": "waystone_spiral",
+      "scan_note": "Five ancient fluted Singing Reedwoods encircle a water-filled limestone basin. Your scan returns in layered harmonic fifths — an organic barometer grown by the forest itself.",
+      "sample_note": "Recorded polyphonic chord cascade from the Resonance Basin. Acoustic modeling confirms these hollow trunks ring ~60 seconds ahead of incoming barometric storm fronts."
+    },
+    {
+      "id": "glf_sundrop_meadow_glade",
+      "region": "great_living_forest",
+      "zone": "Chime Meadows",
+      "name": "Sun-Drop Grazing Glade",
+      "kind": "organic",
+      "x": 786,
+      "y": -782,
+      "radius": 128,
+      "linked_id": "glf_resonance_amphitheater",
+      "scan_note": "Dense clusters of golden Sun-Drop Bulbs (Mellifera solaris) drink direct meadow sunlight here, surrounded by broad flattened herbivore grazing beds.",
+      "sample_note": "Harvested Sun-Drop nectar sample: high-calorie natural electrolyte profile — primary daytime forage for native forest herds and safe for emergency field rations."
+    },
+    {
+      "id": "glf_hollow_log_bridge",
+      "region": "great_living_forest",
+      "zone": "Reed-Chime Gorge",
+      "name": "Hollow-Log Gorge Crossing",
+      "kind": "organic",
+      "x": -109,
+      "y": -682,
+      "radius": 138,
+      "linked_id": "glf_chime_falls_cascade",
+      "scan_note": "A centuries-old fallen Elder Reedwood bridges the foaming gorge rapids. Its weathered bark and amber shelf fungi hum softly with every surge of water underneath.",
+      "sample_note": "Logged water-cured heartwood fibers and amber bracket fungi stabilizing the span — dry passage above swift turquoise currents."
+    },
+    {
+      "id": "glf_chime_falls_cascade",
+      "region": "great_living_forest",
+      "zone": "Reed-Chime Gorge",
+      "name": "Chime Falls Plunge Basin",
+      "kind": "harmonic",
+      "x": 112,
+      "y": -1086,
+      "radius": 178,
+      "linked_id": "glf_hollow_log_bridge",
+      "scan_note": "Cold highland water spills in twin ribbons over stepped mossy basalt boulders into a glowing turquoise plunge pool, bathing nearby Mist-Berry sedges in sweet mineral spray.",
+      "sample_note": "Sampled Reed-Chime River water & Mist-Berry cluster: pristine oxygenated freshwater with dissolved quartz electrolytes — confirming an upland spring source further north."
+    },
+    {
+      "id": "glf_braided_delta_ford",
+      "region": "great_living_forest",
+      "zone": "Reed-Chime Gorge",
+      "name": "Lower Braided Ford",
+      "kind": "organic",
+      "x": -162,
+      "y": -258,
+      "radius": 142,
+      "linked_id": "sw_blight_trace",
+      "scan_note": "Here the gorge river slows and splits around a mossy silt island lined with emerald Bog Lantern Reeds — the natural threshold sloping southwest toward drowned marshlands.",
+      "sample_note": "Logged submerged river pebbles and luminous marsh-reed resin. Downstream sediments carry faint traces of root-marsh silt far below."
+    }
+  ],
+  "showcaseWarps": [
+    {
+      "id": "archway_gateway",
+      "label": "S01->S02 Exposed Root Archway Gateway",
+      "x": 1106,
+      "y": 245,
+      "dir": 1
+    },
+    {
+      "id": "whispering_crossroads",
+      "label": "Whispering Crossroads (S02/S04 Fork)",
+      "x": 1024,
+      "y": -92,
+      "dir": 1
+    },
+    {
+      "id": "resonance_amphitheater",
+      "label": "S02 The Resonance Amphitheater (GLF-L01)",
+      "x": 1180,
+      "y": -542,
+      "dir": 1
+    },
+    {
+      "id": "hollow_log_bridge",
+      "label": "Lower S04 Hollow-Log River Bridge",
+      "x": -103,
+      "y": -680,
+      "dir": 2
+    },
+    {
+      "id": "chime_falls_basin",
+      "label": "Lower S04 Chime Falls Plunge Basin",
+      "x": 136,
+      "y": -1082,
+      "dir": 2
+    },
+    {
+      "id": "braided_ford",
+      "label": "Lower S04 Braided Delta Ford",
+      "x": -162,
+      "y": -256,
+      "dir": 3
+    }
+  ],
+  "stats": {
+    "chunkCount": 19,
+    "spriteCount": 18,
+    "propCount": 156,
+    "tuftCount": 1079,
+    "spriteAtlasVramMB": 2.18,
+    "max3x3FloorVramMB": 9
+  }
+}
