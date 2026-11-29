@@ -221,7 +221,7 @@ func update_telemetry(
 
 
 func _refresh_journal_content() -> void:
-	var all_entries: Array[Dictionary] = FieldCodex.get_all_entries()
+	var all_entries: Array[Dictionary] = FieldCodex.get_all_active_entries()
 	var discovered_ids: PackedStringArray = GameState.get_discovered_ids()
 	var unlocked_insights: PackedStringArray = GameState.unlocked_insight_ids
 	var total_entries: int = all_entries.size()

@@ -365,12 +365,14 @@ func _in_spawn_clearing(tx: int, ty: int) -> bool:
 
 
 func _in_living_forest_sanctuary(tx: int, ty: int) -> bool:
-	return (
+	var in_rimlands: bool = (
 		tx >= SANCTUARY_MIN_TX
 		and tx <= SANCTUARY_MAX_TX
 		and ty >= SANCTUARY_MIN_TY
 		and ty <= maxi(SANCTUARY_MAX_TY, BROKEN_SHORE_MAX_TY)
 	)
+	var in_r05_steppe: bool = tx >= 112 and tx <= 252 and ty >= -34 and ty <= 56
+	return in_rimlands or in_r05_steppe
 
 
 func _hash_2d(x: int, y: int, seed_val: int) -> int:

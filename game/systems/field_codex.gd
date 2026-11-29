@@ -13,6 +13,26 @@ const DISTANT_HINT_RANGE_PX: float = 440.0
 
 static var _cached_entries: Array[Dictionary] = []
 static var _cached_insights: Array[Dictionary] = []
+static var _regional_registries: Dictionary = {}
+
+
+static func register_regional_entries(region_id: String, entries: Array[Dictionary]) -> void:
+	_regional_registries[region_id] = entries
+
+
+static func get_all_active_entries() -> Array[Dictionary]:
+	var combined: Array[Dictionary] = []
+	for core_e: Dictionary in get_all_entries():
+		combined.append(core_e)
+	for region_key: Variant in _regional_registries.keys():
+		var reg_v: Variant = _regional_registries.get(region_key, [])
+		if reg_v is Array:
+			var reg_arr: Array = reg_v
+			for item_v: Variant in reg_arr:
+				if item_v is Dictionary:
+					var d: Dictionary = item_v
+					combined.append(d)
+	return combined
 
 
 static func get_all_entries() -> Array[Dictionary]:
@@ -389,14 +409,14 @@ static func get_all_insights() -> Array[Dictionary]:
 
 
 static func find_by_id(site_id: String) -> Dictionary:
-	for entry: Dictionary in get_all_entries():
+	for entry: Dictionary in get_all_active_entries():
 		if _dict_str(entry, "id", "") == site_id:
 			return entry
 	return {}
 
 
 static func find_by_name(site_name: String) -> Dictionary:
-	for entry: Dictionary in get_all_entries():
+	for entry: Dictionary in get_all_active_entries():
 		if _dict_str(entry, "name", "") == site_name:
 			return entry
 	return {}
@@ -409,7 +429,7 @@ static func find_nearest_interactable(
 ) -> Dictionary:
 	var best: Dictionary = {}
 	var best_d: float = 999999.0
-	for entry: Dictionary in get_all_entries():
+	for entry: Dictionary in get_all_active_entries():
 		var interior_only: bool = _dict_bool(entry, "interior_only", false)
 		if interior_only != in_interior:
 			continue
@@ -428,7 +448,7 @@ static func find_in_scan_radius(
 	scan_radius: float = SCAN_ECHO_RANGE_PX
 ) -> Array[Dictionary]:
 	var results: Array[Dictionary] = []
-	for entry: Dictionary in get_all_entries():
+	for entry: Dictionary in get_all_active_entries():
 		var interior_only: bool = _dict_bool(entry, "interior_only", false)
 		if interior_only and not in_interior:
 			continue
@@ -448,7 +468,7 @@ static func find_nearest_undiscovered_hint(
 ) -> Dictionary:
 	var best: Dictionary = {}
 	var best_d: float = max_dist
-	for entry: Dictionary in get_all_entries():
+	for entry: Dictionary in get_all_active_entries():
 		var sid: String = _dict_str(entry, "id", "")
 		if discovered_ids.has(sid):
 			continue
