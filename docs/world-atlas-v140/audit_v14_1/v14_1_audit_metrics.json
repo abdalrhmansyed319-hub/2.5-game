@@ -1,0 +1,238 @@
+{
+  "milestone": "V14.1 Atlas Visual & Geographic Excellence Audit (CANON LOCKED)",
+  "canonLockStatus": "OFFICIAL_CANON_LOCK",
+  "v141CanonDataJson": "docs/world-atlas-v140/oura_iv_world_atlas_data_v14_1_canon_lock.json",
+  "geographicAuditV141": {
+    "equirectLandPct": 25.6,
+    "sphericalLandPct": 28.6,
+    "inlandSeaPct": 0.35,
+    "riverStats": [
+      {
+        "id": "rv_lumen",
+        "name": "Lumen River",
+        "mouthType": "ocean_delta",
+        "startElev": 0.81,
+        "endElev": -0.077,
+        "uphillSteps": 0,
+        "reachesTargetMouth": true
+      },
+      {
+        "id": "rv_glass_silt",
+        "name": "Glass-Silt River",
+        "mouthType": "ocean_delta",
+        "startElev": 0.799,
+        "endElev": -0.284,
+        "uphillSteps": 0,
+        "reachesTargetMouth": true
+      },
+      {
+        "id": "rv_reed_chime",
+        "name": "Reed-Chime River",
+        "mouthType": "lagoon_estuary",
+        "startElev": 0.761,
+        "endElev": -0.298,
+        "uphillSteps": 0,
+        "reachesTargetMouth": true
+      },
+      {
+        "id": "rv_basalt_cataract",
+        "name": "Basalt Cataract",
+        "mouthType": "lagoon_estuary",
+        "startElev": 0.721,
+        "endElev": -0.354,
+        "uphillSteps": 0,
+        "reachesTargetMouth": true
+      },
+      {
+        "id": "rv_ochre_wash",
+        "name": "Ochre Dry-Wash (Paleo-River)",
+        "mouthType": "endorheic_salt_pan",
+        "startElev": 0.791,
+        "endElev": 0.142,
+        "uphillSteps": 0,
+        "reachesTargetMouth": true
+      },
+      {
+        "id": "rv_borealis_melt",
+        "name": "Aurora Melt-Stream",
+        "mouthType": "fjord",
+        "startElev": 0.802,
+        "endElev": -0.39,
+        "uphillSteps": 0,
+        "reachesTargetMouth": true
+      },
+      {
+        "id": "rv_opaline_north",
+        "name": "Opaline Cascade",
+        "mouthType": "inland_sea",
+        "startElev": 0.732,
+        "endElev": -0.387,
+        "uphillSteps": 0,
+        "reachesTargetMouth": true
+      },
+      {
+        "id": "rv_opaline_south",
+        "name": "Travertine Run",
+        "mouthType": "inland_sea",
+        "startElev": 0.785,
+        "endElev": -0.243,
+        "uphillSteps": 0,
+        "reachesTargetMouth": true
+      },
+      {
+        "id": "rv_veshra_geyser",
+        "name": "Geyser-Melt Fjord",
+        "mouthType": "fjord",
+        "startElev": 0.803,
+        "endElev": -0.123,
+        "uphillSteps": 0,
+        "reachesTargetMouth": true
+      }
+    ],
+    "riversAllValid": true,
+    "landmarkRegionMismatches": [],
+    "r05CenterElev": 0.608,
+    "r06CenterElev": 0.883
+  },
+  "contactSheets": {
+    "v140Original": "docs/world-atlas-v140/audit_v14_1/00_v14_0_original_contact_sheet_2880x1860.png",
+    "v141Refined": "docs/world-atlas-v140/audit_v14_1/01_v14_1_refined_contact_sheet_2880x1860.png"
+  },
+  "plates": [
+    {
+      "key": "01",
+      "code": "PLATE 01",
+      "v140Path": "docs/world-atlas-v140/maps/01_planetary_master_map_2048x1152.png",
+      "v141Path": "docs/world-atlas-v140/maps_v14_1/01_planetary_master_map_v14_1_2048x1152.png",
+      "comparePath": "docs/world-atlas-v140/audit_v14_1/compare_01_v14_0_vs_v14_1.png",
+      "v141Dims": {
+        "width": 2048,
+        "height": 1152
+      },
+      "v140Sha256": "48da91efb1d850f09d9f7c2b7ef87190ab2c26054b8ad0e8bd0467caa20f62bb",
+      "v141Sha256": "76851fd8f8590de9eefc3c4433c4a02129e3dcca204c50086c4ef9be485ef191",
+      "changedPixelPct": 67.5,
+      "meanAbsChannelDelta": 21.86
+    },
+    {
+      "key": "02a",
+      "code": "PLATE 02A",
+      "v140Path": "docs/world-atlas-v140/maps/02a_regional_atlas_western_veridia_1600x1080.png",
+      "v141Path": "docs/world-atlas-v140/maps_v14_1/02a_regional_atlas_western_veridia_v14_1_1600x1080.png",
+      "comparePath": "docs/world-atlas-v140/audit_v14_1/compare_02a_v14_0_vs_v14_1.png",
+      "v141Dims": {
+        "width": 1600,
+        "height": 1080
+      },
+      "v140Sha256": "db63199653ed7a023d2896a156499a1dae7dc0ff026ee261e2985f64f1449055",
+      "v141Sha256": "db8d800d02d9919f9e76adcd66779d69440d4e557847f99c9b732c6bb71199cb",
+      "changedPixelPct": 67.1,
+      "meanAbsChannelDelta": 29.01
+    },
+    {
+      "key": "02b",
+      "code": "PLATE 02B",
+      "v140Path": "docs/world-atlas-v140/maps/02b_regional_atlas_eastern_veridia_1600x1080.png",
+      "v141Path": "docs/world-atlas-v140/maps_v14_1/02b_regional_atlas_eastern_veridia_v14_1_1600x1080.png",
+      "comparePath": "docs/world-atlas-v140/audit_v14_1/compare_02b_v14_0_vs_v14_1.png",
+      "v141Dims": {
+        "width": 1600,
+        "height": 1080
+      },
+      "v140Sha256": "5f4f1bbd8d5b54db6e98a05e4e9501a77fec1052ec14307d5c3647f591d90a29",
+      "v141Sha256": "95345c6526115b35286f0a6f5fc2c52da5935b2f5b3f8b3b12279a17f157cc2e",
+      "changedPixelPct": 68.1,
+      "meanAbsChannelDelta": 32.23
+    },
+    {
+      "key": "02c",
+      "code": "PLATE 02C",
+      "v140Path": "docs/world-atlas-v140/maps/02c_regional_atlas_maritime_polar_1600x1080.png",
+      "v141Path": "docs/world-atlas-v140/maps_v14_1/02c_regional_atlas_maritime_polar_v14_1_1600x1080.png",
+      "comparePath": "docs/world-atlas-v140/audit_v14_1/compare_02c_v14_0_vs_v14_1.png",
+      "v141Dims": {
+        "width": 1600,
+        "height": 1080
+      },
+      "v140Sha256": "9655c8ad81f580cbcbe664e8b3d89e3004523ab896e0be572c45f0af892e810c",
+      "v141Sha256": "5aac9b046817507cf4caf0293c626eaff9161ffa669bae1bb40448b454ac94e7",
+      "changedPixelPct": 64.2,
+      "meanAbsChannelDelta": 33.35
+    },
+    {
+      "key": "02d",
+      "code": "PLATE 02D",
+      "v140Path": "docs/world-atlas-v140/maps/02d_regional_atlas_frontiers_subterranean_1600x1080.png",
+      "v141Path": "docs/world-atlas-v140/maps_v14_1/02d_regional_atlas_frontiers_subterranean_v14_1_1600x1080.png",
+      "comparePath": "docs/world-atlas-v140/audit_v14_1/compare_02d_v14_0_vs_v14_1.png",
+      "v141Dims": {
+        "width": 1600,
+        "height": 1080
+      },
+      "v140Sha256": "94a6749ebd0a8af0bf085296a2243635c18b0aca46ad0828e19f63939ab98d96",
+      "v141Sha256": "87d4d6971f10bf37c6a4c2301977f19548cac9567366d283b4ab57d9579a0a3d",
+      "changedPixelPct": 80.3,
+      "meanAbsChannelDelta": 27.5
+    },
+    {
+      "key": "03",
+      "code": "PLATE 03",
+      "v140Path": "docs/world-atlas-v140/maps/03_geographic_connection_map_1800x1080.png",
+      "v141Path": "docs/world-atlas-v140/maps_v14_1/03_geographic_connection_map_v14_1_1800x1080.png",
+      "comparePath": "docs/world-atlas-v140/audit_v14_1/compare_03_v14_0_vs_v14_1.png",
+      "v141Dims": {
+        "width": 1800,
+        "height": 1080
+      },
+      "v140Sha256": "862551ad9cbc3f91d30b18fc08ac29c8f6d69b2cc9c241f866a1afa7def2be1c",
+      "v141Sha256": "8fa30e7090f7123c22a7ed6e835bde82ef138846777d1ea92aa84773e91e3c31",
+      "changedPixelPct": 60.7,
+      "meanAbsChannelDelta": 28.1
+    },
+    {
+      "key": "04",
+      "code": "PLATE 04",
+      "v140Path": "docs/world-atlas-v140/maps/04_biome_identity_sheets_1920x1360.png",
+      "v141Path": "docs/world-atlas-v140/maps_v14_1/04_biome_identity_sheets_v14_1_1920x1500.png",
+      "comparePath": "docs/world-atlas-v140/audit_v14_1/compare_04_v14_0_vs_v14_1.png",
+      "v141Dims": {
+        "width": 1920,
+        "height": 1500
+      },
+      "v140Sha256": "528aa3e6ffbc4d0be1b2dc2357e7fca4f2401354c47634ca7dbedab291816f35",
+      "v141Sha256": "68db329169848a6640c23560fecd65ce8afb6d9a9d71f9bebea685e2e319b8d8",
+      "changedPixelPct": 100,
+      "meanAbsChannelDelta": 0
+    },
+    {
+      "key": "05",
+      "code": "PLATE 05",
+      "v140Path": "docs/world-atlas-v140/maps/05_exploration_progression_map_1800x1080.png",
+      "v141Path": "docs/world-atlas-v140/maps_v14_1/05_exploration_progression_map_v14_1_1800x1080.png",
+      "comparePath": "docs/world-atlas-v140/audit_v14_1/compare_05_v14_0_vs_v14_1.png",
+      "v141Dims": {
+        "width": 1800,
+        "height": 1080
+      },
+      "v140Sha256": "be78652f4002f23fd95cf03df8a21a1e75fc7b3e2a18d8a7f6a490ef8c061426",
+      "v141Sha256": "f05f3871dc3572b90733fd30232597bb96999af14ba1f3125bae5f724cdcfa97",
+      "changedPixelPct": 74.1,
+      "meanAbsChannelDelta": 26.72
+    },
+    {
+      "key": "06",
+      "code": "PLATE 06",
+      "v140Path": "docs/world-atlas-v140/maps/06_existing_world_integration_map_1800x1080.png",
+      "v141Path": "docs/world-atlas-v140/maps_v14_1/06_existing_world_integration_map_v14_1_1800x1080.png",
+      "comparePath": "docs/world-atlas-v140/audit_v14_1/compare_06_v14_0_vs_v14_1.png",
+      "v141Dims": {
+        "width": 1800,
+        "height": 1080
+      },
+      "v140Sha256": "8de5ee34d0167225ff27dc41a195933af93b4301aa402d6d8fefda9edbd2fd26",
+      "v141Sha256": "f3efa1784a833b770ff896bf3ef088bc7ba27acd701ba59eb9fa6eed598bd0b4",
+      "changedPixelPct": 75.2,
+      "meanAbsChannelDelta": 29.92
+    }
+  ]
+}

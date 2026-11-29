@@ -1,0 +1,172 @@
+{
+  "version": "V15.2",
+  "regionId": "r05_basalt_steppe",
+  "spriteDirectory": "res://assets/world/basalt_steppe/sprites/",
+  "vpfDirectory": "res://assets/_vpf_sources/v152_basalt_steppe/",
+  "spriteCount": 22,
+  "sprites": [
+    "r05_apex_predator_128x96_6x12.png",
+    "r05_apex_predator_idle.png",
+    "r05_basalt_boulder_strata.png",
+    "r05_basalt_outcrop_windcarved.png",
+    "r05_basalt_pillar_tall.png",
+    "r05_cloud_shadow_band_512x256.png",
+    "r05_ecotone_wind_reedwood.png",
+    "r05_monolith_organ_arch.png",
+    "r05_monolith_organ_grand.png",
+    "r05_r06_horizon_strip_2048x180.png",
+    "r05_resonance_scar.png",
+    "r05_resonance_scar_anim_164x156_4x1.png",
+    "r05_rift_hound_anim_56x38_4x1.png",
+    "r05_snap_burr_thistle_cluster.png",
+    "r05_snap_burr_thistle_large.png",
+    "r05_steppe_floor_2048x1280.png",
+    "r05_sundrop_steppe_bulb.png",
+    "r05_thistle_sway_52x48_4x1.png",
+    "r05_waystone_cairn_marker.png",
+    "r05_wildlife_tracks_and_bones.png",
+    "r05_wind_grain_grass_32x28_6x3.png",
+    "r05_wind_streaks_and_motes_64x16.png"
+  ],
+  "vpfCount": 19,
+  "vpfSources": [
+    "r05_apex_predator_128x96_6x12.vpf.json",
+    "r05_apex_predator_idle.vpf.json",
+    "r05_basalt_boulder_strata.vpf.json",
+    "r05_basalt_outcrop_windcarved.vpf.json",
+    "r05_basalt_pillar_tall.vpf.json",
+    "r05_ecotone_wind_reedwood.vpf.json",
+    "r05_monolith_organ_arch.vpf.json",
+    "r05_monolith_organ_grand.vpf.json",
+    "r05_resonance_scar.vpf.json",
+    "r05_resonance_scar_anim_164x156_4x1.vpf.json",
+    "r05_rift_hound_anim_56x38_4x1.vpf.json",
+    "r05_snap_burr_thistle_cluster.vpf.json",
+    "r05_snap_burr_thistle_large.vpf.json",
+    "r05_sundrop_steppe_bulb.vpf.json",
+    "r05_thistle_sway_52x48_4x1.vpf.json",
+    "r05_waystone_cairn_marker.vpf.json",
+    "r05_wildlife_tracks_and_bones.vpf.json",
+    "r05_wind_grain_grass_32x28_6x3.vpf.json",
+    "r05_wind_streaks_and_motes_64x16.vpf.json"
+  ],
+  "audioFiles": [
+    "res://audio/ambient/r05_katabatic_wind_loop.wav",
+    "res://audio/ambient/r05_wind_flute_cliff_loop.wav",
+    "res://audio/ambient/r05_resonance_scar_hum.wav",
+    "res://audio/sfx/r05_step_basalt.wav",
+    "res://audio/sfx/r05_step_steppe_grass.wav",
+    "res://audio/sfx/r05_predator_alert.wav",
+    "res://audio/sfx/r05_predator_roar.wav",
+    "res://audio/sfx/r05_predator_attack.wav",
+    "res://audio/sfx/r05_predator_stagger.wav",
+    "res://audio/sfx/r05_pebble_lure.wav",
+    "res://audio/sfx/r05_sonic_deterrent.wav"
+  ],
+  "predatorSheetSpec": {
+    "file": "res://assets/world/basalt_steppe/sprites/r05_apex_predator_128x96_6x12.png",
+    "frameWidth": 128,
+    "frameHeight": 96,
+    "columns": 6,
+    "rows": 12,
+    "totalActiveFrames": 63,
+    "states": [
+      {
+        "row": 0,
+        "name": "idle",
+        "frames": 6,
+        "fps": 5.5,
+        "loop": true,
+        "summary": "Tense heavyweight breathing, subtle skull/horn bob, sweeping bladed tail sway"
+      },
+      {
+        "row": 1,
+        "name": "walk",
+        "frames": 6,
+        "fps": 7.5,
+        "loop": true,
+        "summary": "Heavy 4-beat predatory stalk-walk with grounded alternating talon plants"
+      },
+      {
+        "row": 2,
+        "name": "stalk",
+        "frames": 6,
+        "fps": 6.5,
+        "loop": true,
+        "summary": "Low compressed crouched spine, skull thrust forward, silent creeping paws, flat tail"
+      },
+      {
+        "row": 3,
+        "name": "charge",
+        "frames": 6,
+        "fps": 12.5,
+        "loop": true,
+        "summary": "Explosive bounding gallop with lowered battering horn-crown & kicked basalt dust"
+      },
+      {
+        "row": 4,
+        "name": "alert",
+        "frames": 4,
+        "fps": 9,
+        "loop": false,
+        "summary": "Sudden taut chest lift & head snap, bristled dorsal ridge, poised foreclaw"
+      },
+      {
+        "row": 5,
+        "name": "roar",
+        "frames": 6,
+        "fps": 9,
+        "loop": false,
+        "summary": "Imposing reared chest warning display, gaping bone jaws, pulsing crimson-amber throat"
+      },
+      {
+        "row": 6,
+        "name": "attack_windup",
+        "frames": 4,
+        "fps": 8.5,
+        "loop": false,
+        "summary": "Unmistakable coiled-back haunch crouch, crackling amber horn ridges, raised claw"
+      },
+      {
+        "row": 7,
+        "name": "attack_strike",
+        "frames": 5,
+        "fps": 13.5,
+        "loop": false,
+        "summary": "Explosive forward lunge, snapping jaws & triple-claw crimson-gold swipe arc"
+      },
+      {
+        "row": 8,
+        "name": "attack_recovery",
+        "frames": 4,
+        "fps": 7.5,
+        "loop": false,
+        "summary": "Heavy braking skid on planted claws, dust cloud, chest heaving into balance"
+      },
+      {
+        "row": 9,
+        "name": "hit_stagger",
+        "frames": 4,
+        "fps": 10,
+        "loop": false,
+        "summary": "Violent cranial recoil backward, bright kinetic rim glint, stumbling forepaws"
+      },
+      {
+        "row": 10,
+        "name": "retreat",
+        "frames": 6,
+        "fps": 8.5,
+        "loop": true,
+        "summary": "Cautious defensive backing stride keeping armored horned brow facing threat"
+      },
+      {
+        "row": 11,
+        "name": "death",
+        "frames": 6,
+        "fps": 7,
+        "loop": false,
+        "summary": "Heavy sequential collapse: buckling limbs -> carapace slam -> skull limp -> eye dims"
+      }
+    ]
+  }
+}

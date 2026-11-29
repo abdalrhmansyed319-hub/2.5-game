@@ -1,0 +1,4121 @@
+{
+  "schema": "verdant-signal-r05-layout/v1",
+  "milestone": "V15.0_R05_BASALT_STEPPE",
+  "regionId": "r05_basalt_steppe",
+  "regionName": "Steppe of Wind-Carved Basalt",
+  "canonSource": "V14.1 Official Canon Lock",
+  "worldSize": {
+    "width": 2048,
+    "height": 1280
+  },
+  "horizonBandHeight": 176,
+  "elevationRangeM": [
+    240,
+    1150
+  ],
+  "rimlandsNeExitCanon": {
+    "x": 1974,
+    "y": 466
+  },
+  "rimlandsWaystoneNode1Canon": {
+    "x": 1694,
+    "y": 466
+  },
+  "spawnPos": {
+    "x": 208,
+    "y": 936
+  },
+  "playableBounds": {
+    "minX": 84,
+    "maxX": 1948,
+    "minY": 226,
+    "maxY": 1188
+  },
+  "zones": [
+    {
+      "key": 1,
+      "id": "zone_1_ecotone_entrance",
+      "name": "Waystone Ridge Entrance (Rimlands NE Exit)",
+      "x": 184,
+      "y": 944,
+      "elevationM": 265,
+      "description": "Direct northeast continuation of Rimlands exit (1974, 466) past Relay Node 1 Waystone Spiral."
+    },
+    {
+      "key": 2,
+      "id": "zone_2_panoramic_overlook",
+      "name": "First Terrace Overlook — Exhale Into Sky",
+      "x": 470,
+      "y": 785,
+      "elevationM": 430,
+      "description": "First sweeping reveal across golden-ochre plains, Whispering Monoliths, and distant R06 peaks."
+    },
+    {
+      "key": 3,
+      "id": "zone_3_basalt_staircase",
+      "name": "Flood-Basalt Terrace Staircase",
+      "x": 560,
+      "y": 620,
+      "elevationM": 565,
+      "description": "Stepped hexagonal volcanic benches and carved ramps climbing northward into the highland wind."
+    },
+    {
+      "key": 4,
+      "id": "zone_4_whispering_monoliths",
+      "name": "L08: Whispering Monoliths & Horn-Beast Grounds",
+      "x": 1410,
+      "y": 560,
+      "elevationM": 845,
+      "description": "Monumental wind-slit basalt organ-pipe amphitheater sheltering the Keystone Horn-Beast Matriarch."
+    },
+    {
+      "key": 5,
+      "id": "zone_5_grass_sea_plain",
+      "name": "Silver-Ochre Grass-Sea Plain",
+      "x": 910,
+      "y": 765,
+      "elevationM": 590,
+      "description": "Expansive wind-rippled Wind-Grain prairie under travelling high-altitude cloud shadows."
+    },
+    {
+      "key": 6,
+      "id": "zone_6_wind_flute_ravine",
+      "name": "Wind-Flute Ravine & Natural Basalt Bridge",
+      "x": 1148,
+      "y": 958,
+      "elevationM": 535,
+      "description": "Sheer katabatic gorge singing in acoustic fifths, crossed by a fractured basalt slab bridge."
+    },
+    {
+      "key": 7,
+      "id": "zone_7_thistle_flora_cluster",
+      "name": "Snap-Burr Thistle & Sun-Drop Grove",
+      "x": 755,
+      "y": 955,
+      "elevationM": 460,
+      "description": "Dense crimson-accented Snap-Burr Thistle and hardy Sun-Drop Bulb shelter pocket."
+    },
+    {
+      "key": 8,
+      "id": "zone_8_srv01_piezo_drill",
+      "name": "L08 East: Abandoned Surveyor-01 Piezo-Drill",
+      "x": 1650,
+      "y": 645,
+      "elevationM": 820,
+      "description": "Solstice Consortium extraction tripod driven obliquely into fractured piezo-basalt."
+    },
+    {
+      "key": 9,
+      "id": "zone_9_waystone_harmonic_ridge",
+      "name": "Waystone Harmonic Sightline Trail",
+      "x": 790,
+      "y": 415,
+      "elevationM": 765,
+      "description": "Ancient basalt cairns tracing the acoustic bearing from Relay Node 1 toward L08 & R06."
+    },
+    {
+      "key": 0,
+      "id": "zone_10_r06_quartz_overlook",
+      "name": "Piezo-Stair Overlook (Unbuilt R06 Boundary)",
+      "x": 1525,
+      "y": 286,
+      "elevationM": 1135,
+      "description": "1,150 m northern escarpment gazing across the cloud chasm toward R06 Resonant Quartz Peaks (4,820 m)."
+    }
+  ],
+  "discoveries": [
+    {
+      "id": "r05_disc_ne_ecotone",
+      "code": "R05-01",
+      "name": "Waystone Ridge Ecotone (Rimlands NE Exit)",
+      "x": 224,
+      "y": 928,
+      "radius": 92,
+      "elevationM": 270,
+      "category": "ecotone",
+      "whisper": "Sheltered emerald reedwoods yield to wind-carved basalt flagstones...",
+      "codexNote": "Direct NE transition from Singing Canopy exit (1974, 466). Relay Node 1 resonance trails uphill into the steppe."
+    },
+    {
+      "id": "r05_disc_waystone_cairn_1",
+      "code": "R05-02",
+      "name": "Harmonic Alignment Cairn (Bearing to Node 1)",
+      "x": 492,
+      "y": 726,
+      "radius": 78,
+      "elevationM": 445,
+      "category": "landmark",
+      "whisper": "Quartz-veined basalt stones hum in sympathy with Waystone Spiral behind you.",
+      "codexNote": "Ancient stacked basalt waymarker aligned along the exact SW-to-NE acoustic corridor linking Node 1 to L08."
+    },
+    {
+      "id": "r05_disc_thistle_grove",
+      "code": "R05-03",
+      "name": "Snap-Burr Thistle & Sun-Drop Shelter (fl_13 / fl_04)",
+      "x": 760,
+      "y": 942,
+      "radius": 86,
+      "elevationM": 460,
+      "category": "flora",
+      "whisper": "Crimson barbed seed-burrs rattle softly in the katabatic draft.",
+      "codexNote": "Snap-Burr Thistles (fl_13) anchor leeward pockets of iron-rich basalt soil, sheltering golden highland Sun-Drop Bulbs."
+    },
+    {
+      "id": "r05_disc_wind_flute_ravine",
+      "code": "R05-04",
+      "name": "Wind-Flute Ravine & Basalt Bridge",
+      "x": 1148,
+      "y": 970,
+      "radius": 94,
+      "elevationM": 535,
+      "category": "geology",
+      "whisper": "Crosswinds slicing vertical basalt fissures sing a clear resonant fifth.",
+      "codexNote": "Natural katabatic venturi channel carved through flood-basalt strata; cliff slits act as geological organ pipes."
+    },
+    {
+      "id": "r05_disc_wildlife_sign",
+      "code": "R05-05",
+      "name": "Shed Horn-Plate & Rift-Hound Claw Scrapes",
+      "x": 1320,
+      "y": 896,
+      "radius": 76,
+      "elevationM": 590,
+      "category": "fauna",
+      "whisper": "A hollow fluted horn fragment beside sharp obsidian-claw scrape marks.",
+      "codexNote": "Ecological trace along the ravine lip: Rift-Hounds (fa_12) shadow Horn-Beast herds along fractured canyon ledges."
+    },
+    {
+      "id": "r05_disc_rift_hound_rim",
+      "code": "R05-06",
+      "name": "Rift-Hound Overlook Pack (fa_12)",
+      "x": 1358,
+      "y": 1110,
+      "radius": 92,
+      "elevationM": 545,
+      "category": "fauna",
+      "whisper": "Two slate-plated Rift-Hounds study your silhouette from the far canyon rim.",
+      "codexNote": "Coordinated steppe hunters (fa_12) with wind-tuned acoustic fin-ears; cautious of upright trespassers near sheer cliffs."
+    },
+    {
+      "id": "r05_disc_whispering_monoliths",
+      "code": "R05-07",
+      "name": "L08: Whispering Monoliths Amphitheater",
+      "x": 1388,
+      "y": 495,
+      "radius": 120,
+      "elevationM": 865,
+      "category": "landmark",
+      "whisper": "Towering wind-slit hexagonal organ pipes vibrate beneath your boots.",
+      "codexNote": "Canonical Landmark L08: A volcanic organ-pipe cathedral whose harmonic chord carries across the silver grass-sea."
+    },
+    {
+      "id": "r05_disc_horn_beast",
+      "code": "R05-08",
+      "name": "Resonant Horn-Beast Matriarch (fa_11 — Keystone)",
+      "x": 1478,
+      "y": 590,
+      "radius": 110,
+      "elevationM": 840,
+      "category": "fauna",
+      "whisper": "The Matriarch lowers her fluted twin horns — answering your lens with a deep warm chord.",
+      "codexNote": "Keystone Guardian species (fa_11): hollow basalt-mineralized horns harmonize directly with Oura-IV crustal resonance."
+    },
+    {
+      "id": "r05_disc_srv01_drill",
+      "code": "R05-09",
+      "name": "Abandoned Surveyor-01 Piezo-Extraction Pylon",
+      "x": 1692,
+      "y": 626,
+      "radius": 90,
+      "elevationM": 825,
+      "category": "surveyor",
+      "whisper": "Stamped SRV-01 // PIEZO-CORE. The copper coils still hum faintly over cracked quartz.",
+      "codexNote": "Unlisted Solstice Consortium drilling rig ~19 years old — proves invasive piezo-extraction provoked steppe acoustics."
+    },
+    {
+      "id": "r05_disc_r06_overlook",
+      "code": "R05-10",
+      "name": "Piezo-Stair Overlook — Boundary to R06 Quartz Peaks",
+      "x": 1525,
+      "y": 262,
+      "radius": 108,
+      "elevationM": 1140,
+      "category": "boundary",
+      "whisper": "Across the northern chasm, the 4,820 m Quartz Spires crackle against silver alpine clouds.",
+      "codexNote": "Canonical R05->R06 boundary (Piezo-Stair Switchbacks). R06 Resonant Quartz Peaks is a distant unbuilt destination in V15.0."
+    }
+  ],
+  "props": [
+    {
+      "id": "eco_tree_1",
+      "sprite": "r05_ecotone_wind_reedwood",
+      "x": 56,
+      "y": 842,
+      "layer": "ysort",
+      "colW": 48,
+      "colH": 22,
+      "zone": "zone_1",
+      "role": "Authentic R02 Singing Reedwood framing NE exit north side"
+    },
+    {
+      "id": "eco_tree_2",
+      "sprite": "r05_ecotone_wind_reedwood",
+      "x": 64,
+      "y": 1126,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 48,
+      "colH": 22,
+      "zone": "zone_1",
+      "role": "Authentic R02 Singing Reedwood framing NE exit south side"
+    },
+    {
+      "id": "eco_tree_3",
+      "sprite": "r05_ecotone_wind_reedwood",
+      "x": 108,
+      "y": 1244,
+      "layer": "ysort",
+      "colW": 44,
+      "colH": 20,
+      "zone": "zone_1",
+      "role": "Outermost southern steppe-margin R02 Singing Reedwood"
+    },
+    {
+      "id": "eco_cairn_entry",
+      "sprite": "r05_waystone_cairn_marker",
+      "x": 256,
+      "y": 890,
+      "layer": "ysort",
+      "colW": 24,
+      "colH": 14,
+      "zone": "zone_1",
+      "role": "Waystone Ridge entry cairn echoing Node 1"
+    },
+    {
+      "id": "eco_boulder_1",
+      "sprite": "r05_basalt_boulder_strata",
+      "x": 298,
+      "y": 1032,
+      "layer": "ysort",
+      "colW": 72,
+      "colH": 34,
+      "zone": "zone_1",
+      "role": "First hexagonal basalt emergence boulder"
+    },
+    {
+      "id": "eco_sundrop_1",
+      "sprite": "r05_sundrop_steppe_bulb",
+      "x": 222,
+      "y": 988,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_1",
+      "role": "Ecotone Sun-Drop Bulb linking R02 & R05"
+    },
+    {
+      "id": "ovl_pillar_frame",
+      "sprite": "r05_basalt_pillar_tall",
+      "x": 356,
+      "y": 742,
+      "layer": "ysort",
+      "colW": 44,
+      "colH": 24,
+      "zone": "zone_2",
+      "role": "Sculptural vertical basalt column framing the first reveal"
+    },
+    {
+      "id": "ovl_cairn_2",
+      "sprite": "r05_waystone_cairn_marker",
+      "x": 492,
+      "y": 718,
+      "layer": "ysort",
+      "colW": 24,
+      "colH": 14,
+      "zone": "zone_2",
+      "role": "Sightline cairn pointing northeast to L08"
+    },
+    {
+      "id": "ovl_outcrop_1",
+      "sprite": "r05_basalt_outcrop_windcarved",
+      "x": 618,
+      "y": 856,
+      "layer": "ysort",
+      "colW": 58,
+      "colH": 22,
+      "zone": "zone_2",
+      "role": "Wind-carved basalt yardang guiding eye northeast"
+    },
+    {
+      "id": "ovl_thistle_intro",
+      "sprite": "r05_snap_burr_thistle_large",
+      "x": 428,
+      "y": 868,
+      "layer": "animated_prop",
+      "colW": 16,
+      "colH": 10,
+      "zone": "zone_2",
+      "role": "First crimson Snap-Burr Thistle focal accent"
+    },
+    {
+      "id": "ovl_thistle_sm_1",
+      "sprite": "r05_snap_burr_thistle_cluster",
+      "x": 545,
+      "y": 760,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_2",
+      "role": "Low wind-swept thistle tuft"
+    },
+    {
+      "id": "stp_boulder_w1",
+      "sprite": "r05_basalt_boulder_strata",
+      "x": 274,
+      "y": 656,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 72,
+      "colH": 34,
+      "zone": "zone_3",
+      "role": "Western staircase retaining basalt mass"
+    },
+    {
+      "id": "stp_pillar_w2",
+      "sprite": "r05_basalt_pillar_tall",
+      "x": 422,
+      "y": 548,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 44,
+      "colH": 24,
+      "zone": "zone_3",
+      "role": "Mid-terrace basalt sentinel column"
+    },
+    {
+      "id": "stp_outcrop_mid",
+      "sprite": "r05_basalt_outcrop_windcarved",
+      "x": 868,
+      "y": 686,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 58,
+      "colH": 22,
+      "zone": "zone_5",
+      "role": "Sculpted yardang ridge breaking open plain horizon"
+    },
+    {
+      "id": "stp_boulder_mid",
+      "sprite": "r05_basalt_boulder_strata",
+      "x": 1042,
+      "y": 794,
+      "layer": "ysort",
+      "colW": 72,
+      "colH": 34,
+      "zone": "zone_5",
+      "role": "Stepped hexagonal outcrop beside plain trail"
+    },
+    {
+      "id": "stp_pillar_center",
+      "sprite": "r05_basalt_pillar_tall",
+      "x": 1020,
+      "y": 560,
+      "layer": "ysort",
+      "colW": 44,
+      "colH": 24,
+      "zone": "zone_5",
+      "role": "Mid-plain wind-flute spire leading toward L08"
+    },
+    {
+      "id": "stp_thistle_mid_1",
+      "sprite": "r05_snap_burr_thistle_cluster",
+      "x": 964,
+      "y": 716,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_5",
+      "role": "Mid-plain thistle crimson dot"
+    },
+    {
+      "id": "stp_sundrop_mid",
+      "sprite": "r05_sundrop_steppe_bulb",
+      "x": 836,
+      "y": 748,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_5",
+      "role": "Warm honey bulb tucked against basalt crack"
+    },
+    {
+      "id": "veg_boulder_shelter",
+      "sprite": "r05_basalt_boulder_strata",
+      "x": 688,
+      "y": 924,
+      "layer": "ysort",
+      "colW": 70,
+      "colH": 32,
+      "zone": "zone_7",
+      "role": "Windbreak basalt ledge sheltering flora grove"
+    },
+    {
+      "id": "veg_thistle_hero_1",
+      "sprite": "r05_snap_burr_thistle_large",
+      "x": 752,
+      "y": 954,
+      "layer": "animated_prop",
+      "colW": 18,
+      "colH": 10,
+      "zone": "zone_7",
+      "role": "Hero Snap-Burr Thistle crown specimen"
+    },
+    {
+      "id": "veg_thistle_hero_2",
+      "sprite": "r05_snap_burr_thistle_large",
+      "x": 808,
+      "y": 988,
+      "flipX": true,
+      "layer": "animated_prop",
+      "colW": 18,
+      "colH": 10,
+      "zone": "zone_7",
+      "role": "Secondary leaning Snap-Burr Thistle"
+    },
+    {
+      "id": "veg_thistle_hero_3",
+      "sprite": "r05_snap_burr_thistle_large",
+      "x": 710,
+      "y": 1020,
+      "layer": "animated_prop",
+      "colW": 16,
+      "colH": 10,
+      "zone": "zone_7",
+      "role": "Southern rim Snap-Burr Thistle"
+    },
+    {
+      "id": "veg_thistle_cl_1",
+      "sprite": "r05_snap_burr_thistle_cluster",
+      "x": 786,
+      "y": 932,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_7",
+      "role": "Young thistle rosette"
+    },
+    {
+      "id": "veg_thistle_cl_2",
+      "sprite": "r05_snap_burr_thistle_cluster",
+      "x": 736,
+      "y": 992,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_7",
+      "role": "Young thistle rosette"
+    },
+    {
+      "id": "veg_thistle_cl_3",
+      "sprite": "r05_snap_burr_thistle_cluster",
+      "x": 842,
+      "y": 956,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_7",
+      "role": "Windward thistle edge clump"
+    },
+    {
+      "id": "veg_sundrop_1",
+      "sprite": "r05_sundrop_steppe_bulb",
+      "x": 762,
+      "y": 974,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_7",
+      "role": "Sun-Drop Bulb nestled in thistle shelter"
+    },
+    {
+      "id": "veg_sundrop_2",
+      "sprite": "r05_sundrop_steppe_bulb",
+      "x": 658,
+      "y": 978,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_7",
+      "role": "Sun-Drop Bulb at rock lee"
+    },
+    {
+      "id": "veg_outcrop_south",
+      "sprite": "r05_basalt_outcrop_windcarved",
+      "x": 565,
+      "y": 1082,
+      "layer": "ysort",
+      "colW": 58,
+      "colH": 22,
+      "zone": "zone_7",
+      "role": "Southern windbreak yardang"
+    },
+    {
+      "id": "rav_pillar_nw",
+      "sprite": "r05_basalt_pillar_tall",
+      "x": 1036,
+      "y": 938,
+      "layer": "ysort",
+      "colW": 44,
+      "colH": 24,
+      "zone": "zone_6",
+      "role": "Wind-flute cliff buttress west of bridge"
+    },
+    {
+      "id": "rav_pillar_ne",
+      "sprite": "r05_basalt_pillar_tall",
+      "x": 1264,
+      "y": 944,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 44,
+      "colH": 24,
+      "zone": "zone_6",
+      "role": "Wind-flute cliff buttress east of bridge"
+    },
+    {
+      "id": "rav_boulder_south",
+      "sprite": "r05_basalt_boulder_strata",
+      "x": 1188,
+      "y": 1136,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 72,
+      "colH": 34,
+      "zone": "zone_6",
+      "role": "Southern ravine overlook boulder"
+    },
+    {
+      "id": "rav_outcrop_se",
+      "sprite": "r05_basalt_outcrop_windcarved",
+      "x": 1484,
+      "y": 1126,
+      "layer": "ysort",
+      "colW": 58,
+      "colH": 22,
+      "zone": "zone_6",
+      "role": "Rift-Hound vantage basalt fin"
+    },
+    {
+      "id": "rav_wildlife_sign",
+      "sprite": "r05_wildlife_tracks_and_bones",
+      "x": 1320,
+      "y": 896,
+      "layer": "ground_decal",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_6",
+      "role": "Shed Horn-Beast horn plate & Rift-Hound claw scrapes"
+    },
+    {
+      "id": "rav_thistle_rim",
+      "sprite": "r05_snap_burr_thistle_large",
+      "x": 974,
+      "y": 1114,
+      "layer": "animated_prop",
+      "colW": 16,
+      "colH": 10,
+      "zone": "zone_6",
+      "role": "Ravine lip crimson thistle"
+    },
+    {
+      "id": "rav_sundrop_rim",
+      "sprite": "r05_sundrop_steppe_bulb",
+      "x": 1286,
+      "y": 912,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_6",
+      "role": "Ravine rim Sun-Drop Bulb"
+    },
+    {
+      "id": "l08_monolith_grand",
+      "sprite": "r05_monolith_organ_grand",
+      "x": 1368,
+      "y": 492,
+      "layer": "ysort",
+      "colW": 134,
+      "colH": 62,
+      "zone": "zone_4",
+      "role": "Monumental L08 hexagonal basalt organ-pipe cathedral"
+    },
+    {
+      "id": "l08_monolith_east",
+      "sprite": "r05_basalt_pillar_tall",
+      "x": 1588,
+      "y": 504,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 46,
+      "colH": 24,
+      "zone": "zone_4",
+      "role": "Eastern acoustic resonance pipe flanker"
+    },
+    {
+      "id": "l08_monolith_west",
+      "sprite": "r05_basalt_pillar_tall",
+      "x": 1206,
+      "y": 548,
+      "layer": "ysort",
+      "colW": 46,
+      "colH": 24,
+      "zone": "zone_4",
+      "role": "Western acoustic resonance pipe flanker"
+    },
+    {
+      "id": "l08_boulder_ring_sw",
+      "sprite": "r05_basalt_boulder_strata",
+      "x": 1282,
+      "y": 678,
+      "layer": "ysort",
+      "colW": 72,
+      "colH": 34,
+      "zone": "zone_4",
+      "role": "Amphitheater outer hexagonal bench"
+    },
+    {
+      "id": "l08_outcrop_ring_se",
+      "sprite": "r05_basalt_outcrop_windcarved",
+      "x": 1546,
+      "y": 738,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 58,
+      "colH": 22,
+      "zone": "zone_4",
+      "role": "Wind-carved ring marker"
+    },
+    {
+      "id": "l08_srv01_drill",
+      "sprite": "r05_srv01_piezo_drill_anim",
+      "x": 1692,
+      "y": 626,
+      "layer": "animated_prop",
+      "colW": 48,
+      "colH": 26,
+      "zone": "zone_8",
+      "role": "Abandoned Surveyor-01 Piezo-Extraction Drill Pylon"
+    },
+    {
+      "id": "l08_drill_boulder",
+      "sprite": "r05_basalt_boulder_strata",
+      "x": 1812,
+      "y": 678,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 72,
+      "colH": 34,
+      "zone": "zone_8",
+      "role": "Fractured piezo-basalt flank beside drill"
+    },
+    {
+      "id": "l08_drill_cairn",
+      "sprite": "r05_waystone_cairn_marker",
+      "x": 1618,
+      "y": 556,
+      "layer": "ysort",
+      "colW": 24,
+      "colH": 14,
+      "zone": "zone_8",
+      "role": "Resonant cairn contrasting ancient stone vs Consortium steel"
+    },
+    {
+      "id": "l08_thistle_1",
+      "sprite": "r05_snap_burr_thistle_large",
+      "x": 1756,
+      "y": 718,
+      "layer": "animated_prop",
+      "colW": 16,
+      "colH": 10,
+      "zone": "zone_8",
+      "role": "Hardy thistle colonizing disturbed drill rubble"
+    },
+    {
+      "id": "l08_sundrop_1",
+      "sprite": "r05_sundrop_steppe_bulb",
+      "x": 1318,
+      "y": 546,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_4",
+      "role": "Sheltered Sun-Drop Bulb at monolith base"
+    },
+    {
+      "id": "l08_wildlife_tracks",
+      "sprite": "r05_wildlife_tracks_and_bones",
+      "x": 1445,
+      "y": 664,
+      "flipX": true,
+      "layer": "ground_decal",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_4",
+      "role": "Horn-Beast herd resting pad traces"
+    },
+    {
+      "id": "wyr_cairn_3",
+      "sprite": "r05_waystone_cairn_marker",
+      "x": 786,
+      "y": 420,
+      "layer": "ysort",
+      "colW": 24,
+      "colH": 14,
+      "zone": "zone_9",
+      "role": "Mid-ridge Waystone Spiral alignment cairn"
+    },
+    {
+      "id": "wyr_boulder_nw",
+      "sprite": "r05_basalt_boulder_strata",
+      "x": 564,
+      "y": 438,
+      "layer": "ysort",
+      "colW": 72,
+      "colH": 34,
+      "zone": "zone_9",
+      "role": "Upper-west basalt bench outcrop"
+    },
+    {
+      "id": "wyr_pillar_nw",
+      "sprite": "r05_basalt_pillar_tall",
+      "x": 318,
+      "y": 410,
+      "layer": "ysort",
+      "colW": 44,
+      "colH": 24,
+      "zone": "zone_9",
+      "role": "Northwest horizon framing spire"
+    },
+    {
+      "id": "wyr_outcrop_n",
+      "sprite": "r05_basalt_outcrop_windcarved",
+      "x": 960,
+      "y": 392,
+      "layer": "ysort",
+      "colW": 58,
+      "colH": 22,
+      "zone": "zone_9",
+      "role": "Highland wind-scoured basalt fin"
+    },
+    {
+      "id": "wyr_thistle_ridge",
+      "sprite": "r05_snap_burr_thistle_cluster",
+      "x": 838,
+      "y": 448,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_9",
+      "role": "Ridge-top crimson thistle clump"
+    },
+    {
+      "id": "r06_arch_portal",
+      "sprite": "r05_monolith_organ_arch",
+      "x": 1525,
+      "y": 266,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_10",
+      "role": "Natural leaning basalt portal framing distant R06 Quartz Peaks (walkable arch opening!)"
+    },
+    {
+      "id": "r06_cairn_summit",
+      "sprite": "r05_waystone_cairn_marker",
+      "x": 1418,
+      "y": 268,
+      "layer": "ysort",
+      "colW": 24,
+      "colH": 14,
+      "zone": "zone_10",
+      "role": "Highland boundary cairn pointing north toward Relay Node 3"
+    },
+    {
+      "id": "r06_pillar_east",
+      "sprite": "r05_basalt_pillar_tall",
+      "x": 1850,
+      "y": 332,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 46,
+      "colH": 24,
+      "zone": "zone_10",
+      "role": "Eastern escarpment monolith framing alpine view"
+    },
+    {
+      "id": "r06_pillar_west",
+      "sprite": "r05_basalt_pillar_tall",
+      "x": 1126,
+      "y": 286,
+      "layer": "ysort",
+      "colW": 44,
+      "colH": 24,
+      "zone": "zone_10",
+      "role": "Highland cliff sentinel"
+    },
+    {
+      "id": "r06_boulder_high",
+      "sprite": "r05_basalt_boulder_strata",
+      "x": 1714,
+      "y": 280,
+      "layer": "ysort",
+      "colW": 72,
+      "colH": 34,
+      "zone": "zone_10",
+      "role": "Upper escarpment basalt rim"
+    },
+    {
+      "id": "r06_outcrop_high_w",
+      "sprite": "r05_basalt_outcrop_windcarved",
+      "x": 678,
+      "y": 278,
+      "flipX": true,
+      "layer": "ysort",
+      "colW": 58,
+      "colH": 22,
+      "zone": "zone_10",
+      "role": "Western upper escarpment wind-fin"
+    },
+    {
+      "id": "r06_thistle_high",
+      "sprite": "r05_snap_burr_thistle_cluster",
+      "x": 1612,
+      "y": 278,
+      "layer": "ysort",
+      "colW": 0,
+      "colH": 0,
+      "zone": "zone_10",
+      "role": "Alpine-edge wind-flattened thistle"
+    }
+  ],
+  "wildlife": [
+    {
+      "id": "horn_beast_matriarch",
+      "species": "Resonant Horn-Beast (fa_11 — Keystone Matriarch)",
+      "sprite": "r05_horn_beast_anim",
+      "x": 1474,
+      "y": 598,
+      "scale": 1,
+      "flipX": false,
+      "colW": 72,
+      "colH": 32,
+      "behavior": "calm_keystone_communion"
+    },
+    {
+      "id": "horn_beast_juvenile",
+      "species": "Resonant Horn-Beast (fa_11 — Young Grazer)",
+      "sprite": "r05_horn_beast_anim",
+      "x": 1344,
+      "y": 626,
+      "scale": 0.72,
+      "flipX": true,
+      "colW": 50,
+      "colH": 22,
+      "behavior": "calm_grazing"
+    },
+    {
+      "id": "rift_hound_alpha",
+      "species": "Rift-Hound Scout (fa_12)",
+      "sprite": "r05_rift_hound_anim",
+      "x": 1340,
+      "y": 1126,
+      "scale": 1,
+      "flipX": false,
+      "colW": 26,
+      "colH": 12,
+      "behavior": "rim_patrol_cautious"
+    },
+    {
+      "id": "rift_hound_beta",
+      "species": "Rift-Hound Flanker (fa_12)",
+      "sprite": "r05_rift_hound_anim",
+      "x": 1416,
+      "y": 1152,
+      "scale": 0.92,
+      "flipX": true,
+      "colW": 24,
+      "colH": 12,
+      "behavior": "rim_patrol_cautious"
+    }
+  ],
+  "terrainColliders": [
+    {
+      "id": "col_t1_240",
+      "x": 240,
+      "y": 924.8337902727429,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_268",
+      "x": 268,
+      "y": 932.2600672537936,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_464",
+      "x": 464,
+      "y": 924.156650835632,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_492",
+      "x": 492,
+      "y": 931.8849691889536,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_520",
+      "x": 520,
+      "y": 943.2586127262646,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_548",
+      "x": 548,
+      "y": 956.5273895316712,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_576",
+      "x": 576,
+      "y": 969.7522282142196,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_604",
+      "x": 604,
+      "y": 981.4459820477895,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_632",
+      "x": 632,
+      "y": 991.0348180023885,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_660",
+      "x": 660,
+      "y": 998.9876208455805,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_828",
+      "x": 828,
+      "y": 1072.0177076917223,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_856",
+      "x": 856,
+      "y": 1086.1291652058237,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_884",
+      "x": 884,
+      "y": 1096.45986862509,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t1_912",
+      "x": 912,
+      "y": 1101.9337819505454,
+      "w": 30,
+      "h": 20,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_70",
+      "x": 70,
+      "y": 616.1367257535167,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_100",
+      "x": 100,
+      "y": 616.0213738878325,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_130",
+      "x": 130,
+      "y": 615.1484600052601,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_160",
+      "x": 160,
+      "y": 614.89414386551,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_190",
+      "x": 190,
+      "y": 616.2164889447986,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_220",
+      "x": 220,
+      "y": 619.4101775451546,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_250",
+      "x": 250,
+      "y": 624.0399986467293,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_280",
+      "x": 280,
+      "y": 629.0697148505878,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_310",
+      "x": 310,
+      "y": 633.1528242488198,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_340",
+      "x": 340,
+      "y": 635.0101906422847,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_370",
+      "x": 370,
+      "y": 633.7971070314171,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_400",
+      "x": 400,
+      "y": 629.3647972945153,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_430",
+      "x": 430,
+      "y": 622.3480378887331,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_640",
+      "x": 640,
+      "y": 614.3324561317716,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_670",
+      "x": 670,
+      "y": 624.5884881327019,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_700",
+      "x": 700,
+      "y": 634.8483110266939,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_730",
+      "x": 730,
+      "y": 643.8060204960398,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_760",
+      "x": 760,
+      "y": 650.7250886873011,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_790",
+      "x": 790,
+      "y": 655.5997345217824,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_820",
+      "x": 820,
+      "y": 659.1222792995387,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_850",
+      "x": 850,
+      "y": 662.4660890999955,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_880",
+      "x": 880,
+      "y": 666.9408960880259,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_910",
+      "x": 910,
+      "y": 673.6099685267095,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_940",
+      "x": 940,
+      "y": 682.9684397886274,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_970",
+      "x": 970,
+      "y": 694.7666004843718,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1000",
+      "x": 1000,
+      "y": 708.0250492274089,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1030",
+      "x": 1030,
+      "y": 721.2396806991821,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1060",
+      "x": 1060,
+      "y": 732.7260177316641,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1090",
+      "x": 1090,
+      "y": 741.0167096526202,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1300",
+      "x": 1300,
+      "y": 721.3851307764461,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1330",
+      "x": 1330,
+      "y": 720.9074123613013,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1360",
+      "x": 1360,
+      "y": 722.7005338162138,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1390",
+      "x": 1390,
+      "y": 725.8183651390074,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1420",
+      "x": 1420,
+      "y": 728.9816222838857,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1450",
+      "x": 1450,
+      "y": 730.9542860697806,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1480",
+      "x": 1480,
+      "y": 730.9069315355073,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1510",
+      "x": 1510,
+      "y": 728.672648619401,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1540",
+      "x": 1540,
+      "y": 724.8287205418111,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1570",
+      "x": 1570,
+      "y": 720.5817860603402,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1600",
+      "x": 1600,
+      "y": 717.4844968117974,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1630",
+      "x": 1630,
+      "y": 717.054882938953,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1660",
+      "x": 1660,
+      "y": 720.3947517808627,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1840",
+      "x": 1840,
+      "y": 793.7654561571012,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1870",
+      "x": 1870,
+      "y": 802.6105676500193,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1900",
+      "x": 1900,
+      "y": 808.385307511549,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1930",
+      "x": 1930,
+      "y": 811.7697156733487,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t2_1960",
+      "x": 1960,
+      "y": 813.9538600045616,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_70",
+      "x": 70,
+      "y": 355.70622198285656,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_100",
+      "x": 100,
+      "y": 356.828088920337,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_130",
+      "x": 130,
+      "y": 358.5706378225523,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_160",
+      "x": 160,
+      "y": 361.98762936346947,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_190",
+      "x": 190,
+      "y": 367.45630228380793,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_220",
+      "x": 220,
+      "y": 374.49799643391503,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_250",
+      "x": 250,
+      "y": 381.8798527445475,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_280",
+      "x": 280,
+      "y": 387.9679358106562,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_310",
+      "x": 310,
+      "y": 391.2219727829757,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_340",
+      "x": 340,
+      "y": 390.6763775311669,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_370",
+      "x": 370,
+      "y": 386.2557640053093,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_400",
+      "x": 400,
+      "y": 378.8246700417352,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_430",
+      "x": 430,
+      "y": 369.9544640387326,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_460",
+      "x": 460,
+      "y": 361.479107980599,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_490",
+      "x": 490,
+      "y": 354.97759067218226,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_520",
+      "x": 520,
+      "y": 351.3435426978931,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_550",
+      "x": 550,
+      "y": 350.5746472416217,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_580",
+      "x": 580,
+      "y": 351.84480626387426,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_610",
+      "x": 610,
+      "y": 353.8326421360992,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_640",
+      "x": 640,
+      "y": 355.1990708943427,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_670",
+      "x": 670,
+      "y": 355.0599269628496,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_700",
+      "x": 700,
+      "y": 353.301715618924,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_880",
+      "x": 880,
+      "y": 366.49688624877905,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_910",
+      "x": 910,
+      "y": 377.58442172359304,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_940",
+      "x": 940,
+      "y": 388.58939398532095,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_970",
+      "x": 970,
+      "y": 397.71285996280704,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1000",
+      "x": 1000,
+      "y": 403.66601993293096,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1030",
+      "x": 1030,
+      "y": 406.0106648297798,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1060",
+      "x": 1060,
+      "y": 405.23832367419504,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1090",
+      "x": 1090,
+      "y": 402.56607999756517,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1120",
+      "x": 1120,
+      "y": 399.51607794129825,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1150",
+      "x": 1150,
+      "y": 397.4134747883034,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1180",
+      "x": 1180,
+      "y": 396.9626323237801,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1210",
+      "x": 1210,
+      "y": 398.03579629013615,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1240",
+      "x": 1240,
+      "y": 399.7405085231266,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1270",
+      "x": 1270,
+      "y": 400.7430742337796,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1300",
+      "x": 1300,
+      "y": 399.74372402893613,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1330",
+      "x": 1330,
+      "y": 395.9505308396676,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1360",
+      "x": 1360,
+      "y": 389.39905761536926,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1390",
+      "x": 1390,
+      "y": 381.01317319826893,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1420",
+      "x": 1420,
+      "y": 372.3841738033303,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1450",
+      "x": 1450,
+      "y": 365.33445977201416,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1630",
+      "x": 1630,
+      "y": 386.8665288849523,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1660",
+      "x": 1660,
+      "y": 392.5369557384826,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1690",
+      "x": 1690,
+      "y": 396.0828823790104,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1720",
+      "x": 1720,
+      "y": 397.90292447371,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1750",
+      "x": 1750,
+      "y": 399.064083836574,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1780",
+      "x": 1780,
+      "y": 400.8949530916709,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1810",
+      "x": 1810,
+      "y": 404.4935212346898,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1840",
+      "x": 1840,
+      "y": 410.30884550450264,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1870",
+      "x": 1870,
+      "y": 417.9324507075273,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1900",
+      "x": 1900,
+      "y": 426.16877303323025,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1930",
+      "x": 1930,
+      "y": 433.36533410400364,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_t3_1960",
+      "x": 1960,
+      "y": 437.90065762199634,
+      "w": 32,
+      "h": 22,
+      "kind": "cliff_riser"
+    },
+    {
+      "id": "col_rav_946",
+      "x": 946,
+      "y": 1015.7667516252563,
+      "w": 28,
+      "h": 24,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_972",
+      "x": 972,
+      "y": 1025.4492355909683,
+      "w": 28,
+      "h": 40,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_998",
+      "x": 998,
+      "y": 1033.9580123359115,
+      "w": 28,
+      "h": 63,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1024",
+      "x": 1024,
+      "y": 1040.9550757342677,
+      "w": 28,
+      "h": 81,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1050",
+      "x": 1050,
+      "y": 1046.1759532317215,
+      "w": 28,
+      "h": 89,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1076",
+      "x": 1076,
+      "y": 1049.4425704613118,
+      "w": 28,
+      "h": 90,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1232",
+      "x": 1232,
+      "y": 1030.1155544093224,
+      "w": 28,
+      "h": 64,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1258",
+      "x": 1258,
+      "y": 1022.6141861135144,
+      "w": 28,
+      "h": 75,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1284",
+      "x": 1284,
+      "y": 1014.9117205191558,
+      "w": 28,
+      "h": 85,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1310",
+      "x": 1310,
+      "y": 1007.4587074461627,
+      "w": 28,
+      "h": 90,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1336",
+      "x": 1336,
+      "y": 1000.693562711098,
+      "w": 28,
+      "h": 89,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1362",
+      "x": 1362,
+      "y": 995.0212424698523,
+      "w": 28,
+      "h": 82,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1388",
+      "x": 1388,
+      "y": 990.7935451230859,
+      "w": 28,
+      "h": 72,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1414",
+      "x": 1414,
+      "y": 988.2919989497166,
+      "w": 28,
+      "h": 62,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1440",
+      "x": 1440,
+      "y": 987.7141678573615,
+      "w": 28,
+      "h": 57,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1466",
+      "x": 1466,
+      "y": 989.1640413727683,
+      "w": 28,
+      "h": 60,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1492",
+      "x": 1492,
+      "y": 992.6469763274732,
+      "w": 28,
+      "h": 66,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1518",
+      "x": 1518,
+      "y": 998.0694362879291,
+      "w": 28,
+      "h": 61,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1544",
+      "x": 1544,
+      "y": 1005.2435414048784,
+      "w": 28,
+      "h": 51,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_rav_1570",
+      "x": 1570,
+      "y": 1013.8962073657634,
+      "w": 28,
+      "h": 35,
+      "kind": "ravine_chasm"
+    },
+    {
+      "id": "col_r06_60",
+      "x": 60,
+      "y": 200.2998099078505,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_108",
+      "x": 108,
+      "y": 198.79378886739133,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_156",
+      "x": 156,
+      "y": 199.331043543499,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_204",
+      "x": 204,
+      "y": 203.48135155419075,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_252",
+      "x": 252,
+      "y": 207.9215128018117,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_300",
+      "x": 300,
+      "y": 207.4556363460166,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_348",
+      "x": 348,
+      "y": 200.0158261910899,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_396",
+      "x": 396,
+      "y": 188.9558055370795,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_444",
+      "x": 444,
+      "y": 180.44468248287848,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_492",
+      "x": 492,
+      "y": 178.31610212008522,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_540",
+      "x": 540,
+      "y": 181.0899628193454,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_588",
+      "x": 588,
+      "y": 183.85800302565775,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_636",
+      "x": 636,
+      "y": 183.20068012721674,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_684",
+      "x": 684,
+      "y": 180.4991878928521,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_732",
+      "x": 732,
+      "y": 180.5350911961017,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_780",
+      "x": 780,
+      "y": 186.70026205345013,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_828",
+      "x": 828,
+      "y": 197.33371010825306,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_876",
+      "x": 876,
+      "y": 206.67532246198445,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_924",
+      "x": 924,
+      "y": 209.6335534338392,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_972",
+      "x": 972,
+      "y": 206.00756652810384,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1020",
+      "x": 1020,
+      "y": 200.30188542298487,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1068",
+      "x": 1068,
+      "y": 197.3607508662774,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1116",
+      "x": 1116,
+      "y": 197.91866305013536,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1164",
+      "x": 1164,
+      "y": 198.2078265774249,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1212",
+      "x": 1212,
+      "y": 193.94608389534505,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1260",
+      "x": 1260,
+      "y": 184.91612933868487,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1308",
+      "x": 1308,
+      "y": 175.7789632519226,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1356",
+      "x": 1356,
+      "y": 172.27376545760154,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1404",
+      "x": 1404,
+      "y": 176.26946999423498,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1452",
+      "x": 1452,
+      "y": 184.22531481072875,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1500",
+      "x": 1500,
+      "y": 190.46678659333665,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1548",
+      "x": 1548,
+      "y": 192.2248165592707,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1596",
+      "x": 1596,
+      "y": 191.774266510007,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1644",
+      "x": 1644,
+      "y": 193.74150628338984,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1692",
+      "x": 1692,
+      "y": 200.17587980786695,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1740",
+      "x": 1740,
+      "y": 208.0720868737309,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1788",
+      "x": 1788,
+      "y": 211.73724448765876,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1836",
+      "x": 1836,
+      "y": 207.85799871417126,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1884",
+      "x": 1884,
+      "y": 198.57611359436535,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1932",
+      "x": 1932,
+      "y": 189.70558618927143,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_1980",
+      "x": 1980,
+      "y": 185.72319169060555,
+      "w": 52,
+      "h": 26,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_arch_l",
+      "x": 1474,
+      "y": 262,
+      "w": 30,
+      "h": 16,
+      "kind": "r06_boundary"
+    },
+    {
+      "id": "col_r06_arch_r",
+      "x": 1576,
+      "y": 262,
+      "w": 30,
+      "h": 16,
+      "kind": "r06_boundary"
+    }
+  ],
+  "windGrass": [
+    {
+      "x": 491,
+      "y": 257,
+      "row": 2,
+      "phase": 0.66
+    },
+    {
+      "x": 927,
+      "y": 275,
+      "row": 1,
+      "phase": 5.564
+    },
+    {
+      "x": 990,
+      "y": 262,
+      "row": 2,
+      "phase": 6.179
+    },
+    {
+      "x": 1148,
+      "y": 255,
+      "row": 2,
+      "phase": 1.592
+    },
+    {
+      "x": 1281,
+      "y": 265,
+      "row": 1,
+      "phase": 3.115
+    },
+    {
+      "x": 1329,
+      "y": 272,
+      "row": 1,
+      "phase": 3.685
+    },
+    {
+      "x": 1472,
+      "y": 260,
+      "row": 0,
+      "phase": 5.186
+    },
+    {
+      "x": 1498,
+      "y": 257,
+      "row": 0,
+      "phase": 5.454
+    },
+    {
+      "x": 627,
+      "y": 309,
+      "row": 0,
+      "phase": 2.468
+    },
+    {
+      "x": 755,
+      "y": 303,
+      "row": 0,
+      "phase": 3.84
+    },
+    {
+      "x": 862,
+      "y": 297,
+      "row": 1,
+      "phase": 4.981
+    },
+    {
+      "x": 894,
+      "y": 298,
+      "row": 1,
+      "phase": 5.339
+    },
+    {
+      "x": 952,
+      "y": 298,
+      "row": 2,
+      "phase": 5.977
+    },
+    {
+      "x": 1019,
+      "y": 294,
+      "row": 2,
+      "phase": 0.407
+    },
+    {
+      "x": 1203,
+      "y": 298,
+      "row": 2,
+      "phase": 2.455
+    },
+    {
+      "x": 1245,
+      "y": 302,
+      "row": 1,
+      "phase": 2.941
+    },
+    {
+      "x": 1295,
+      "y": 304,
+      "row": 1,
+      "phase": 3.503
+    },
+    {
+      "x": 1370,
+      "y": 308,
+      "row": 0,
+      "phase": 4.352
+    },
+    {
+      "x": 1482,
+      "y": 299,
+      "row": 0,
+      "phase": 5.53
+    },
+    {
+      "x": 1559,
+      "y": 307,
+      "row": 0,
+      "phase": 0.141
+    },
+    {
+      "x": 926,
+      "y": 336,
+      "row": 2,
+      "phase": 5.919
+    },
+    {
+      "x": 996,
+      "y": 328,
+      "row": 2,
+      "phase": 0.358
+    },
+    {
+      "x": 1172,
+      "y": 342,
+      "row": 2,
+      "phase": 2.378
+    },
+    {
+      "x": 1260,
+      "y": 331,
+      "row": 1,
+      "phase": 3.28
+    },
+    {
+      "x": 1337,
+      "y": 326,
+      "row": 0,
+      "phase": 4.097
+    },
+    {
+      "x": 1413,
+      "y": 331,
+      "row": 0,
+      "phase": 4.963
+    },
+    {
+      "x": 1609,
+      "y": 326,
+      "row": 1,
+      "phase": 0.805
+    },
+    {
+      "x": 1650,
+      "y": 345,
+      "row": 2,
+      "phase": 1.37
+    },
+    {
+      "x": 1701,
+      "y": 328,
+      "row": 2,
+      "phase": 1.829
+    },
+    {
+      "x": 1744,
+      "y": 344,
+      "row": 2,
+      "phase": 2.398
+    },
+    {
+      "x": 494,
+      "y": 382,
+      "row": 1,
+      "phase": 1.443
+    },
+    {
+      "x": 537,
+      "y": 378,
+      "row": 0,
+      "phase": 1.892
+    },
+    {
+      "x": 759,
+      "y": 374,
+      "row": 0,
+      "phase": 4.31
+    },
+    {
+      "x": 379,
+      "y": 417,
+      "row": 2,
+      "phase": 0.388
+    },
+    {
+      "x": 551,
+      "y": 400,
+      "row": 0,
+      "phase": 2.178
+    },
+    {
+      "x": 675,
+      "y": 412,
+      "row": 0,
+      "phase": 3.614
+    },
+    {
+      "x": 707,
+      "y": 401,
+      "row": 0,
+      "phase": 3.9
+    },
+    {
+      "x": 857,
+      "y": 414,
+      "row": 2,
+      "phase": 5.628
+    },
+    {
+      "x": 1392,
+      "y": 410,
+      "row": 0,
+      "phase": 5.206
+    },
+    {
+      "x": 1425,
+      "y": 399,
+      "row": 0,
+      "phase": 5.503
+    },
+    {
+      "x": 1502,
+      "y": 404,
+      "row": 0,
+      "phase": 0.096
+    },
+    {
+      "x": 1676,
+      "y": 416,
+      "row": 2,
+      "phase": 2.082
+    },
+    {
+      "x": 1744,
+      "y": 419,
+      "row": 2,
+      "phase": 2.848
+    },
+    {
+      "x": 382,
+      "y": 449,
+      "row": 2,
+      "phase": 0.613
+    },
+    {
+      "x": 467,
+      "y": 448,
+      "row": 0,
+      "phase": 1.542
+    },
+    {
+      "x": 772,
+      "y": 439,
+      "row": 1,
+      "phase": 4.843
+    },
+    {
+      "x": 1191,
+      "y": 434,
+      "row": 1,
+      "phase": 3.139
+    },
+    {
+      "x": 1421,
+      "y": 440,
+      "row": 0,
+      "phase": 5.705
+    },
+    {
+      "x": 1462,
+      "y": 440,
+      "row": 0,
+      "phase": 6.156
+    },
+    {
+      "x": 1544,
+      "y": 452,
+      "row": 1,
+      "phase": 0.846
+    },
+    {
+      "x": 1676,
+      "y": 433,
+      "row": 2,
+      "phase": 2.184
+    },
+    {
+      "x": 1790,
+      "y": 448,
+      "row": 2,
+      "phase": 3.528
+    },
+    {
+      "x": 1861,
+      "y": 445,
+      "row": 2,
+      "phase": 4.291
+    },
+    {
+      "x": 310,
+      "y": 489,
+      "row": 2,
+      "phase": 0.061
+    },
+    {
+      "x": 356,
+      "y": 475,
+      "row": 2,
+      "phase": 0.483
+    },
+    {
+      "x": 449,
+      "y": 482,
+      "row": 0,
+      "phase": 1.548
+    },
+    {
+      "x": 503,
+      "y": 487,
+      "row": 0,
+      "phase": 2.172
+    },
+    {
+      "x": 552,
+      "y": 485,
+      "row": 0,
+      "phase": 2.699
+    },
+    {
+      "x": 632,
+      "y": 476,
+      "row": 0,
+      "phase": 3.525
+    },
+    {
+      "x": 675,
+      "y": 483,
+      "row": 0,
+      "phase": 4.04
+    },
+    {
+      "x": 715,
+      "y": 477,
+      "row": 0,
+      "phase": 4.444
+    },
+    {
+      "x": 936,
+      "y": 489,
+      "row": 2,
+      "phase": 0.664
+    },
+    {
+      "x": 1062,
+      "y": 485,
+      "row": 2,
+      "phase": 2.026
+    },
+    {
+      "x": 1117,
+      "y": 487,
+      "row": 1,
+      "phase": 2.643
+    },
+    {
+      "x": 1161,
+      "y": 479,
+      "row": 1,
+      "phase": 3.079
+    },
+    {
+      "x": 1204,
+      "y": 469,
+      "row": 0,
+      "phase": 3.492
+    },
+    {
+      "x": 1651,
+      "y": 470,
+      "row": 2,
+      "phase": 2.131
+    },
+    {
+      "x": 1744,
+      "y": 484,
+      "row": 2,
+      "phase": 3.238
+    },
+    {
+      "x": 465,
+      "y": 519,
+      "row": 0,
+      "phase": 1.946
+    },
+    {
+      "x": 539,
+      "y": 509,
+      "row": 0,
+      "phase": 2.7
+    },
+    {
+      "x": 578,
+      "y": 524,
+      "row": 0,
+      "phase": 3.219
+    },
+    {
+      "x": 903,
+      "y": 513,
+      "row": 2,
+      "phase": 0.445
+    },
+    {
+      "x": 1025,
+      "y": 506,
+      "row": 2,
+      "phase": 1.745
+    },
+    {
+      "x": 1169,
+      "y": 511,
+      "row": 0,
+      "phase": 3.359
+    },
+    {
+      "x": 1204,
+      "y": 526,
+      "row": 0,
+      "phase": 3.834
+    },
+    {
+      "x": 1253,
+      "y": 518,
+      "row": 0,
+      "phase": 4.325
+    },
+    {
+      "x": 1853,
+      "y": 520,
+      "row": 1,
+      "phase": 4.653
+    },
+    {
+      "x": 1909,
+      "y": 523,
+      "row": 0,
+      "phase": 5.287
+    },
+    {
+      "x": 315,
+      "y": 545,
+      "row": 2,
+      "phase": 0.452
+    },
+    {
+      "x": 363,
+      "y": 553,
+      "row": 1,
+      "phase": 1.028
+    },
+    {
+      "x": 462,
+      "y": 548,
+      "row": 0,
+      "phase": 2.087
+    },
+    {
+      "x": 501,
+      "y": 557,
+      "row": 0,
+      "phase": 2.57
+    },
+    {
+      "x": 533,
+      "y": 554,
+      "row": 0,
+      "phase": 2.904
+    },
+    {
+      "x": 596,
+      "y": 548,
+      "row": 0,
+      "phase": 3.561
+    },
+    {
+      "x": 639,
+      "y": 560,
+      "row": 0,
+      "phase": 4.106
+    },
+    {
+      "x": 678,
+      "y": 557,
+      "row": 1,
+      "phase": 4.517
+    },
+    {
+      "x": 976,
+      "y": 542,
+      "row": 2,
+      "phase": 1.422
+    },
+    {
+      "x": 1123,
+      "y": 560,
+      "row": 1,
+      "phase": 3.147
+    },
+    {
+      "x": 1594,
+      "y": 560,
+      "row": 2,
+      "phase": 2.044
+    },
+    {
+      "x": 1685,
+      "y": 551,
+      "row": 2,
+      "phase": 2.991
+    },
+    {
+      "x": 1718,
+      "y": 557,
+      "row": 2,
+      "phase": 3.39
+    },
+    {
+      "x": 1917,
+      "y": 556,
+      "row": 0,
+      "phase": 5.573
+    },
+    {
+      "x": 707,
+      "y": 585,
+      "row": 1,
+      "phase": 5.004
+    },
+    {
+      "x": 751,
+      "y": 595,
+      "row": 2,
+      "phase": 5.548
+    },
+    {
+      "x": 1124,
+      "y": 589,
+      "row": 0,
+      "phase": 3.332
+    },
+    {
+      "x": 1518,
+      "y": 596,
+      "row": 2,
+      "phase": 1.424
+    },
+    {
+      "x": 1643,
+      "y": 593,
+      "row": 2,
+      "phase": 2.781
+    },
+    {
+      "x": 1719,
+      "y": 582,
+      "row": 2,
+      "phase": 3.551
+    },
+    {
+      "x": 1823,
+      "y": 588,
+      "row": 1,
+      "phase": 4.731
+    },
+    {
+      "x": 1870,
+      "y": 578,
+      "row": 0,
+      "phase": 5.188
+    },
+    {
+      "x": 1906,
+      "y": 585,
+      "row": 0,
+      "phase": 5.626
+    },
+    {
+      "x": 552,
+      "y": 624,
+      "row": 0,
+      "phase": 3.533
+    },
+    {
+      "x": 997,
+      "y": 621,
+      "row": 2,
+      "phase": 2.127
+    },
+    {
+      "x": 1105,
+      "y": 619,
+      "row": 0,
+      "phase": 3.303
+    },
+    {
+      "x": 1162,
+      "y": 625,
+      "row": 0,
+      "phase": 3.966
+    },
+    {
+      "x": 1257,
+      "y": 628,
+      "row": 0,
+      "phase": 5.029
+    },
+    {
+      "x": 1737,
+      "y": 617,
+      "row": 2,
+      "phase": 3.959
+    },
+    {
+      "x": 1851,
+      "y": 628,
+      "row": 0,
+      "phase": 5.279
+    },
+    {
+      "x": 1919,
+      "y": 620,
+      "row": 0,
+      "phase": 5.979
+    },
+    {
+      "x": 403,
+      "y": 663,
+      "row": 0,
+      "phase": 2.128
+    },
+    {
+      "x": 490,
+      "y": 663,
+      "row": 0,
+      "phase": 3.085
+    },
+    {
+      "x": 547,
+      "y": 661,
+      "row": 0,
+      "phase": 3.7
+    },
+    {
+      "x": 594,
+      "y": 665,
+      "row": 0,
+      "phase": 4.241
+    },
+    {
+      "x": 989,
+      "y": 661,
+      "row": 1,
+      "phase": 2.279
+    },
+    {
+      "x": 1023,
+      "y": 651,
+      "row": 1,
+      "phase": 2.593
+    },
+    {
+      "x": 1114,
+      "y": 656,
+      "row": 0,
+      "phase": 3.624
+    },
+    {
+      "x": 1169,
+      "y": 652,
+      "row": 0,
+      "phase": 4.205
+    },
+    {
+      "x": 1215,
+      "y": 663,
+      "row": 0,
+      "phase": 4.777
+    },
+    {
+      "x": 1604,
+      "y": 667,
+      "row": 2,
+      "phase": 2.796
+    },
+    {
+      "x": 1912,
+      "y": 659,
+      "row": 0,
+      "phase": 6.136
+    },
+    {
+      "x": 271,
+      "y": 695,
+      "row": 1,
+      "phase": 0.868
+    },
+    {
+      "x": 377,
+      "y": 692,
+      "row": 0,
+      "phase": 2.016
+    },
+    {
+      "x": 468,
+      "y": 691,
+      "row": 0,
+      "phase": 3.011
+    },
+    {
+      "x": 674,
+      "y": 702,
+      "row": 2,
+      "phase": 5.343
+    },
+    {
+      "x": 1737,
+      "y": 690,
+      "row": 1,
+      "phase": 4.397
+    },
+    {
+      "x": 1902,
+      "y": 699,
+      "row": 0,
+      "phase": 6.266
+    },
+    {
+      "x": 423,
+      "y": 740,
+      "row": 0,
+      "phase": 2.81
+    },
+    {
+      "x": 553,
+      "y": 740,
+      "row": 1,
+      "phase": 4.24
+    },
+    {
+      "x": 711,
+      "y": 736,
+      "row": 2,
+      "phase": 5.954
+    },
+    {
+      "x": 1864,
+      "y": 733,
+      "row": 0,
+      "phase": 6.052
+    },
+    {
+      "x": 277,
+      "y": 770,
+      "row": 0,
+      "phase": 1.384
+    },
+    {
+      "x": 450,
+      "y": 777,
+      "row": 0,
+      "phase": 3.329
+    },
+    {
+      "x": 511,
+      "y": 767,
+      "row": 0,
+      "phase": 3.94
+    },
+    {
+      "x": 598,
+      "y": 773,
+      "row": 2,
+      "phase": 4.933
+    },
+    {
+      "x": 626,
+      "y": 767,
+      "row": 2,
+      "phase": 5.205
+    },
+    {
+      "x": 668,
+      "y": 765,
+      "row": 2,
+      "phase": 5.655
+    },
+    {
+      "x": 894,
+      "y": 768,
+      "row": 2,
+      "phase": 1.876
+    },
+    {
+      "x": 942,
+      "y": 765,
+      "row": 1,
+      "phase": 2.386
+    },
+    {
+      "x": 1166,
+      "y": 765,
+      "row": 0,
+      "phase": 4.85
+    },
+    {
+      "x": 1246,
+      "y": 776,
+      "row": 0,
+      "phase": 5.796
+    },
+    {
+      "x": 1287,
+      "y": 769,
+      "row": 1,
+      "phase": 6.205
+    },
+    {
+      "x": 1381,
+      "y": 766,
+      "row": 2,
+      "phase": 0.937
+    },
+    {
+      "x": 1570,
+      "y": 760,
+      "row": 2,
+      "phase": 2.98
+    },
+    {
+      "x": 1658,
+      "y": 771,
+      "row": 1,
+      "phase": 4.014
+    },
+    {
+      "x": 1917,
+      "y": 765,
+      "row": 0,
+      "phase": 0.544
+    },
+    {
+      "x": 289,
+      "y": 803,
+      "row": 0,
+      "phase": 1.714
+    },
+    {
+      "x": 312,
+      "y": 797,
+      "row": 0,
+      "phase": 1.931
+    },
+    {
+      "x": 419,
+      "y": 804,
+      "row": 0,
+      "phase": 3.15
+    },
+    {
+      "x": 463,
+      "y": 795,
+      "row": 0,
+      "phase": 3.58
+    },
+    {
+      "x": 498,
+      "y": 797,
+      "row": 0,
+      "phase": 3.977
+    },
+    {
+      "x": 600,
+      "y": 799,
+      "row": 2,
+      "phase": 5.111
+    },
+    {
+      "x": 678,
+      "y": 802,
+      "row": 2,
+      "phase": 5.987
+    },
+    {
+      "x": 707,
+      "y": 807,
+      "row": 2,
+      "phase": 0.053
+    },
+    {
+      "x": 856,
+      "y": 795,
+      "row": 2,
+      "phase": 1.62
+    },
+    {
+      "x": 950,
+      "y": 815,
+      "row": 0,
+      "phase": 2.774
+    },
+    {
+      "x": 1114,
+      "y": 800,
+      "row": 0,
+      "phase": 4.488
+    },
+    {
+      "x": 1210,
+      "y": 814,
+      "row": 0,
+      "phase": 5.628
+    },
+    {
+      "x": 1255,
+      "y": 808,
+      "row": 1,
+      "phase": 6.087
+    },
+    {
+      "x": 1305,
+      "y": 802,
+      "row": 1,
+      "phase": 0.317
+    },
+    {
+      "x": 1591,
+      "y": 802,
+      "row": 2,
+      "phase": 3.463
+    },
+    {
+      "x": 1695,
+      "y": 807,
+      "row": 0,
+      "phase": 4.637
+    },
+    {
+      "x": 1730,
+      "y": 808,
+      "row": 0,
+      "phase": 5.028
+    },
+    {
+      "x": 283,
+      "y": 838,
+      "row": 0,
+      "phase": 1.858
+    },
+    {
+      "x": 377,
+      "y": 843,
+      "row": 0,
+      "phase": 2.922
+    },
+    {
+      "x": 467,
+      "y": 831,
+      "row": 0,
+      "phase": 3.84
+    },
+    {
+      "x": 498,
+      "y": 837,
+      "row": 1,
+      "phase": 4.217
+    },
+    {
+      "x": 814,
+      "y": 831,
+      "row": 2,
+      "phase": 1.374
+    },
+    {
+      "x": 862,
+      "y": 843,
+      "row": 1,
+      "phase": 1.974
+    },
+    {
+      "x": 939,
+      "y": 847,
+      "row": 0,
+      "phase": 2.845
+    },
+    {
+      "x": 983,
+      "y": 837,
+      "row": 0,
+      "phase": 3.269
+    },
+    {
+      "x": 1026,
+      "y": 840,
+      "row": 0,
+      "phase": 3.76
+    },
+    {
+      "x": 1064,
+      "y": 830,
+      "row": 0,
+      "phase": 4.118
+    },
+    {
+      "x": 1121,
+      "y": 843,
+      "row": 0,
+      "phase": 4.823
+    },
+    {
+      "x": 1387,
+      "y": 835,
+      "row": 2,
+      "phase": 1.417
+    },
+    {
+      "x": 1422,
+      "y": 831,
+      "row": 2,
+      "phase": 1.778
+    },
+    {
+      "x": 1515,
+      "y": 839,
+      "row": 2,
+      "phase": 2.849
+    },
+    {
+      "x": 1635,
+      "y": 831,
+      "row": 1,
+      "phase": 4.121
+    },
+    {
+      "x": 1831,
+      "y": 845,
+      "row": 0,
+      "phase": 0.078
+    },
+    {
+      "x": 1869,
+      "y": 840,
+      "row": 0,
+      "phase": 0.466
+    },
+    {
+      "x": 337,
+      "y": 875,
+      "row": 0,
+      "phase": 2.674
+    },
+    {
+      "x": 357,
+      "y": 884,
+      "row": 0,
+      "phase": 2.948
+    },
+    {
+      "x": 542,
+      "y": 879,
+      "row": 2,
+      "phase": 4.953
+    },
+    {
+      "x": 810,
+      "y": 886,
+      "row": 2,
+      "phase": 1.66
+    },
+    {
+      "x": 909,
+      "y": 886,
+      "row": 0,
+      "phase": 2.749
+    },
+    {
+      "x": 951,
+      "y": 882,
+      "row": 0,
+      "phase": 3.187
+    },
+    {
+      "x": 1038,
+      "y": 867,
+      "row": 0,
+      "phase": 4.054
+    },
+    {
+      "x": 1122,
+      "y": 867,
+      "row": 0,
+      "phase": 4.978
+    },
+    {
+      "x": 1163,
+      "y": 875,
+      "row": 0,
+      "phase": 5.477
+    },
+    {
+      "x": 1195,
+      "y": 876,
+      "row": 1,
+      "phase": 5.835
+    },
+    {
+      "x": 1259,
+      "y": 867,
+      "row": 1,
+      "phase": 0.201
+    },
+    {
+      "x": 1387,
+      "y": 872,
+      "row": 2,
+      "phase": 1.639
+    },
+    {
+      "x": 1435,
+      "y": 879,
+      "row": 2,
+      "phase": 2.209
+    },
+    {
+      "x": 1457,
+      "y": 881,
+      "row": 2,
+      "phase": 2.463
+    },
+    {
+      "x": 1570,
+      "y": 867,
+      "row": 2,
+      "phase": 3.622
+    },
+    {
+      "x": 1605,
+      "y": 866,
+      "row": 1,
+      "phase": 4.001
+    },
+    {
+      "x": 1633,
+      "y": 867,
+      "row": 1,
+      "phase": 4.315
+    },
+    {
+      "x": 1731,
+      "y": 869,
+      "row": 0,
+      "phase": 5.405
+    },
+    {
+      "x": 1768,
+      "y": 867,
+      "row": 0,
+      "phase": 5.8
+    },
+    {
+      "x": 1817,
+      "y": 874,
+      "row": 0,
+      "phase": 0.098
+    },
+    {
+      "x": 1850,
+      "y": 873,
+      "row": 0,
+      "phase": 0.455
+    },
+    {
+      "x": 935,
+      "y": 906,
+      "row": 0,
+      "phase": 3.155
+    },
+    {
+      "x": 991,
+      "y": 908,
+      "row": 0,
+      "phase": 3.783
+    },
+    {
+      "x": 1038,
+      "y": 918,
+      "row": 0,
+      "phase": 4.36
+    },
+    {
+      "x": 1104,
+      "y": 911,
+      "row": 0,
+      "phase": 5.044
+    },
+    {
+      "x": 1173,
+      "y": 902,
+      "row": 1,
+      "phase": 5.749
+    },
+    {
+      "x": 1202,
+      "y": 913,
+      "row": 1,
+      "phase": 6.134
+    },
+    {
+      "x": 1234,
+      "y": 912,
+      "row": 1,
+      "phase": 0.196
+    },
+    {
+      "x": 1344,
+      "y": 915,
+      "row": 2,
+      "phase": 1.424
+    },
+    {
+      "x": 1556,
+      "y": 912,
+      "row": 1,
+      "phase": 3.738
+    },
+    {
+      "x": 1609,
+      "y": 919,
+      "row": 1,
+      "phase": 4.363
+    },
+    {
+      "x": 1639,
+      "y": 909,
+      "row": 0,
+      "phase": 4.633
+    },
+    {
+      "x": 1735,
+      "y": 906,
+      "row": 0,
+      "phase": 5.671
+    },
+    {
+      "x": 1766,
+      "y": 912,
+      "row": 0,
+      "phase": 6.048
+    },
+    {
+      "x": 1867,
+      "y": 905,
+      "row": 0,
+      "phase": 0.834
+    },
+    {
+      "x": 277,
+      "y": 959,
+      "row": 0,
+      "phase": 2.518
+    },
+    {
+      "x": 374,
+      "y": 953,
+      "row": 0,
+      "phase": 3.549
+    },
+    {
+      "x": 719,
+      "y": 954,
+      "row": 2,
+      "phase": 1.067
+    },
+    {
+      "x": 898,
+      "y": 953,
+      "row": 0,
+      "phase": 3.03
+    },
+    {
+      "x": 933,
+      "y": 945,
+      "row": 0,
+      "phase": 3.367
+    },
+    {
+      "x": 1148,
+      "y": 954,
+      "row": 1,
+      "phase": 5.786
+    },
+    {
+      "x": 1211,
+      "y": 954,
+      "row": 2,
+      "phase": 0.195
+    },
+    {
+      "x": 1658,
+      "y": 947,
+      "row": 0,
+      "phase": 5.07
+    },
+    {
+      "x": 1693,
+      "y": 953,
+      "row": 0,
+      "phase": 5.491
+    },
+    {
+      "x": 1829,
+      "y": 956,
+      "row": 0,
+      "phase": 0.722
+    },
+    {
+      "x": 1858,
+      "y": 941,
+      "row": 0,
+      "phase": 0.951
+    },
+    {
+      "x": 1900,
+      "y": 943,
+      "row": 1,
+      "phase": 1.425
+    },
+    {
+      "x": 420,
+      "y": 991,
+      "row": 1,
+      "phase": 4.283
+    },
+    {
+      "x": 850,
+      "y": 988,
+      "row": 0,
+      "phase": 2.712
+    },
+    {
+      "x": 909,
+      "y": 989,
+      "row": 0,
+      "phase": 3.367
+    },
+    {
+      "x": 945,
+      "y": 995,
+      "row": 0,
+      "phase": 3.799
+    },
+    {
+      "x": 1031,
+      "y": 987,
+      "row": 0,
+      "phase": 4.697
+    },
+    {
+      "x": 1071,
+      "y": 984,
+      "row": 0,
+      "phase": 5.119
+    },
+    {
+      "x": 1641,
+      "y": 986,
+      "row": 0,
+      "phase": 5.117
+    },
+    {
+      "x": 1766,
+      "y": 982,
+      "row": 0,
+      "phase": 0.185
+    },
+    {
+      "x": 1917,
+      "y": 973,
+      "row": 1,
+      "phase": 1.792
+    },
+    {
+      "x": 366,
+      "y": 1011,
+      "row": 1,
+      "phase": 3.809
+    },
+    {
+      "x": 442,
+      "y": 1031,
+      "row": 2,
+      "phase": 4.765
+    },
+    {
+      "x": 541,
+      "y": 1018,
+      "row": 2,
+      "phase": 5.776
+    },
+    {
+      "x": 800,
+      "y": 1015,
+      "row": 1,
+      "phase": 2.324
+    },
+    {
+      "x": 853,
+      "y": 1025,
+      "row": 0,
+      "phase": 2.967
+    },
+    {
+      "x": 1682,
+      "y": 1011,
+      "row": 0,
+      "phase": 5.718
+    },
+    {
+      "x": 1732,
+      "y": 1011,
+      "row": 0,
+      "phase": 6.268
+    },
+    {
+      "x": 1777,
+      "y": 1015,
+      "row": 0,
+      "phase": 0.504
+    },
+    {
+      "x": 1921,
+      "y": 1020,
+      "row": 2,
+      "phase": 2.118
+    },
+    {
+      "x": 461,
+      "y": 1054,
+      "row": 2,
+      "phase": 5.112
+    },
+    {
+      "x": 513,
+      "y": 1060,
+      "row": 2,
+      "phase": 5.72
+    },
+    {
+      "x": 576,
+      "y": 1062,
+      "row": 2,
+      "phase": 0.142
+    },
+    {
+      "x": 725,
+      "y": 1061,
+      "row": 1,
+      "phase": 1.775
+    },
+    {
+      "x": 896,
+      "y": 1054,
+      "row": 0,
+      "phase": 3.614
+    },
+    {
+      "x": 953,
+      "y": 1062,
+      "row": 0,
+      "phase": 4.289
+    },
+    {
+      "x": 1347,
+      "y": 1048,
+      "row": 2,
+      "phase": 2.255
+    },
+    {
+      "x": 1371,
+      "y": 1051,
+      "row": 2,
+      "phase": 2.537
+    },
+    {
+      "x": 1544,
+      "y": 1051,
+      "row": 0,
+      "phase": 4.44
+    },
+    {
+      "x": 1641,
+      "y": 1056,
+      "row": 0,
+      "phase": 5.537
+    },
+    {
+      "x": 1698,
+      "y": 1047,
+      "row": 0,
+      "phase": 6.11
+    },
+    {
+      "x": 1731,
+      "y": 1045,
+      "row": 0,
+      "phase": 0.178
+    },
+    {
+      "x": 1777,
+      "y": 1062,
+      "row": 0,
+      "phase": 0.786
+    },
+    {
+      "x": 417,
+      "y": 1092,
+      "row": 2,
+      "phase": 4.856
+    },
+    {
+      "x": 493,
+      "y": 1101,
+      "row": 2,
+      "phase": 5.746
+    },
+    {
+      "x": 622,
+      "y": 1098,
+      "row": 2,
+      "phase": 0.864
+    },
+    {
+      "x": 684,
+      "y": 1088,
+      "row": 1,
+      "phase": 1.486
+    },
+    {
+      "x": 727,
+      "y": 1084,
+      "row": 1,
+      "phase": 1.935
+    },
+    {
+      "x": 761,
+      "y": 1099,
+      "row": 0,
+      "phase": 2.399
+    },
+    {
+      "x": 1478,
+      "y": 1083,
+      "row": 1,
+      "phase": 3.906
+    },
+    {
+      "x": 1507,
+      "y": 1102,
+      "row": 0,
+      "phase": 4.339
+    },
+    {
+      "x": 1638,
+      "y": 1095,
+      "row": 0,
+      "phase": 5.738
+    },
+    {
+      "x": 1724,
+      "y": 1082,
+      "row": 0,
+      "phase": 0.323
+    },
+    {
+      "x": 1830,
+      "y": 1093,
+      "row": 1,
+      "phase": 1.555
+    },
+    {
+      "x": 1899,
+      "y": 1095,
+      "row": 2,
+      "phase": 2.326
+    },
+    {
+      "x": 734,
+      "y": 1124,
+      "row": 0,
+      "phase": 2.252
+    },
+    {
+      "x": 767,
+      "y": 1137,
+      "row": 0,
+      "phase": 2.693
+    },
+    {
+      "x": 797,
+      "y": 1133,
+      "row": 0,
+      "phase": 2.999
+    },
+    {
+      "x": 893,
+      "y": 1129,
+      "row": 0,
+      "phase": 4.031
+    },
+    {
+      "x": 937,
+      "y": 1128,
+      "row": 0,
+      "phase": 4.509
+    },
+    {
+      "x": 1021,
+      "y": 1123,
+      "row": 1,
+      "phase": 5.403
+    },
+    {
+      "x": 1412,
+      "y": 1119,
+      "row": 1,
+      "phase": 3.396
+    },
+    {
+      "x": 1600,
+      "y": 1136,
+      "row": 0,
+      "phase": 5.566
+    },
+    {
+      "x": 1729,
+      "y": 1137,
+      "row": 0,
+      "phase": 0.708
+    },
+    {
+      "x": 1778,
+      "y": 1138,
+      "row": 1,
+      "phase": 1.253
+    },
+    {
+      "x": 1899,
+      "y": 1125,
+      "row": 2,
+      "phase": 2.506
+    },
+    {
+      "x": 426,
+      "y": 1168,
+      "row": 2,
+      "phase": 5.411
+    },
+    {
+      "x": 622,
+      "y": 1154,
+      "row": 2,
+      "phase": 1.2
+    },
+    {
+      "x": 907,
+      "y": 1155,
+      "row": 0,
+      "phase": 4.341
+    },
+    {
+      "x": 929,
+      "y": 1155,
+      "row": 0,
+      "phase": 4.583
+    },
+    {
+      "x": 1058,
+      "y": 1153,
+      "row": 1,
+      "phase": 5.99
+    },
+    {
+      "x": 1335,
+      "y": 1164,
+      "row": 2,
+      "phase": 2.819
+    },
+    {
+      "x": 1428,
+      "y": 1175,
+      "row": 1,
+      "phase": 3.908
+    },
+    {
+      "x": 1477,
+      "y": 1162,
+      "row": 0,
+      "phase": 4.369
+    },
+    {
+      "x": 1646,
+      "y": 1175,
+      "row": 0,
+      "phase": 0.023
+    },
+    {
+      "x": 1781,
+      "y": 1167,
+      "row": 1,
+      "phase": 1.46
+    }
+  ]
+}

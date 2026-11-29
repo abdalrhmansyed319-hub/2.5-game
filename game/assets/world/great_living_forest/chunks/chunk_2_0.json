@@ -1,0 +1,224 @@
+{
+  "version": "v16.1",
+  "cx": 2,
+  "cy": 0,
+  "worldOrigin": [
+    1024,
+    0
+  ],
+  "chunkPx": 512,
+  "subregion": "S01_NORTHERN_GATEWAY",
+  "featheredGateway": true,
+  "floorTexture": "res://assets/world/great_living_forest/chunks/chunk_2_0.png",
+  "props": [
+    {
+      "id": "gw_fluted_e",
+      "sprite": "glf_fluted_reedwood_leaning_216x264.png",
+      "source": "v161",
+      "x": 1352,
+      "y": 186,
+      "layer": "ysort",
+      "flipH": true,
+      "scale": 1,
+      "collider": {
+        "ox": 0,
+        "oy": -22,
+        "rx": 38,
+        "ry": 20
+      },
+      "shadow": {
+        "ox": 8,
+        "oy": -6,
+        "rx": 80,
+        "ry": 36,
+        "strength": 0.4
+      }
+    },
+    {
+      "id": "sundrop_bulb_15",
+      "sprite": "glf_sundrop_bulb_cluster_40x40_4x1.png",
+      "source": "v161",
+      "x": 1198,
+      "y": 92,
+      "layer": "ysort",
+      "swayGroup": "meadow_flora",
+      "animFrames": 4,
+      "animFps": 2.6,
+      "flipH": true
+    },
+    {
+      "id": "undergrowth_1",
+      "sprite": "fern_cluster_flip.png",
+      "source": "v80",
+      "x": 1214,
+      "y": 144,
+      "layer": "ysort",
+      "swayGroup": "ferns",
+      "flipH": false
+    },
+    {
+      "id": "undergrowth_2",
+      "sprite": "fern_cluster.png",
+      "source": "v80",
+      "x": 1272,
+      "y": 266,
+      "layer": "ysort",
+      "swayGroup": "ferns",
+      "flipH": false
+    },
+    {
+      "id": "undergrowth_3",
+      "sprite": "bush_mid.png",
+      "source": "v80",
+      "x": 1468,
+      "y": 254,
+      "layer": "ysort",
+      "swayGroup": "ferns",
+      "flipH": true
+    },
+    {
+      "id": "glf_mossy_boulder_1",
+      "sprite": "mossy_boulder_small.png",
+      "source": "v80",
+      "x": 1274,
+      "y": 62,
+      "layer": "ysort",
+      "flipH": true,
+      "collider": {
+        "ox": 0,
+        "oy": -14,
+        "rx": 22,
+        "ry": 12
+      },
+      "shadow": {
+        "ox": 4,
+        "oy": -4,
+        "rx": 28,
+        "ry": 14,
+        "strength": 0.34
+      }
+    }
+  ],
+  "tufts": [
+    {
+      "x": 1468,
+      "y": 65,
+      "species": 1
+    },
+    {
+      "x": 1443,
+      "y": 79,
+      "species": 1
+    },
+    {
+      "x": 1273,
+      "y": 166,
+      "species": 1
+    },
+    {
+      "x": 1252,
+      "y": 103,
+      "species": 0
+    },
+    {
+      "x": 1253,
+      "y": 153,
+      "species": 1
+    },
+    {
+      "x": 1437,
+      "y": 95,
+      "species": 5
+    },
+    {
+      "x": 1373,
+      "y": 125,
+      "species": 5
+    },
+    {
+      "x": 1207,
+      "y": 116,
+      "species": 2
+    },
+    {
+      "x": 1380,
+      "y": 200,
+      "species": 5
+    },
+    {
+      "x": 1466,
+      "y": 125,
+      "species": 1
+    },
+    {
+      "x": 1141,
+      "y": 89,
+      "species": 0
+    },
+    {
+      "x": 1300,
+      "y": 141,
+      "species": 4
+    },
+    {
+      "x": 1323,
+      "y": 75,
+      "species": 2
+    },
+    {
+      "x": 1507,
+      "y": 134,
+      "species": 5
+    },
+    {
+      "x": 1452,
+      "y": 47,
+      "species": 4
+    },
+    {
+      "x": 1222,
+      "y": 28,
+      "species": 4
+    },
+    {
+      "x": 1308,
+      "y": 122,
+      "species": 1
+    },
+    {
+      "x": 1438,
+      "y": 141,
+      "species": 1
+    },
+    {
+      "x": 1194,
+      "y": 167,
+      "species": 2
+    },
+    {
+      "x": 1161,
+      "y": 82,
+      "species": 1
+    },
+    {
+      "x": 1128,
+      "y": 64,
+      "species": 5
+    },
+    {
+      "x": 1423,
+      "y": 85,
+      "species": 0
+    },
+    {
+      "x": 1439,
+      "y": 86,
+      "species": 1
+    },
+    {
+      "x": 1511,
+      "y": 184,
+      "species": 1
+    }
+  ]
+}

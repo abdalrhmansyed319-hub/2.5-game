@@ -1,0 +1,535 @@
+{
+  "version": "v16.1",
+  "cx": 1,
+  "cy": -2,
+  "worldOrigin": [
+    512,
+    -1024
+  ],
+  "chunkPx": 512,
+  "subregion": "S02_CHIME_MEADOWS",
+  "featheredGateway": false,
+  "floorTexture": "res://assets/world/great_living_forest/chunks/chunk_1_-2.png",
+  "props": [
+    {
+      "id": "amphi_sentinel_nw",
+      "sprite": "glf_fluted_reedwood_sentinel_184x280.png",
+      "source": "v161",
+      "x": 964,
+      "y": -756,
+      "layer": "ysort",
+      "flipH": false,
+      "collider": {
+        "ox": 0,
+        "oy": -24,
+        "rx": 42,
+        "ry": 22
+      },
+      "shadow": {
+        "ox": 10,
+        "oy": -8,
+        "rx": 88,
+        "ry": 42,
+        "strength": 0.42
+      }
+    },
+    {
+      "id": "s02_tree_glade_w",
+      "sprite": "glf_fluted_reedwood_leaning_216x264.png",
+      "source": "v161",
+      "x": 558,
+      "y": -764,
+      "layer": "ysort",
+      "flipH": false,
+      "scale": 1,
+      "collider": {
+        "ox": 0,
+        "oy": -22,
+        "rx": 38,
+        "ry": 20
+      },
+      "shadow": {
+        "ox": 8,
+        "oy": -6,
+        "rx": 80,
+        "ry": 36,
+        "strength": 0.4
+      }
+    },
+    {
+      "id": "s02_tree_mid_n",
+      "sprite": "full_tree_redwood.png",
+      "source": "v80",
+      "x": 964,
+      "y": -1012,
+      "layer": "ysort",
+      "flipH": true,
+      "scale": 0.96,
+      "collider": {
+        "ox": 0,
+        "oy": -22,
+        "rx": 36,
+        "ry": 19
+      },
+      "shadow": {
+        "ox": 8,
+        "oy": -6,
+        "rx": 77,
+        "ry": 35,
+        "strength": 0.4
+      }
+    },
+    {
+      "id": "sundrop_bulb_4",
+      "sprite": "glf_sundrop_bulb_cluster_40x40_4x1.png",
+      "source": "v161",
+      "x": 762,
+      "y": -748,
+      "layer": "ysort",
+      "swayGroup": "meadow_flora",
+      "animFrames": 4,
+      "animFps": 3,
+      "flipH": false
+    },
+    {
+      "id": "sundrop_bulb_5",
+      "sprite": "glf_sundrop_bulb_cluster_40x40_4x1.png",
+      "source": "v161",
+      "x": 824,
+      "y": -796,
+      "layer": "ysort",
+      "swayGroup": "meadow_flora",
+      "animFrames": 4,
+      "animFps": 3.4000000000000004,
+      "flipH": true
+    },
+    {
+      "id": "sundrop_bulb_6",
+      "sprite": "glf_sundrop_bulb_cluster_40x40_4x1.png",
+      "source": "v161",
+      "x": 716,
+      "y": -836,
+      "layer": "ysort",
+      "swayGroup": "meadow_flora",
+      "animFrames": 4,
+      "animFps": 2.6,
+      "flipH": false
+    },
+    {
+      "id": "sundrop_bulb_7",
+      "sprite": "glf_sundrop_bulb_cluster_40x40_4x1.png",
+      "source": "v161",
+      "x": 858,
+      "y": -720,
+      "layer": "ysort",
+      "swayGroup": "meadow_flora",
+      "animFrames": 4,
+      "animFps": 3,
+      "flipH": true
+    },
+    {
+      "id": "sundrop_bulb_18",
+      "sprite": "glf_sundrop_bulb_cluster_40x40_4x1.png",
+      "source": "v161",
+      "x": 648,
+      "y": -564,
+      "layer": "ysort",
+      "swayGroup": "meadow_flora",
+      "animFrames": 4,
+      "animFps": 2.6,
+      "flipH": false
+    },
+    {
+      "id": "undergrowth_10",
+      "sprite": "glf_cordage_frond_lush_56x48.png",
+      "source": "v161",
+      "x": 836,
+      "y": -938,
+      "layer": "ysort",
+      "swayGroup": "ferns",
+      "flipH": false
+    }
+  ],
+  "tufts": [
+    {
+      "x": 671,
+      "y": -672,
+      "species": 4
+    },
+    {
+      "x": 609,
+      "y": -648,
+      "species": 0
+    },
+    {
+      "x": 968,
+      "y": -855,
+      "species": 2
+    },
+    {
+      "x": 916,
+      "y": -597,
+      "species": 2
+    },
+    {
+      "x": 589,
+      "y": -646,
+      "species": 5
+    },
+    {
+      "x": 789,
+      "y": -710,
+      "species": 2
+    },
+    {
+      "x": 716,
+      "y": -624,
+      "species": 5
+    },
+    {
+      "x": 886,
+      "y": -536,
+      "species": 1
+    },
+    {
+      "x": 857,
+      "y": -777,
+      "species": 5
+    },
+    {
+      "x": 905,
+      "y": -898,
+      "species": 0
+    },
+    {
+      "x": 946,
+      "y": -553,
+      "species": 1
+    },
+    {
+      "x": 695,
+      "y": -671,
+      "species": 1
+    },
+    {
+      "x": 599,
+      "y": -998,
+      "species": 1
+    },
+    {
+      "x": 833,
+      "y": -661,
+      "species": 1
+    },
+    {
+      "x": 873,
+      "y": -956,
+      "species": 4
+    },
+    {
+      "x": 584,
+      "y": -649,
+      "species": 5
+    },
+    {
+      "x": 976,
+      "y": -737,
+      "species": 1
+    },
+    {
+      "x": 834,
+      "y": -660,
+      "species": 0
+    },
+    {
+      "x": 829,
+      "y": -617,
+      "species": 0
+    },
+    {
+      "x": 584,
+      "y": -605,
+      "species": 4
+    },
+    {
+      "x": 643,
+      "y": -632,
+      "species": 2
+    },
+    {
+      "x": 704,
+      "y": -767,
+      "species": 0
+    },
+    {
+      "x": 972,
+      "y": -850,
+      "species": 4
+    },
+    {
+      "x": 984,
+      "y": -986,
+      "species": 2
+    },
+    {
+      "x": 612,
+      "y": -850,
+      "species": 4
+    },
+    {
+      "x": 898,
+      "y": -644,
+      "species": 0
+    },
+    {
+      "x": 534,
+      "y": -964,
+      "species": 1
+    },
+    {
+      "x": 882,
+      "y": -608,
+      "species": 0
+    },
+    {
+      "x": 545,
+      "y": -849,
+      "species": 1
+    },
+    {
+      "x": 987,
+      "y": -733,
+      "species": 0
+    },
+    {
+      "x": 638,
+      "y": -595,
+      "species": 2
+    },
+    {
+      "x": 656,
+      "y": -615,
+      "species": 4
+    },
+    {
+      "x": 804,
+      "y": -552,
+      "species": 2
+    },
+    {
+      "x": 978,
+      "y": -718,
+      "species": 0
+    },
+    {
+      "x": 634,
+      "y": -906,
+      "species": 2
+    },
+    {
+      "x": 828,
+      "y": -627,
+      "species": 1
+    },
+    {
+      "x": 862,
+      "y": -553,
+      "species": 1
+    },
+    {
+      "x": 830,
+      "y": -542,
+      "species": 2
+    },
+    {
+      "x": 533,
+      "y": -605,
+      "species": 5
+    },
+    {
+      "x": 653,
+      "y": -673,
+      "species": 0
+    },
+    {
+      "x": 635,
+      "y": -786,
+      "species": 1
+    },
+    {
+      "x": 843,
+      "y": -1003,
+      "species": 0
+    },
+    {
+      "x": 677,
+      "y": -917,
+      "species": 5
+    },
+    {
+      "x": 861,
+      "y": -933,
+      "species": 0
+    },
+    {
+      "x": 608,
+      "y": -907,
+      "species": 2
+    },
+    {
+      "x": 950,
+      "y": -945,
+      "species": 0
+    },
+    {
+      "x": 893,
+      "y": -737,
+      "species": 2
+    },
+    {
+      "x": 946,
+      "y": -783,
+      "species": 5
+    },
+    {
+      "x": 552,
+      "y": -969,
+      "species": 5
+    },
+    {
+      "x": 675,
+      "y": -778,
+      "species": 2
+    },
+    {
+      "x": 602,
+      "y": -862,
+      "species": 1
+    },
+    {
+      "x": 722,
+      "y": -862,
+      "species": 0
+    },
+    {
+      "x": 844,
+      "y": -619,
+      "species": 2
+    },
+    {
+      "x": 872,
+      "y": -578,
+      "species": 5
+    },
+    {
+      "x": 646,
+      "y": -813,
+      "species": 2
+    },
+    {
+      "x": 822,
+      "y": -875,
+      "species": 5
+    },
+    {
+      "x": 710,
+      "y": -567,
+      "species": 1
+    },
+    {
+      "x": 849,
+      "y": -987,
+      "species": 1
+    },
+    {
+      "x": 882,
+      "y": -567,
+      "species": 0
+    },
+    {
+      "x": 815,
+      "y": -865,
+      "species": 1
+    },
+    {
+      "x": 676,
+      "y": -747,
+      "species": 2
+    },
+    {
+      "x": 855,
+      "y": -574,
+      "species": 2
+    },
+    {
+      "x": 558,
+      "y": -861,
+      "species": 0
+    },
+    {
+      "x": 715,
+      "y": -973,
+      "species": 1
+    },
+    {
+      "x": 720,
+      "y": -603,
+      "species": 1
+    },
+    {
+      "x": 565,
+      "y": -765,
+      "species": 0
+    },
+    {
+      "x": 953,
+      "y": -530,
+      "species": 4
+    },
+    {
+      "x": 948,
+      "y": -588,
+      "species": 0
+    },
+    {
+      "x": 562,
+      "y": -824,
+      "species": 4
+    },
+    {
+      "x": 957,
+      "y": -572,
+      "species": 1
+    },
+    {
+      "x": 913,
+      "y": -567,
+      "species": 1
+    },
+    {
+      "x": 980,
+      "y": -577,
+      "species": 1
+    },
+    {
+      "x": 574,
+      "y": -713,
+      "species": 0
+    },
+    {
+      "x": 637,
+      "y": -811,
+      "species": 5
+    },
+    {
+      "x": 800,
+      "y": -636,
+      "species": 0
+    },
+    {
+      "x": 981,
+      "y": -888,
+      "species": 0
+    }
+  ]
+}

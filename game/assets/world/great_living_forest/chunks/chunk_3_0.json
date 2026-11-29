@@ -1,0 +1,95 @@
+{
+  "version": "v16.1",
+  "cx": 3,
+  "cy": 0,
+  "worldOrigin": [
+    1536,
+    0
+  ],
+  "chunkPx": 512,
+  "subregion": "S01_NORTHERN_GATEWAY",
+  "featheredGateway": true,
+  "floorTexture": "res://assets/world/great_living_forest/chunks/chunk_3_0.png",
+  "props": [
+    {
+      "id": "gw_sentinel_far_e",
+      "sprite": "glf_fluted_reedwood_sentinel_184x280.png",
+      "source": "v161",
+      "x": 1624,
+      "y": 152,
+      "layer": "ysort",
+      "flipH": false,
+      "scale": 1,
+      "collider": {
+        "ox": 0,
+        "oy": -22,
+        "rx": 38,
+        "ry": 20
+      },
+      "shadow": {
+        "ox": 8,
+        "oy": -6,
+        "rx": 80,
+        "ry": 36,
+        "strength": 0.4
+      }
+    }
+  ],
+  "tufts": [
+    {
+      "x": 1715,
+      "y": 147,
+      "species": 4
+    },
+    {
+      "x": 1774,
+      "y": 108,
+      "species": 2
+    },
+    {
+      "x": 1611,
+      "y": 28,
+      "species": 2
+    },
+    {
+      "x": 1700,
+      "y": 61,
+      "species": 2
+    },
+    {
+      "x": 1747,
+      "y": 75,
+      "species": 0
+    },
+    {
+      "x": 1783,
+      "y": 159,
+      "species": 1
+    },
+    {
+      "x": 1740,
+      "y": 135,
+      "species": 2
+    },
+    {
+      "x": 1725,
+      "y": 117,
+      "species": 0
+    },
+    {
+      "x": 1731,
+      "y": 44,
+      "species": 4
+    },
+    {
+      "x": 1716,
+      "y": 133,
+      "species": 0
+    },
+    {
+      "x": 1755,
+      "y": 106,
+      "species": 5
+    }
+  ]
+}
