@@ -1,5 +1,7 @@
 # VERDANT SIGNAL V14.1 — Planetary Geographic & Canon Consistency Report
 
+> **Canon Lock Status (`2026-11-25`):** **V14.1 OFFICIALLY ACCEPTED & CANON LOCKED.** All four flagged consistency items (**D1** `R12–R14` ratified frontiers, **D2** `28.6% Land / 71.4% Ocean` + `23.3M km²` surveyed core macro-biomes, **D3** Dual-Regime Meteorology, **D4** Ending C locked to `L15 / R10` + `tr_23` locked to `sea_crossing`) are now formally ratified in **`12_V14_1_OFFICIAL_CANON_LOCK_AND_ERRATA.md`** and `oura_iv_world_atlas_data_v14_1_canon_lock.json`. Historical V14.0 files remain 100% immutable.
+>
 > **Audit Standard:** Every physical constant, coordinate, elevation profile, watershed course, climatic circulation vector, landmark ownership, and narrative convergence point was verified programmatically and visually across `docs/concept/` (`05`, `06`, `12`, `biomes.json`, `fauna.json`, `progression.json`), `tools/verdant-pixel-forge/src/v140_world_atlas/ouraPlanetaryAtlasData.ts`, `planetaryReliefField.ts`, `docs/world-atlas-v140/00..07*.md`, and all 9 original V14.0 + 9 refined V14.1 visual plates.
 > **Canon Preservation Policy:** Zero established canon or V14.0 original files were silently mutated. Every contradiction found is documented honestly below, resolved visually where canon is unambiguous (e.g., restoring Ending C on Plate 05 V14.1 & fixing hydrological carving in V14.1 relief), and explicitly flagged for user sign-off where canon-level decisions are required.
 

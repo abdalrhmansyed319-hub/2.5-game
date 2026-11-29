@@ -1,5 +1,7 @@
 # VERDANT SIGNAL V14.1 — Artistic & Cartographic Refinement Log
 
+> **Canon Lock Status (`2026-11-25`):** **V14.1 OFFICIALLY ACCEPTED & CANON LOCKED.** All 9 V14.1 plates (`maps_v14_1/`), the overview contact sheet, and `oura_iv_world_atlas_data_v14_1_canon_lock.json` have been synchronized with ratified Decisions **D1–D4** (`12_V14_1_OFFICIAL_CANON_LOCK_AND_ERRATA.md`), including `tr_23` rendered as `sea_crossing` on Plate `03`, `28.6% Land / 71.4% Ocean` + `23.3M km²` core telemetry on Plate `01`, and `HORIZON` / `RATIFIED FRONTIER` designations on `R12–R14`. Historical V14.0 files remain 100% immutable.
+>
 > **Refinement Discipline:** Every single modification executed in V14.1 is strictly traced to a real visual, geographic, hydrological, or canon defect identified during our full-resolution independent audit (`08_V14_1_INDEPENDENT_ATLAS_AUDIT.md` & `09_V14_1_GEOGRAPHIC_CONSISTENCY_REPORT.md`). Zero original V14.0 plates, V14.0 docs, V14.0 code modules, or `game/` production assets were touched; all V14.1 tooling lives cleanly in `tools/verdant-pixel-forge/src/v141_atlas_audit/`.
 
 ---

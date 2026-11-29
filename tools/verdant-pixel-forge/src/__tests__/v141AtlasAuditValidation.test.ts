@@ -8,6 +8,13 @@ import {
   sampleElevationV141,
   samplePlanetaryTerrainV141,
 } from '../v141_atlas_audit/v141GeographicRefinements.js';
+import {
+  CANON_LOCK_METADATA_V141,
+  NARRATIVE_ENDINGS_V141,
+  PLANET_METADATA_V141,
+  REGIONS_V141,
+  TRAVERSAL_EDGES_V141,
+} from '../v141_atlas_audit/v141CanonicalAtlasData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -184,10 +191,125 @@ describe('VERDANT SIGNAL V14.1 — Atlas Visual & Geographic Excellence Audit Va
       'utf-8'
     );
     expect(approvalText).toContain('APPROVED WITH RESERVATIONS');
+    expect(approvalText).toContain('CANON LOCKED');
     expect(approvalText).toContain('D1');
     expect(approvalText).toContain('D2');
     expect(approvalText).toContain('D3');
     expect(approvalText).toContain('D4');
     expect(approvalText).toContain('D5');
+  });
+
+  it('6. Unconditionally preserves all 8 historical V14.0 markdown docs and historical V14.0 JSON with exact SHA-256 hashes', () => {
+    const immutableHistoricalV140Docs: Array<[string, string]> = [
+      ['00_WORLD_ATLAS_OVERVIEW.md', 'a266e9286721fedfb6f4e9eee982fc4498982d52b0109dcf4edb77c432152f94'],
+      ['01_EXISTING_WORLD_AUDIT.md', '092ed4e1b6844ed2cc05683204366b0b4cecb7418ecaff065e30ffdc1c40cd80'],
+      ['02_PLANETARY_MASTER_ATLAS_AND_REGIONS.md', 'c09d039e2076253fcb2845cd8818beb90fb4653cc882afd82465bc41715d8a40'],
+      ['03_GEOGRAPHIC_CONNECTIONS_AND_TRAVERSAL.md', '3d058e42edfdfa6369a3ef2b6d38b903dcb5c29b989990107d97267f3aac9d13'],
+      ['04_BIOME_VISUAL_IDENTITY_AND_LIGHTING.md', 'b55279463cc065fc179092065e57bfe870dcb060c50f4f4e974c8e71b325a8b5'],
+      ['05_LANDMARK_CATALOGUE_AND_EXPLORATION.md', 'd52fd182f9fccfc88c14c1a9fcc9e3f43399ef80efa7b8326ec940581d734d4c'],
+      ['06_PLANETARY_ECOLOGY_AND_NARRATIVE_GEOGRAPHY.md', '6082e1c219162e4f52e12d63ba17dea3fb2bb6fb363f8b87c162970c53cccea6'],
+      ['07_TECHNICAL_SCALE_AND_WORLD_ARCHITECTURE.md', 'a2724e67e746e4a8a4816b7f9de7b089919c8aa60b4e4afba3e28bd60226a963'],
+      ['oura_iv_world_atlas_data.json', 'dae44e3f93125e9389ef79566e1e9fe767041a23d89fa93bbac4ff49c40dfab3'],
+    ];
+
+    for (const [filename, expectedSha] of immutableHistoricalV140Docs) {
+      const fullPath = path.join(ATLAS_DIR, filename);
+      expect(fs.existsSync(fullPath), `Missing historical V14.0 file: ${filename}`).toBe(true);
+      expect(sha256File(fullPath), `Historical V14.0 file mutated: ${filename}`).toBe(expectedSha);
+    }
+  });
+
+  it('7. Enforces all V14.1 Canon Lock decisions (D1-D4 approved, D5 deferred) across TypeScript module and exported JSON', () => {
+    const canonJsonPath = path.join(ATLAS_DIR, 'oura_iv_world_atlas_data_v14_1_canon_lock.json');
+    expect(fs.existsSync(canonJsonPath)).toBe(true);
+    const canonJson = JSON.parse(fs.readFileSync(canonJsonPath, 'utf-8'));
+
+    // Canon Lock status & absolute V15 stop guard
+    expect(CANON_LOCK_METADATA_V141.status).toBe('OFFICIAL_CANON_LOCK');
+    expect(CANON_LOCK_METADATA_V141.v15ImplementationAuthorized).toBe(false);
+    expect(canonJson.canonLock.status).toBe('OFFICIAL_CANON_LOCK');
+    expect(canonJson.canonLock.v15ImplementationAuthorized).toBe(false);
+    expect(canonJson.canonLock.decisions.D5.status).toBe('DEFERRED_PENDING_USER_SELECTION');
+    expect(canonJson.canonLock.decisions.D5.selectedRegionId).toBeNull();
+
+    // D1: R12, R13, R14 ratified as canonical frontiers distinct from implemented production (R01, R02)
+    for (const frontierId of ['r12_kalyra_inland_sea', 'r13_veshra_fjords', 'r14_pelagic_kelp_gyre']) {
+      const rTs = REGIONS_V141.find((r) => r.id === frontierId)!;
+      const rJson = canonJson.regions.find((r: { id: string }) => r.id === frontierId);
+      expect(rTs.canonStatus).toBe('canonical_ratified_frontier');
+      expect(rTs.implementationStatus).toBe('unbuilt_ratified_frontier');
+      expect(rJson.canonStatus).toBe('canonical_ratified_frontier');
+      expect(rJson.implementationStatus).toBe('unbuilt_ratified_frontier');
+    }
+    for (const prodId of ['r01_broken_shore', 'r02_singing_canopy']) {
+      const rJson = canonJson.regions.find((r: { id: string }) => r.id === prodId);
+      expect(rJson.canonStatus).toBe('established_production');
+      expect(rJson.implementationStatus).toBe('implemented_production');
+    }
+
+    // D2: 28.6% Land / 71.4% Ocean; 23.3M km² strictly scoped as surveyed core playable macro-biomes
+    expect(PLANET_METADATA_V141.landCoveragePct).toBe(28.6);
+    expect(PLANET_METADATA_V141.oceanCoveragePct).toBe(71.4);
+    expect(canonJson.planet.landCoveragePct).toBe(28.6);
+    expect(canonJson.planet.oceanCoveragePct).toBe(71.4);
+    const regionAreaSum = canonJson.regions.reduce((s: number, r: { approxAreaKm2: number }) => s + r.approxAreaKm2, 0);
+    expect(regionAreaSum).toBe(23_325_000);
+    expect(canonJson.planet.surveyedCoreMacroBiomesAreaKm2).toBe(23_325_000);
+    expect(canonJson.planet.totalLandAreaKm2).toBeGreaterThan(95_000_000);
+    expect(canonJson.planet.surveyedCoreMacroBiomesAreaKm2).toBeLessThan(canonJson.planet.totalLandAreaKm2);
+
+    // D3: Dual-Regime Meteorology
+    expect(canonJson.planet.meteorology.model).toBe('dual_regime_circulation');
+    const regimeNames = canonJson.planet.meteorology.regimes.map((r: { name: string }) => r.name);
+    expect(regimeNames).toContain('Mid-Latitude Temperate Westerlies');
+    expect(regimeNames).toContain('Equatorial Westward Trade Drift');
+
+    // D4: Ending C locked to L15 Glass-Water Kelp Drop (R10) AND tr_23 locked to sea_crossing
+    const endingCTs = NARRATIVE_ENDINGS_V141.find((e) => e.id === 'ending_c_the_witness')!;
+    const endingCJson = canonJson.narrativeEndings.find((e: { id: string }) => e.id === 'ending_c_the_witness');
+    expect(endingCTs.landmarkId).toBe('lm_15_glass_water_kelp_drop');
+    expect(endingCTs.landmarkCode).toBe('L15');
+    expect(endingCTs.regionId).toBe('r10_biolum_lagoon');
+    expect(endingCJson.landmarkId).toBe('lm_15_glass_water_kelp_drop');
+    expect(endingCJson.regionId).toBe('r10_biolum_lagoon');
+
+    const tr23Ts = TRAVERSAL_EDGES_V141.find((e) => e.id === 'tr_23_glacier_kalyra')!;
+    const tr23Json = canonJson.traversalEdges.find((e: { id: string }) => e.id === 'tr_23_glacier_kalyra');
+    expect(tr23Ts.kind).toBe('sea_crossing');
+    expect(tr23Json.kind).toBe('sea_crossing');
+
+    // Zero stale "V14 Proposed" strings anywhere in authoritative data outside v140HistoricalErrata
+    const nonErrataJson = JSON.stringify({ ...canonJson, v140HistoricalErrata: [] });
+    expect(nonErrataJson).not.toMatch(/V14 Proposed/i);
+    expect(nonErrataJson).not.toContain('v14_proposed_frontier');
+  });
+
+  it('8. Verifies dedicated Canon Lock & Errata document (12) and R05 vs R03 comparative decision brief (13)', () => {
+    const canonLockDoc = fs.readFileSync(
+      path.join(ATLAS_DIR, '12_V14_1_OFFICIAL_CANON_LOCK_AND_ERRATA.md'),
+      'utf-8'
+    );
+    expect(canonLockDoc).toContain('OFFICIALLY ACCEPTED & CANON LOCKED');
+    expect(canonLockDoc).toContain('28.6%');
+    expect(canonLockDoc).toContain('71.4%');
+    expect(canonLockDoc).toContain('23,325,000');
+    expect(canonLockDoc).toContain('Mid-Latitude Temperate Westerlies');
+    expect(canonLockDoc).toContain('Equatorial Westward Trade Drift');
+    expect(canonLockDoc).toContain('L15');
+    expect(canonLockDoc).toContain('sea_crossing');
+    expect(canonLockDoc).toContain('NOT YET AUTHORIZED');
+
+    const compareDoc = fs.readFileSync(
+      path.join(ATLAS_DIR, '13_V15_FIRST_EXPANSION_COMPARISON_R05_VS_R03.md'),
+      'utf-8'
+    );
+    expect(compareDoc).toContain('DEFERRED');
+    expect(compareDoc).toContain('R05');
+    expect(compareDoc).toContain('R03');
+    expect(compareDoc).toContain('Geographic Continuity');
+    expect(compareDoc).toContain('Artistic Transition');
+    expect(compareDoc).toContain('Exploration Value');
+    expect(compareDoc).toContain('Ecological Variety');
+    expect(compareDoc).toContain('Technical Scope');
   });
 });

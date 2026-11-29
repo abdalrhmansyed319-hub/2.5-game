@@ -1,5 +1,7 @@
 # VERDANT SIGNAL V14.1 — Independent Artistic & Cartographic Atlas Audit
 
+> **Canon Lock Status (`2026-11-25`):** **V14.1 OFFICIALLY ACCEPTED & CANON LOCKED.** Decisions **D1–D4** are formally ratified and synchronized across all authoritative V14.1 plates (`maps_v14_1/`) and `oura_iv_world_atlas_data_v14_1_canon_lock.json` — see **`12_V14_1_OFFICIAL_CANON_LOCK_AND_ERRATA.md`**. Decision **D5** (`R05` vs `R03`) remains **DEFERRED** pending user choice (`13_V15_FIRST_EXPANSION_COMPARISON_R05_VS_R03.md`). Historical V14.0 files remain 100% immutable.
+>
 > **Audit Scope:** Full-resolution, pixel-level independent visual, cartographic, biome-identity, traversal-design, and existing-world anchoring review of all 9 original V14.0 World Atlas plates (`docs/world-atlas-v140/maps/*.png`, commit `e8169c2`), conducted from a senior Art Director and Cartographer perspective prior to executing V14.1 refinements.
 > **Inspection Proof:** Every original plate (`01`, `02a`, `02b`, `02c`, `02d`, `03`, `04`, `05`, `06`) was individually opened and visually audited at full resolution alongside the generated 9-plate baseline overview contact sheet (`docs/world-atlas-v140/audit_v14_1/00_v14_0_original_contact_sheet_2880x1860.png`).
 

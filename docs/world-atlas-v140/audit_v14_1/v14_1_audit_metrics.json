@@ -1,5 +1,7 @@
 {
-  "milestone": "V14.1 Atlas Visual & Geographic Excellence Audit",
+  "milestone": "V14.1 Atlas Visual & Geographic Excellence Audit (CANON LOCKED)",
+  "canonLockStatus": "OFFICIAL_CANON_LOCK",
+  "v141CanonDataJson": "docs/world-atlas-v140/oura_iv_world_atlas_data_v14_1_canon_lock.json",
   "geographicAuditV141": {
     "equirectLandPct": 25.6,
     "sphericalLandPct": 28.6,
@@ -108,9 +110,9 @@
         "height": 1152
       },
       "v140Sha256": "48da91efb1d850f09d9f7c2b7ef87190ab2c26054b8ad0e8bd0467caa20f62bb",
-      "v141Sha256": "467d6680f163a03b467f96c4417739b44d1fbec0529513ceb579faab74c49390",
+      "v141Sha256": "76851fd8f8590de9eefc3c4433c4a02129e3dcca204c50086c4ef9be485ef191",
       "changedPixelPct": 67.5,
-      "meanAbsChannelDelta": 21.87
+      "meanAbsChannelDelta": 21.86
     },
     {
       "key": "02a",
@@ -123,7 +125,7 @@
         "height": 1080
       },
       "v140Sha256": "db63199653ed7a023d2896a156499a1dae7dc0ff026ee261e2985f64f1449055",
-      "v141Sha256": "591697d2ef83155b6f0b35ad4af6e70dd471769b0d60a58d5aade7c79c4da452",
+      "v141Sha256": "db8d800d02d9919f9e76adcd66779d69440d4e557847f99c9b732c6bb71199cb",
       "changedPixelPct": 67.1,
       "meanAbsChannelDelta": 29.01
     },
@@ -138,7 +140,7 @@
         "height": 1080
       },
       "v140Sha256": "5f4f1bbd8d5b54db6e98a05e4e9501a77fec1052ec14307d5c3647f591d90a29",
-      "v141Sha256": "4c958eb3501062105f64801f18d5b443127de846ca26de4dffb3001a73a084f8",
+      "v141Sha256": "95345c6526115b35286f0a6f5fc2c52da5935b2f5b3f8b3b12279a17f157cc2e",
       "changedPixelPct": 68.1,
       "meanAbsChannelDelta": 32.23
     },
@@ -153,9 +155,9 @@
         "height": 1080
       },
       "v140Sha256": "9655c8ad81f580cbcbe664e8b3d89e3004523ab896e0be572c45f0af892e810c",
-      "v141Sha256": "550140f0e7a618429c6ff5f5c3abab9c2c9d442a750af1b841d0bc538c22f364",
+      "v141Sha256": "5aac9b046817507cf4caf0293c626eaff9161ffa669bae1bb40448b454ac94e7",
       "changedPixelPct": 64.2,
-      "meanAbsChannelDelta": 33.34
+      "meanAbsChannelDelta": 33.35
     },
     {
       "key": "02d",
@@ -168,9 +170,9 @@
         "height": 1080
       },
       "v140Sha256": "94a6749ebd0a8af0bf085296a2243635c18b0aca46ad0828e19f63939ab98d96",
-      "v141Sha256": "9303352a2880d7d793976aa6c79a4d6fbc40a808ac57e515d92695fe87b45ec9",
+      "v141Sha256": "87d4d6971f10bf37c6a4c2301977f19548cac9567366d283b4ab57d9579a0a3d",
       "changedPixelPct": 80.3,
-      "meanAbsChannelDelta": 27.48
+      "meanAbsChannelDelta": 27.5
     },
     {
       "key": "03",
@@ -183,7 +185,7 @@
         "height": 1080
       },
       "v140Sha256": "862551ad9cbc3f91d30b18fc08ac29c8f6d69b2cc9c241f866a1afa7def2be1c",
-      "v141Sha256": "e97db2c0c20b3bbfdc808c7752bc6829bc5bb3cb37e8594ad26448e2b480a328",
+      "v141Sha256": "8fa30e7090f7123c22a7ed6e835bde82ef138846777d1ea92aa84773e91e3c31",
       "changedPixelPct": 60.7,
       "meanAbsChannelDelta": 28.1
     },
@@ -198,7 +200,7 @@
         "height": 1500
       },
       "v140Sha256": "528aa3e6ffbc4d0be1b2dc2357e7fca4f2401354c47634ca7dbedab291816f35",
-      "v141Sha256": "744a4b6e7667687afb80fd523f2e716e589b28198b0747958dba1a3f72f46145",
+      "v141Sha256": "68db329169848a6640c23560fecd65ce8afb6d9a9d71f9bebea685e2e319b8d8",
       "changedPixelPct": 100,
       "meanAbsChannelDelta": 0
     },
@@ -213,7 +215,7 @@
         "height": 1080
       },
       "v140Sha256": "be78652f4002f23fd95cf03df8a21a1e75fc7b3e2a18d8a7f6a490ef8c061426",
-      "v141Sha256": "090360fc4d38e4c57fe95098e9299455f3543a62a03feb82764438f4bdb51170",
+      "v141Sha256": "f05f3871dc3572b90733fd30232597bb96999af14ba1f3125bae5f724cdcfa97",
       "changedPixelPct": 74.1,
       "meanAbsChannelDelta": 26.72
     },
@@ -228,7 +230,7 @@
         "height": 1080
       },
       "v140Sha256": "8de5ee34d0167225ff27dc41a195933af93b4301aa402d6d8fefda9edbd2fd26",
-      "v141Sha256": "e2405ecea4f852d774635775177c3b0a1a79815ba3e82210450b9e8a6617b3a9",
+      "v141Sha256": "f3efa1784a833b770ff896bf3ef088bc7ba27acd701ba59eb9fa6eed598bd0b4",
       "changedPixelPct": 75.2,
       "meanAbsChannelDelta": 29.92
     }

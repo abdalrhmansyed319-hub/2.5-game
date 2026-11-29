@@ -1,10 +1,15 @@
 # VERDANT SIGNAL V14.1 — Final Approval Recommendation & Review Gate
 
+> **UPDATE (`2026-11-25`) — OFFICIAL ACCEPTANCE & CANON LOCK RECORDED:**
+> The user has officially **APPROVED V14.1** and resolved Reservations **D1–D4** (`D1` R12–R14 Ratified Frontiers, `D2` 28.6% Land / 71.4% Ocean & 23.3M km² Surveyed Core Macro-Biomes, `D3` Dual-Regime Meteorology, `D4` Ending C locked to `L15 / R10` + `tr_23` locked to `sea_crossing` with historical V14.0 preserved immutable).
+> **D5 (`R05` vs `R03`) remains DEFERRED** pending explicit user selection — **V15 implementation is NOT YET AUTHORIZED.**
+> See **`12_V14_1_OFFICIAL_CANON_LOCK_AND_ERRATA.md`** and **`13_V15_FIRST_EXPANSION_COMPARISON_R05_VS_R03.md`**.
+
 ---
 
-## 1. Explicit Independent Audit Verdict
+## 1. Original Independent Audit Verdict (Historical Review Gate Record)
 
-> ## **FINAL REVIEW GATE VERDICT: `APPROVED WITH RESERVATIONS`**
+> ## **INITIAL AUDIT VERDICT: `APPROVED WITH RESERVATIONS` -> NOW `CANON LOCKED (D1-D4 RESOLVED, D5 DEFERRED)`**
 
 ### Why This Is `APPROVED WITH RESERVATIONS` (Not Flat `APPROVED` and Not `NOT APPROVED`)
 
@@ -46,6 +51,6 @@
 
 ---
 
-## 4. STOP — Awaiting User Review & Approval Gate
+## 4. STOP — Canon Locked; Awaiting User Selection on D5 (`R05` vs `R03`)
 
-Work **STOPS HERE** cleanly on branch `arena/1d52d1b9-2-5-game`. No V15 world implementation, canon rewrite, or `game/` modification will begin until you review the V14.1 Refined Atlas (`docs/world-atlas-v140/maps_v14_1/` & `docs/world-atlas-v140/audit_v14_1/`), resolve Decisions **D1–D5**, and grant explicit approval.
+Decisions **D1–D4** are formally resolved and canon-locked in **`12_V14_1_OFFICIAL_CANON_LOCK_AND_ERRATA.md`**. Work **STOPS HERE** cleanly on branch `arena/1d52d1b9-2-5-game` awaiting your explicit selection between **`R05 — Basalt Steppe`** and **`R03 — Vitreous Fen`** (`13_V15_FIRST_EXPANSION_COMPARISON_R05_VS_R03.md`). **V15 implementation is NOT YET AUTHORIZED**; zero `game/` files or historical V14.0 archives have been touched.

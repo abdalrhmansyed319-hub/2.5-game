@@ -21,6 +21,7 @@ import {
   renderPlate05ExplorationProgressionV141,
   renderPlate06ExistingWorldIntegrationV141,
 } from './v141AtlasPlateRenderer';
+import { buildV141CanonicalAtlasJson } from './v141CanonicalAtlasData';
 import { runGeographicSelfAuditV141 } from './v141GeographicRefinements';
 import {
   buildBeforeAfterComparison,
@@ -246,12 +247,16 @@ buildContactSheet(
 const refinedContactPath = path.join(AUDIT_DIR, '01_v14_1_refined_contact_sheet_2880x1860.png');
 buildContactSheet(
   v141ContactSpecs,
-  'V14.1 REFINED WORLD ATLAS - 9-PLATE AUDIT CONTACT SHEET',
-  'Post-Audit Refined Edition (Pass 1 Structural/Geographic + Pass 2 Artistic/Identity + Pass 3 Canon/Legibility Polish)',
-  'V14.1 REFINED',
+  'V14.1 CANON-LOCKED WORLD ATLAS - 9-PLATE AUDIT CONTACT SHEET',
+  'Officially Accepted Canon-Locked Edition (D1 R12-R14 Ratified | D2 28.6%/71.4% | D3 Dual-Regime Winds | D4 Ending C L15 + tr_23 Sea Crossing)',
+  'V14.1 CANON LOCK',
   hexToRgba('#6EE0B8'),
   refinedContactPath
 );
+
+// Write authoritative V14.1 Canon-Locked structured atlas JSON (preserving V14.0 JSON 100% immutable!)
+const v141CanonJsonPath = path.join(ATLAS_DIR, 'oura_iv_world_atlas_data_v14_1_canon_lock.json');
+fs.writeFileSync(v141CanonJsonPath, JSON.stringify(buildV141CanonicalAtlasJson(), null, 2));
 
 // Write machine-readable audit metrics JSON
 const metricsPath = path.join(AUDIT_DIR, 'v14_1_audit_metrics.json');
@@ -259,7 +264,9 @@ fs.writeFileSync(
   metricsPath,
   JSON.stringify(
     {
-      milestone: 'V14.1 Atlas Visual & Geographic Excellence Audit',
+      milestone: 'V14.1 Atlas Visual & Geographic Excellence Audit (CANON LOCKED)',
+      canonLockStatus: 'OFFICIAL_CANON_LOCK',
+      v141CanonDataJson: path.relative(REPO_ROOT, v141CanonJsonPath),
       geographicAuditV141: geoAudit,
       contactSheets: {
         v140Original: path.relative(REPO_ROOT, origContactPath),
@@ -272,4 +279,4 @@ fs.writeFileSync(
   )
 );
 
-console.log(`=== COMPLETE: 9 V14.1 Plates + 2 Contact Sheets + 9 Before/After Comparisons written! ===`);
+console.log(`=== COMPLETE: 9 V14.1 Canon-Locked Plates + 2 Contact Sheets + 9 Comparisons + V14.1 Canon JSON written! ===`);

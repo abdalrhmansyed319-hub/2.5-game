@@ -36,6 +36,11 @@ import {
   type RegionDefinition,
   type TraversalEdge,
 } from '../v140_world_atlas/ouraPlanetaryAtlasData';
+import {
+  PLANET_METADATA_V141,
+  REGIONS_V141,
+  TRAVERSAL_EDGES_V141,
+} from './v141CanonicalAtlasData';
 import { loadPngRgba } from '../v90_broken_shore/v90PaletteAndExtractor';
 import { paintBiomeDioramaV141 } from './v141BiomeDioramaPainter';
 import {
@@ -101,7 +106,7 @@ function drawPlateFrame(
   c.drawText(plateBadge, 76, 27, hexToRgba('#0B1422'), 2, 'center');
   c.drawText(title, 146, 15, TEXT_CREAM, 2, 'left');
   c.drawText(subtitle, 146, 44, TEXT_MUTED, 1, 'left');
-  c.drawText('VERDANT SIGNAL V14.1 REFINED ATLAS  |  AUDIT EDITION (WORLD DESIGN ONLY)', c.w - 22, 26, TEXT_MUTED, 1, 'right');
+  c.drawText('VERDANT SIGNAL V14.1 CANON-LOCKED ATLAS  |  WORLD DESIGN REFERENCE', c.w - 22, 26, TEXT_MUTED, 1, 'right');
 }
 
 function drawWrappedBlock(
@@ -328,8 +333,8 @@ export function renderPlate01PlanetaryMasterV141(outPath: string): { width: numb
   drawPlateFrame(
     c,
     'PLATE 01',
-    'PLANETARY MASTER MAP: OURA-IV (CATALOG K-419b) - V14.1 REFINED EDITION',
-    `Equirectangular Shaded-Relief Atlas | Radius 5,240 km (Circ. 32,924 km) | Canon Target 62% Ocean / Rendered Relief ${(100 - audit.sphericalLandPct).toFixed(1)}% Ocean | 7 Macro-Territories | 15 Regions`
+    'PLANETARY MASTER MAP: OURA-IV (CATALOG K-419b) - V14.1 CANON LOCK',
+    `Equirectangular Shaded-Relief Atlas | Radius 5,240 km (Circ. 32,924 km) | Canon Locked: ${PLANET_METADATA_V141.oceanCoveragePct}% Ocean / ${PLANET_METADATA_V141.landCoveragePct}% Land | 23.3M km2 Core Biomes | 15 Regions`
   );
 
   const vx = 52;
@@ -421,8 +426,8 @@ export function renderPlate01PlanetaryMasterV141(outPath: string): { width: numb
   const contTitles: Array<[number, number, string, string, RGBA]> = [
     [6, 72.5, 'BOREALIS CROWN', 'CIRCUMPOLAR GLACIAL SHELF', TEXT_CREAM],
     [-12, 34.5, 'VERIDIA', 'PRIMARY SUPERCONTINENT', TEXT_CREAM],
-    [104, 34.0, 'KALYRA', 'PROPOSED V14 EASTERN FRONTIER', PROPOSED_LAV],
-    [-120, -61.5, 'VESHRA', 'PROPOSED V14 VOLCANIC FJORDS', PROPOSED_LAV],
+    [104, 34.0, 'KALYRA', 'RATIFIED EASTERN FRONTIER (CANON V14.1)', PROPOSED_LAV],
+    [-120, -61.5, 'VESHRA', 'RATIFIED VOLCANIC FJORDS (CANON V14.1)', PROPOSED_LAV],
   ];
   for (const [lon, lat, main, sub, col] of contTitles) {
     const [px, py] = toPixel({ lon, lat });
@@ -521,8 +526,8 @@ export function renderPlate01PlanetaryMasterV141(outPath: string): { width: numb
   c.drawText('CARTOGRAPHIC LEGEND & CANON PROVENANCE', 38, fy + 12, BORDER_GOLD, 1, 'left');
   const prov: Array<[RGBA, string]> = [
     [PROD_CORAL, 'ESTABLISHED PRODUCTION (game/ Verified): R01 Broken Shore, R02 Singing Canopy (Preserved 100% Untouched)'],
-    [CANON_GOLD, 'ESTABLISHED CONCEPT CANON (docs/concept/): R03-R11 & R15 Subterranean Choir'],
-    [PROPOSED_LAV, 'PROPOSED V14 OUTER FRONTIERS (Pending User Approval): R12 Kalyra, R13 Veshra, R14 Kelp Gyre'],
+    [CANON_GOLD, 'ESTABLISHED CORE CANON (docs/concept/): R03-R11 & R15 Subterranean Choir (Unbuilt Core)'],
+    [PROPOSED_LAV, 'RATIFIED OUTER FRONTIERS (Canon V14.1 - Unbuilt Horizon): R12 Kalyra, R13 Veshra, R14 Kelp Gyre'],
     [CHOIR_CYAN, 'DEEP SUBTERRANEAN CHOIR NETWORK: Non-teleport karst/geode links under Veridia (R15)'],
   ];
   prov.forEach(([col, txt], i) => {
@@ -531,9 +536,9 @@ export function renderPlate01PlanetaryMasterV141(outPath: string): { width: numb
     c.drawText(txt, 60, fy + 34 + i * 22, TEXT_BODY, 1, 'left');
   });
 
-  // Col 2: Hydrology & Atmospheric Engine
+  // Col 2: Hydrology & Dual-Regime Atmospheric Engine
   const c2 = 964;
-  c.drawText('HYDROLOGY, RELIEF & ATMOSPHERIC ENGINE', c2, fy + 12, BORDER_GOLD, 1, 'left');
+  c.drawText('HYDROLOGY & DUAL-REGIME METEOROLOGY (CANON LOCKED)', c2, fy + 12, BORDER_GOLD, 1, 'left');
   c.drawLine(c2, fy + 37, c2 + 28, fy + 37, hexToRgba('#56BEE0'), 2.4);
   c.drawText('Perennial Meandering River & Delta (9/9 Strictly Downhill)', c2 + 36, fy + 34, TEXT_BODY, 1, 'left');
   c.drawLine(c2, fy + 59, c2 + 28, fy + 59, hexToRgba('#D6A66C'), 2.0, [5, 4]);
@@ -543,18 +548,18 @@ export function renderPlate01PlanetaryMasterV141(outPath: string): { width: numb
   c.drawLine(c2, fy + 103, c2 + 28, fy + 103, tradeCol, 1.8, [5, 4]);
   c.drawText('Equatorial Westward Trade Drift (R03 -> R14 Kelp Gyre)', c2 + 36, fy + 100, TEXT_BODY, 1, 'left');
 
-  // Col 3: Honest Planetary Telemetry
+  // Col 3: Locked Planetary Telemetry
   const c3 = 1528;
   c.fillRect(c3, fy + 10, W - 36 - c3, 118, PANEL_INNER);
   c.strokeRect(c3, fy + 10, W - 36 - c3, 118, BORDER_GOLD, 1);
-  c.drawText('OURA-IV PLANETARY TELEMETRY (AUDITED)', c3 + 12, fy + 20, BORDER_GOLD, 1, 'left');
+  c.drawText('OURA-IV PLANETARY TELEMETRY (CANON LOCKED)', c3 + 12, fy + 20, BORDER_GOLD, 1, 'left');
   const tel = [
     'Star: Aurelia-K (Warm K-Type Dwarf) | 0.86g',
     'Moons: Sela (Pearl) & Vesh (Iron) | 3d Syzygy',
     'Tilt: 11.5 deg | Year: 340d | Day: 24 real min',
-    `Canon Target: 62% Ocean / 38% Land (5,240 km R)`,
-    `Rendered Spherical Relief: ${(100 - audit.sphericalLandPct).toFixed(1)}% Ocean / ${audit.sphericalLandPct}% Land`,
-    'Hydrology Audit: 9/9 Downhill | Landmarks: 24/24 OK',
+    `Canon Surface: ${PLANET_METADATA_V141.oceanCoveragePct}% Ocean / ${PLANET_METADATA_V141.landCoveragePct}% Land (5,240 km R)`,
+    'Core Biomes Surveyed: 23.3M km2 (~98.7M km2 Total Land)',
+    `Hydrology: 9/9 Downhill | Landmarks: 24/24 OK (${audit.sphericalLandPct}% Land)`,
   ];
   tel.forEach((line, i) => {
     c.drawText(line, c3 + 12, fy + 38 + i * 14, i >= 4 ? CHOIR_CYAN : TEXT_BODY, 1, 'left');
@@ -912,7 +917,7 @@ export function renderPlate02dFrontiersSubterraneanV141(outPath: string): { widt
     showMountainHachures: true,
   });
   c.strokeRect(kX, kY, kW, kH, PROPOSED_LAV, 2);
-  c.drawPillLabel('R12 KALYRA CRESCENT BASIN & LAKE SELA-MIRROR [PROPOSED V14]', kX + 216, kY + 18, TEXT_CREAM, [14, 22, 38, 232], PROPOSED_LAV, 1);
+  c.drawPillLabel('R12 KALYRA CRESCENT BASIN & LAKE SELA-MIRROR [RATIFIED FRONTIER]', kX + 224, kY + 18, TEXT_CREAM, [14, 22, 38, 232], PROPOSED_LAV, 1);
   const [lkX, lkY] = kView.toPixel({ lon: 104.5, lat: 10.5 });
   c.drawText('LAKE SELA-MIRROR', lkX, lkY - 4, hexToRgba('#0A2232'), 1, 'center', [186, 244, 240, 210]);
   c.drawText('(Singing Alkaline Inland Sea)', lkX, lkY + 7, hexToRgba('#0E2C3E'), 1, 'center', [186, 244, 240, 190]);
@@ -937,7 +942,7 @@ export function renderPlate02dFrontiersSubterraneanV141(outPath: string): { widt
     showMountainHachures: true,
   });
   c.strokeRect(vX, vY, vW, vH, PROPOSED_LAV, 2);
-  c.drawPillLabel('R13 VESHRA VOLCANIC FJORDS (S) & R14 DRIFT-KELP GYRE (N) [PROPOSED V14]', vX + 258, vY + 18, TEXT_CREAM, [14, 22, 38, 232], PROPOSED_LAV, 1);
+  c.drawPillLabel('R13 VESHRA FJORDS (S) & R14 DRIFT-KELP GYRE (N) [RATIFIED FRONTIER]', vX + 244, vY + 18, TEXT_CREAM, [14, 22, 38, 232], PROPOSED_LAV, 1);
 
   // Curved oceanic upwelling current linking Veshra Fjord mouth -> Sela Seamount (cleanly stopping at shore!)
   const e21 = TRAVERSAL_EDGES.find((e) => e.id === 'tr_21_veshra_gyre')!;
@@ -1186,7 +1191,7 @@ export function renderPlate03GeographicConnectionsV141(outPath: string): { width
     'r09_coral_archipelago', 'r10_biolum_lagoon', 'r15_subterranean_choir',
   ]);
 
-  TRAVERSAL_EDGES.forEach((edge, idx) => {
+  TRAVERSAL_EDGES_V141.forEach((edge, idx) => {
     const from = getRegionById(edge.fromRegionId);
     const to = getRegionById(edge.toRegionId);
     const isOuter = !veridiaCoreIds.has(from.id) || !veridiaCoreIds.has(to.id) || edge.id === 'tr_11_peaks_glacier';
@@ -1254,7 +1259,7 @@ export function renderPlate03GeographicConnectionsV141(outPath: string): { width
   badgePlacer.reserve(inX, inY, 330, 28);
 
   // Render routes 1..18 cleanly inside inset with collision-free numbered badges!
-  TRAVERSAL_EDGES.forEach((edge, idx) => {
+  TRAVERSAL_EDGES_V141.forEach((edge, idx) => {
     const from = getRegionById(edge.fromRegionId);
     const to = getRegionById(edge.toRegionId);
     if (!veridiaCoreIds.has(from.id) || !veridiaCoreIds.has(to.id)) return;
@@ -1361,7 +1366,7 @@ export function renderPlate03GeographicConnectionsV141(outPath: string): { width
   ];
 
   const rowH = 40;
-  TRAVERSAL_EDGES.forEach((edge, idx) => {
+  TRAVERSAL_EDGES_V141.forEach((edge, idx) => {
     const from = getRegionById(edge.fromRegionId);
     const to = getRegionById(edge.toRegionId);
     const ry = vy + 34 + idx * rowH;
@@ -1420,7 +1425,7 @@ export function renderPlate04BiomeIdentityV141(outPath: string): { width: number
     r15_subterranean_choir: 'Vaulted deep indigo cavern arched by pulsing cyan root-nerves & geodes.',
   };
 
-  REGIONS.forEach((reg, idx) => {
+  REGIONS_V141.forEach((reg, idx) => {
     const col = idx % cols;
     const row = Math.floor(idx / cols);
     const cx = padX + col * (cardW + padX);
@@ -1429,14 +1434,14 @@ export function renderPlate04BiomeIdentityV141(outPath: string): { width: number
     const badgeCol =
       reg.canonStatus === 'established_production'
         ? PROD_CORAL
-        : reg.canonStatus === 'v14_proposed_frontier'
+        : reg.canonStatus === 'canonical_ratified_frontier'
           ? PROPOSED_LAV
           : CANON_GOLD;
     const badgeLbl =
       reg.canonStatus === 'established_production'
         ? 'PROD'
-        : reg.canonStatus === 'v14_proposed_frontier'
-          ? 'V14 NEW'
+        : reg.canonStatus === 'canonical_ratified_frontier'
+          ? 'HORIZON'
           : 'CANON';
 
     c.fillRect(cx, cy, cardW, cardH, PANEL_BG);
@@ -1454,7 +1459,7 @@ export function renderPlate04BiomeIdentityV141(outPath: string): { width: number
     const vy = cy + 36;
     const vw = cardW - 20;
     const vh = 154;
-    paintBiomeDioramaV141(c, reg, vx, vy, vw, vh);
+    paintBiomeDioramaV141(c, getRegionById(reg.id), vx, vy, vw, vh);
 
     // 7-Swatch Hex Palette Strip
     const swatches: Array<[string, string]> = [
@@ -1612,7 +1617,7 @@ export function renderPlate05ExplorationProgressionV141(outPath: string): { widt
     '1. Curiosity Pull: Towering landmarks (4,820m Quartz Spires, Borealis Aurora, Caldera Plume, Lake Sela-Mirror) visually invite traversal.',
     '2. Natural Environmental Gates: Zero arbitrary invisible walls - tides, spore haze, UV canyon heat, altitude, and sea swells gate travel organically.',
     '3. Spoiler-Safe Discovery: Early anomalies (Node 1, Voss Trail) support 4 competing hypotheses; continental traversal earns the Choir truth.',
-    '4. Canon Alignment (V14.1 Audit Fix): Ending C (The Witness) restored to L15 Glass-Water Kelp Drop (R10) per docs/concept/12.',
+    '4. Canon Lock V14.1 (D4): Ending C (The Witness) locked canonically to L15 Glass-Water Kelp Drop (R10) per docs/concept/12.',
   ];
   principles.forEach((p, i) => {
     c.drawText(p, vx + 16, by + 29 + i * 17, i === 3 ? CHOIR_CYAN : TEXT_BODY, 1, 'left');
@@ -1654,7 +1659,7 @@ export function renderPlate05ExplorationProgressionV141(outPath: string): { widt
     ['HARMONIC RELAY SPINE (SOLID CYAN)', 'Node 1 (L03 Canopy) -> Node 2 (L18 Root Nexus) -> Node 3 (L09 Quartz Spire Summit).', CHOIR_CYAN],
     ['SURVEYOR-01 / VOSS TRAIL (DASHED AMBER)', 'L02 Basalt Peg -> L08 Steppe Pylons -> L11 Fossil Canyon Camp -> L13 Wreck Core -> L15 Submerged Buoy.', hexToRgba('#F5CA68')],
     ['4 KEYSTONE GUARDIANS', 'Horn-Beast (R05), Tide-Singing Ray (R10/R09), Choir Root-Weaver (R15), Cinder-Back Tortoise (R08).', TEXT_CREAM],
-    ['3 ENDINGS BY GEOGRAPHIC CHOICE (DOC 12)', 'A: Extraction (R06 Spire L09) | B: Symbiosis Healing (R08 Caldera L13) | C: The Witness (R10 Glass-Water Kelp Drop L15 - Restored to Canon!).', PROD_CORAL],
+    ['3 ENDINGS BY GEOGRAPHIC CHOICE (DOC 12)', 'A: Extraction (R06 Spire L09) | B: Symbiosis Healing (R08 Caldera L13) | C: The Witness (R10 Glass-Water Kelp Drop L15 - Canon Locked).', PROD_CORAL],
   ];
   for (const [h, body, hCol] of narBlocks) {
     c.drawText(h, sx + 22, nty, hCol, 1, 'left');
