@@ -1,0 +1,2 @@
+# Keeps standalone R05 prototype strictly isolated from production game/project.godot asset scanner.
+# Launching Godot directly with --path game/studies/v150_r05_basalt_steppe ignores this parent file cleanly.
