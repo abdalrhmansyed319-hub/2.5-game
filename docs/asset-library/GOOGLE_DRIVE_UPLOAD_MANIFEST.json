@@ -1,0 +1,1161 @@
+{
+  "library_root_name": "VERDANT SIGNAL \u2014 MASTER ASSET LIBRARY",
+  "library_root_id": "1FOnPJDncmSGT0NJLEJqpdi-Wb68pgvRQ",
+  "library_root_url": "https://drive.google.com/drive/folders/1FOnPJDncmSGT0NJLEJqpdi-Wb68pgvRQ",
+  "status": "PARTIAL_RATE_LIMITED_READY_TO_RESUME",
+  "status_detail": "All 62 Google Drive folders (1 root + 13 top-level + 48 subfolders) were created with 0 errors. 38 files (all 6 Master Index docs/catalogs, all 10 category preview contact sheets, and 22 Reference/QA/Before-and-After assets) were uploaded and 100% MD5/byte-size verified before Merge's Google Drive file-transfer connector rate limit was reached on file #39. All 60 remaining compact Drive payloads (21 individual full-res hero assets including Mara's protected 88x88 sheets, V14.1 Canon Atlas master/R05, floors, flora, fauna, audio, icon + 32 lossless CRC-verified subfolder ZIPs + 7 status notes \u2014 covering 100% of remaining 1,310 assets) are staged in /tmp/verdant_drive_compact_stage/ and queued in pending_uploads for immediate completion on the next turn.",
+  "folders_created_count": 64,
+  "files_uploaded_and_verified_count": 38,
+  "files_pending_upload_count": 60,
+  "local_complete_master_zip": {
+    "path": "/tmp/VERDANT_SIGNAL_MASTER_ASSET_LIBRARY_COMPLETE_v1.zip",
+    "file_count": 1355,
+    "size_bytes": 133989066,
+    "sha256": "b43ec0821c47da8e90e0fb8c1fb2a4b5f61fc0707b4c93e02723813118a339b5",
+    "crc_verified": true
+  },
+  "folders": {
+    "ROOT": {
+      "id": "1FOnPJDncmSGT0NJLEJqpdi-Wb68pgvRQ",
+      "url": "https://drive.google.com/drive/folders/1FOnPJDncmSGT0NJLEJqpdi-Wb68pgvRQ"
+    },
+    "00_MASTER_INDEX": {
+      "id": "1nXQLh0itYlfhiOGbYdWu1a-T45mTJa7w",
+      "url": "https://drive.google.com/drive/folders/1nXQLh0itYlfhiOGbYdWu1a-T45mTJa7w"
+    },
+    "00_MASTER_INDEX/Preview Contact Sheets": {
+      "id": "175VTh25k4WQX7ovpC_txLdk3Yghk5p0f",
+      "url": "https://drive.google.com/drive/folders/175VTh25k4WQX7ovpC_txLdk3Yghk5p0f"
+    },
+    "01_CHARACTERS": {
+      "id": "1QPP5FOaCpq3gzCbia-U0Ic3TtsfPxKIX",
+      "url": "https://drive.google.com/drive/folders/1QPP5FOaCpq3gzCbia-U0Ic3TtsfPxKIX"
+    },
+    "01_CHARACTERS/Mara": {
+      "id": "1l3x5AbnLztmVnH9nhCiV3QuxrZdGU2vS",
+      "url": "https://drive.google.com/drive/folders/1l3x5AbnLztmVnH9nhCiV3QuxrZdGU2vS"
+    },
+    "01_CHARACTERS/Character Animations": {
+      "id": "19xEB5cFEhUO-O_e3hlByV_hepwR01AU5",
+      "url": "https://drive.google.com/drive/folders/19xEB5cFEhUO-O_e3hlByV_hepwR01AU5"
+    },
+    "01_CHARACTERS/Character Variants": {
+      "id": "1swjuDmZEZk6Zh8PBEtXG4rFAE4As8TYO",
+      "url": "https://drive.google.com/drive/folders/1swjuDmZEZk6Zh8PBEtXG4rFAE4As8TYO"
+    },
+    "02_ENVIRONMENTS": {
+      "id": "19cbmrEai_6I0CbaCfhVA4BikC13QJD88",
+      "url": "https://drive.google.com/drive/folders/19cbmrEai_6I0CbaCfhVA4BikC13QJD88"
+    },
+    "02_ENVIRONMENTS/Broken Shore": {
+      "id": "1Q9zgIssHa2BYcRpunfPQF7GmMQWy3Ksp",
+      "url": "https://drive.google.com/drive/folders/1Q9zgIssHa2BYcRpunfPQF7GmMQWy3Ksp"
+    },
+    "02_ENVIRONMENTS/Living Forest": {
+      "id": "10G8MmfUhpDR-LuprzvVZQkWLiZcBWx5e",
+      "url": "https://drive.google.com/drive/folders/10G8MmfUhpDR-LuprzvVZQkWLiZcBWx5e"
+    },
+    "02_ENVIRONMENTS/Basalt Steppe": {
+      "id": "1oNd5DBmKaygEqJOxjhGioJtXYFo6tu4D",
+      "url": "https://drive.google.com/drive/folders/1oNd5DBmKaygEqJOxjhGioJtXYFo6tu4D"
+    },
+    "02_ENVIRONMENTS/Other Approved Regions": {
+      "id": "1_KD90fT9h4QaGbAO27SkgYOTE-2gwd1W",
+      "url": "https://drive.google.com/drive/folders/1_KD90fT9h4QaGbAO27SkgYOTE-2gwd1W"
+    },
+    "03_TERRAIN_AND_TILES": {
+      "id": "1z2KeTv_ePR2iafnm_f7zS0aiGYSvl0L6",
+      "url": "https://drive.google.com/drive/folders/1z2KeTv_ePR2iafnm_f7zS0aiGYSvl0L6"
+    },
+    "03_TERRAIN_AND_TILES/Sand": {
+      "id": "1-ECQxFrBb0LVJTvMTurSqZBc6nFj-QDU",
+      "url": "https://drive.google.com/drive/folders/1-ECQxFrBb0LVJTvMTurSqZBc6nFj-QDU"
+    },
+    "03_TERRAIN_AND_TILES/Grass": {
+      "id": "1RU5deXZFEVctbt3AsCeuS7onpe14zHQ3",
+      "url": "https://drive.google.com/drive/folders/1RU5deXZFEVctbt3AsCeuS7onpe14zHQ3"
+    },
+    "03_TERRAIN_AND_TILES/Soil and Ground": {
+      "id": "1luhl2F0ZDz32iS1ve0_NH7NHIttq4xET",
+      "url": "https://drive.google.com/drive/folders/1luhl2F0ZDz32iS1ve0_NH7NHIttq4xET"
+    },
+    "03_TERRAIN_AND_TILES/Rocks and Cliffs": {
+      "id": "1sTJ0fkVo4YQl7Anc_U5WJ_NbhahP5ioE",
+      "url": "https://drive.google.com/drive/folders/1sTJ0fkVo4YQl7Anc_U5WJ_NbhahP5ioE"
+    },
+    "03_TERRAIN_AND_TILES/Water and Shorelines": {
+      "id": "1xfHhUmGdu-wQfaMK6TV9arrudfZEFJkr",
+      "url": "https://drive.google.com/drive/folders/1xfHhUmGdu-wQfaMK6TV9arrudfZEFJkr"
+    },
+    "04_FLORA": {
+      "id": "1b5cfEEZ1VyHXWoHLDKhVswvnQaNR9OWI",
+      "url": "https://drive.google.com/drive/folders/1b5cfEEZ1VyHXWoHLDKhVswvnQaNR9OWI"
+    },
+    "04_FLORA/Trees": {
+      "id": "1RMsgRmG3b_bPR21P852lIpslug0GGRm9",
+      "url": "https://drive.google.com/drive/folders/1RMsgRmG3b_bPR21P852lIpslug0GGRm9"
+    },
+    "04_FLORA/Plants": {
+      "id": "1vjX4cy8Iq2mii1lkbSrOeGS4txMH4tOC",
+      "url": "https://drive.google.com/drive/folders/1vjX4cy8Iq2mii1lkbSrOeGS4txMH4tOC"
+    },
+    "04_FLORA/Flowers": {
+      "id": "1JuVL5DA2B6947_kGMhw03CdjmRG9haFG",
+      "url": "https://drive.google.com/drive/folders/1JuVL5DA2B6947_kGMhw03CdjmRG9haFG"
+    },
+    "04_FLORA/Fungi": {
+      "id": "1nmcc1mRG48vWv4oeEArqpqih-waGWFw0",
+      "url": "https://drive.google.com/drive/folders/1nmcc1mRG48vWv4oeEArqpqih-waGWFw0"
+    },
+    "04_FLORA/Other Vegetation": {
+      "id": "1NUjwKd2f8sm8mPrxlQ9Q_JTOy91Lb57n",
+      "url": "https://drive.google.com/drive/folders/1NUjwKd2f8sm8mPrxlQ9Q_JTOy91Lb57n"
+    },
+    "05_FAUNA": {
+      "id": "1rQNn9T2WoOu2DpH5QTreL_PWdD9vrftq",
+      "url": "https://drive.google.com/drive/folders/1rQNn9T2WoOu2DpH5QTreL_PWdD9vrftq"
+    },
+    "05_FAUNA/Creatures": {
+      "id": "15Z3xb-XV76oW2RoRP0LaUBvN1dWHIBuu",
+      "url": "https://drive.google.com/drive/folders/15Z3xb-XV76oW2RoRP0LaUBvN1dWHIBuu"
+    },
+    "05_FAUNA/Wildlife": {
+      "id": "10vJx-nY45ZLEM0xJyNpSuMQA5wzAZjSB",
+      "url": "https://drive.google.com/drive/folders/10vJx-nY45ZLEM0xJyNpSuMQA5wzAZjSB"
+    },
+    "05_FAUNA/Animation Sheets": {
+      "id": "1HL2tYxOiIkUXEMCRQif8oMLdvVumRXvy",
+      "url": "https://drive.google.com/drive/folders/1HL2tYxOiIkUXEMCRQif8oMLdvVumRXvy"
+    },
+    "06_PROPS_AND_LANDMARKS": {
+      "id": "14I7iAlHSiayRSJmMuqIW0SvAh8qlU-eE",
+      "url": "https://drive.google.com/drive/folders/14I7iAlHSiayRSJmMuqIW0SvAh8qlU-eE"
+    },
+    "06_PROPS_AND_LANDMARKS/Structures": {
+      "id": "19GV3r1slsQjpQIHXsnMG7og_H1Zd79BK",
+      "url": "https://drive.google.com/drive/folders/19GV3r1slsQjpQIHXsnMG7og_H1Zd79BK"
+    },
+    "06_PROPS_AND_LANDMARKS/Equipment": {
+      "id": "1vKBggdSJmgWjWzEyuQju1SK0KNJAdRLv",
+      "url": "https://drive.google.com/drive/folders/1vKBggdSJmgWjWzEyuQju1SK0KNJAdRLv"
+    },
+    "06_PROPS_AND_LANDMARKS/Wreckage": {
+      "id": "1Fyy78nlLXcn1QKlkJdUX1lE9oO7Nx48c",
+      "url": "https://drive.google.com/drive/folders/1Fyy78nlLXcn1QKlkJdUX1lE9oO7Nx48c"
+    },
+    "06_PROPS_AND_LANDMARKS/Environmental Props": {
+      "id": "1qOo4dGmqDlMyP3rE70rvbNY-LbgaSYly",
+      "url": "https://drive.google.com/drive/folders/1qOo4dGmqDlMyP3rE70rvbNY-LbgaSYly"
+    },
+    "07_VISUAL_EFFECTS": {
+      "id": "1T6-tUQdSDJ15qXrDwNSDwM7--BaHJ64P",
+      "url": "https://drive.google.com/drive/folders/1T6-tUQdSDJ15qXrDwNSDwM7--BaHJ64P"
+    },
+    "07_VISUAL_EFFECTS/Particles": {
+      "id": "1utbCowwBu_CQiKUYHlt0V2yJNGeB7uT1",
+      "url": "https://drive.google.com/drive/folders/1utbCowwBu_CQiKUYHlt0V2yJNGeB7uT1"
+    },
+    "07_VISUAL_EFFECTS/Lighting": {
+      "id": "1D1QpzWS2T72JY5zpA9tQc0yiAd1nWEXR",
+      "url": "https://drive.google.com/drive/folders/1D1QpzWS2T72JY5zpA9tQc0yiAd1nWEXR"
+    },
+    "07_VISUAL_EFFECTS/Weather": {
+      "id": "1aOKOe-h5zWynyVfuDdENQNgdvpMLhG5F",
+      "url": "https://drive.google.com/drive/folders/1aOKOe-h5zWynyVfuDdENQNgdvpMLhG5F"
+    },
+    "07_VISUAL_EFFECTS/Shaders": {
+      "id": "1eU7hzI50qzRvio05K2_0kK_d6LvY6QHi",
+      "url": "https://drive.google.com/drive/folders/1eU7hzI50qzRvio05K2_0kK_d6LvY6QHi"
+    },
+    "08_AUDIO": {
+      "id": "16xzpJbdf-aVdMa7xv5NLFLbHF8w8DE6p",
+      "url": "https://drive.google.com/drive/folders/16xzpJbdf-aVdMa7xv5NLFLbHF8w8DE6p"
+    },
+    "08_AUDIO/Ambient": {
+      "id": "1ey1TIoz3xf3oNDamtn-0JWC-5GRlOyNN",
+      "url": "https://drive.google.com/drive/folders/1ey1TIoz3xf3oNDamtn-0JWC-5GRlOyNN"
+    },
+    "08_AUDIO/Wildlife": {
+      "id": "1XC8rztFV_WjDfeKScUMjZqvlBzVTEpOI",
+      "url": "https://drive.google.com/drive/folders/1XC8rztFV_WjDfeKScUMjZqvlBzVTEpOI"
+    },
+    "08_AUDIO/Weather": {
+      "id": "1TKYrGQdxtxJM5rFF_BazH001YHPNSQT6",
+      "url": "https://drive.google.com/drive/folders/1TKYrGQdxtxJM5rFF_BazH001YHPNSQT6"
+    },
+    "08_AUDIO/Effects": {
+      "id": "1w3ZP9OrZE9m3O1zgdYD5FMfJ_ZkNI06i",
+      "url": "https://drive.google.com/drive/folders/1w3ZP9OrZE9m3O1zgdYD5FMfJ_ZkNI06i"
+    },
+    "08_AUDIO/Music": {
+      "id": "1DukHQheTINV-zMmoQ_bE8eYnm5Lk-x3U",
+      "url": "https://drive.google.com/drive/folders/1DukHQheTINV-zMmoQ_bE8eYnm5Lk-x3U"
+    },
+    "09_UI_AND_INTERFACE": {
+      "id": "1DdlztPGzDafDiNPULb_VzM0VRH6AzlSb",
+      "url": "https://drive.google.com/drive/folders/1DdlztPGzDafDiNPULb_VzM0VRH6AzlSb"
+    },
+    "09_UI_AND_INTERFACE/HUD": {
+      "id": "12LvBRvmIe8QmSvegpMsnbfTZMa8zVSkZ",
+      "url": "https://drive.google.com/drive/folders/12LvBRvmIe8QmSvegpMsnbfTZMa8zVSkZ"
+    },
+    "09_UI_AND_INTERFACE/Icons": {
+      "id": "1JHQR9ml473MQqj4r15Iv9PxkyapPSy_x",
+      "url": "https://drive.google.com/drive/folders/1JHQR9ml473MQqj4r15Iv9PxkyapPSy_x"
+    },
+    "09_UI_AND_INTERFACE/Menus": {
+      "id": "13O7YW3sdUgIzHoJbpvsVE6SfLIsiL1bu",
+      "url": "https://drive.google.com/drive/folders/13O7YW3sdUgIzHoJbpvsVE6SfLIsiL1bu"
+    },
+    "09_UI_AND_INTERFACE/Interface Elements": {
+      "id": "173ZfZm5-tLiZeUFczOjaLM0wqJpxWhPt",
+      "url": "https://drive.google.com/drive/folders/173ZfZm5-tLiZeUFczOjaLM0wqJpxWhPt"
+    },
+    "10_EDITABLE_SOURCE_FILES": {
+      "id": "1FctL61gu7UjUsoXdEkaotHcfPvYV7rz8",
+      "url": "https://drive.google.com/drive/folders/1FctL61gu7UjUsoXdEkaotHcfPvYV7rz8"
+    },
+    "10_EDITABLE_SOURCE_FILES/VPF Sources": {
+      "id": "1a9ogaFqwdCqsxsaoevmINIHjXsz8Y3dV",
+      "url": "https://drive.google.com/drive/folders/1a9ogaFqwdCqsxsaoevmINIHjXsz8Y3dV"
+    },
+    "10_EDITABLE_SOURCE_FILES/Original Artwork Sources": {
+      "id": "17Z0OU1iVJFyDPq-dBhoSqb6W_mK-UMF_",
+      "url": "https://drive.google.com/drive/folders/17Z0OU1iVJFyDPq-dBhoSqb6W_mK-UMF_"
+    },
+    "10_EDITABLE_SOURCE_FILES/Generator Sources": {
+      "id": "1ZgopZ9LGD4KRYlgKTn1hXjPB6o4WEA1I",
+      "url": "https://drive.google.com/drive/folders/1ZgopZ9LGD4KRYlgKTn1hXjPB6o4WEA1I"
+    },
+    "10_EDITABLE_SOURCE_FILES/Other Editable Sources": {
+      "id": "1kMMGZ-BAUUeHShlegLoNw0CX3XDkIYph",
+      "url": "https://drive.google.com/drive/folders/1kMMGZ-BAUUeHShlegLoNw0CX3XDkIYph"
+    },
+    "11_REFERENCE_AND_PRESENTATION": {
+      "id": "1U9TQaoaL-ABOD6RpYtAkIr5HmPKJDiIb",
+      "url": "https://drive.google.com/drive/folders/1U9TQaoaL-ABOD6RpYtAkIr5HmPKJDiIb"
+    },
+    "11_REFERENCE_AND_PRESENTATION/Approved Reference Images": {
+      "id": "1CUB4m71YZT-hUejZ1pnbxnmY8o-XXbB3",
+      "url": "https://drive.google.com/drive/folders/1CUB4m71YZT-hUejZ1pnbxnmY8o-XXbB3"
+    },
+    "11_REFERENCE_AND_PRESENTATION/Asset Sheets": {
+      "id": "1Nx0L37-Md1KvhZPZTJ3jIUqMKVTYYe1M",
+      "url": "https://drive.google.com/drive/folders/1Nx0L37-Md1KvhZPZTJ3jIUqMKVTYYe1M"
+    },
+    "11_REFERENCE_AND_PRESENTATION/Before and After": {
+      "id": "1uM_rYt6veSM6To5QCIYoYoAaG5GVTzNy",
+      "url": "https://drive.google.com/drive/folders/1uM_rYt6veSM6To5QCIYoYoAaG5GVTzNy"
+    },
+    "11_REFERENCE_AND_PRESENTATION/QA Composites": {
+      "id": "12Yxx1nraMUITlwo9gSG5uMrixTKfLdmB",
+      "url": "https://drive.google.com/drive/folders/12Yxx1nraMUITlwo9gSG5uMrixTKfLdmB"
+    },
+    "12_ARCHIVE_AND_SUPERSEDED": {
+      "id": "1Kyl6iAVDhnCOWaAzWZ0QPAGfMxErkSE9",
+      "url": "https://drive.google.com/drive/folders/1Kyl6iAVDhnCOWaAzWZ0QPAGfMxErkSE9"
+    },
+    "12_ARCHIVE_AND_SUPERSEDED/Previous Versions": {
+      "id": "1npLcYG4tmk96TQ12VECn_mJ8S50u3u3E",
+      "url": "https://drive.google.com/drive/folders/1npLcYG4tmk96TQ12VECn_mJ8S50u3u3E"
+    },
+    "12_ARCHIVE_AND_SUPERSEDED/Deprecated Assets": {
+      "id": "1DjzH16wLxb-hKcPgT4uVo48woJcgSQ2C",
+      "url": "https://drive.google.com/drive/folders/1DjzH16wLxb-hKcPgT4uVo48woJcgSQ2C"
+    },
+    "12_ARCHIVE_AND_SUPERSEDED/Experimental Assets": {
+      "id": "1MiCfqjcVxCCc82mXTk0qkXLxYAz3exxN",
+      "url": "https://drive.google.com/drive/folders/1MiCfqjcVxCCc82mXTk0qkXLxYAz3exxN"
+    },
+    "12_ARCHIVE_AND_SUPERSEDED/Rejected Candidates": {
+      "id": "1bgllamD26vdcdHOrtoT1J4dT4wGl9RCW",
+      "url": "https://drive.google.com/drive/folders/1bgllamD26vdcdHOrtoT1J4dT4wGl9RCW"
+    }
+  },
+  "uploaded_files": [
+    {
+      "local_path": "docs/asset-library/ASSET_LIBRARY_MASTER_INDEX.md",
+      "drive_folder": "00_MASTER_INDEX",
+      "drive_file_id": "1LWY24tVTPV1roN0oprvxtlqz7kGZdWzP",
+      "web_view_link": "https://docs.google.com/document/d/1LWY24tVTPV1roN0oprvxtlqz7kGZdWzP/edit?usp=drivesdk",
+      "size_bytes": 42820,
+      "md5_checksum": "f11dde77f1e6c3c5ff1687a9adff4efb",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/ASSET_LIBRARY_CATALOG.csv",
+      "drive_folder": "00_MASTER_INDEX",
+      "drive_file_id": "1GUYcxNf9Y73jkURRm2Mhjzt_ALiFke8Z",
+      "web_view_link": "https://drive.google.com/file/d/1GUYcxNf9Y73jkURRm2Mhjzt_ALiFke8Z/view?usp=drivesdk",
+      "size_bytes": 1106416,
+      "md5_checksum": "42d17c243e47d232f7bda8a8de217541",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/ASSET_LIBRARY_CATALOG.json",
+      "drive_folder": "00_MASTER_INDEX",
+      "drive_file_id": "1bbX-72btAcNRyryCD1iRnYErjgiIDeKW",
+      "web_view_link": "https://drive.google.com/file/d/1bbX-72btAcNRyryCD1iRnYErjgiIDeKW/view?usp=drivesdk",
+      "size_bytes": 2114535,
+      "md5_checksum": "a0643652ca03702b8c5a91d50fa140e5",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/ASSET_LIBRARY_STRUCTURE.md",
+      "drive_folder": "00_MASTER_INDEX",
+      "drive_file_id": "1Y-dekip5Bgh6m-gIdzXeFFUF3atEqXMt",
+      "web_view_link": "https://docs.google.com/document/d/1Y-dekip5Bgh6m-gIdzXeFFUF3atEqXMt/edit?usp=drivesdk",
+      "size_bytes": 5615,
+      "md5_checksum": "78223414d9b13e465a410c20e3d41cf4",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/ASSET_LIBRARY_INTEGRITY_REPORT.md",
+      "drive_folder": "00_MASTER_INDEX",
+      "drive_file_id": "1e6R8oRHs64qJ4HVQdq50iYxTxunGi2so",
+      "web_view_link": "https://docs.google.com/document/d/1e6R8oRHs64qJ4HVQdq50iYxTxunGi2so/edit?usp=drivesdk",
+      "size_bytes": 39841,
+      "md5_checksum": "bbf23159bb8398f32a141de7d91e9002",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/ASSET_NAMING_CONVENTIONS_AND_VERSION_HISTORY.md",
+      "drive_folder": "00_MASTER_INDEX",
+      "drive_file_id": "1uN2N7Di2mCgThiNK2PEuvBEFnJYFxaN_",
+      "web_view_link": "https://docs.google.com/document/d/1uN2N7Di2mCgThiNK2PEuvBEFnJYFxaN_/edit?usp=drivesdk",
+      "size_bytes": 5209,
+      "md5_checksum": "8700346c365249bdce1c8aa44b6a93f6",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/previews/01_preview_characters.png",
+      "drive_folder": "00_MASTER_INDEX/Preview Contact Sheets",
+      "drive_file_id": "1qya548qLb3RAt_7kyM2kGsftlUlEWp-C",
+      "web_view_link": "https://drive.google.com/file/d/1qya548qLb3RAt_7kyM2kGsftlUlEWp-C/view?usp=drivesdk",
+      "size_bytes": 315594,
+      "md5_checksum": "d602665ba831c367c80f97ef84f85e89",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/previews/02_preview_environments_and_atlas.png",
+      "drive_folder": "00_MASTER_INDEX/Preview Contact Sheets",
+      "drive_file_id": "1z8NBw_5ZzU0NY7DXJ6UkYwxYQzkPhICK",
+      "web_view_link": "https://drive.google.com/file/d/1z8NBw_5ZzU0NY7DXJ6UkYwxYQzkPhICK/view?usp=drivesdk",
+      "size_bytes": 1882643,
+      "md5_checksum": "301bc413a734f81bcea815abea93aa10",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/previews/03_preview_terrain_tiles_and_sand.png",
+      "drive_folder": "00_MASTER_INDEX/Preview Contact Sheets",
+      "drive_file_id": "1Gf5Q4xci4Qdjufzx8yzKGwWlhT_El6fm",
+      "web_view_link": "https://drive.google.com/file/d/1Gf5Q4xci4Qdjufzx8yzKGwWlhT_El6fm/view?usp=drivesdk",
+      "size_bytes": 384433,
+      "md5_checksum": "ddf285bda379f387fc16746b4f0c8599",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/previews/04_preview_flora_and_trees.png",
+      "drive_folder": "00_MASTER_INDEX/Preview Contact Sheets",
+      "drive_file_id": "19R8vaCypErSe3fmhlWg0lTbBpGGxY5AT",
+      "web_view_link": "https://drive.google.com/file/d/19R8vaCypErSe3fmhlWg0lTbBpGGxY5AT/view?usp=drivesdk",
+      "size_bytes": 699142,
+      "md5_checksum": "204a5ca1cc476cefc362c5e750869166",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/previews/05_preview_fauna_and_wildlife.png",
+      "drive_folder": "00_MASTER_INDEX/Preview Contact Sheets",
+      "drive_file_id": "1qibEkL06s37tLYE7QdEUEQ8VAvgtgT57",
+      "web_view_link": "https://drive.google.com/file/d/1qibEkL06s37tLYE7QdEUEQ8VAvgtgT57/view?usp=drivesdk",
+      "size_bytes": 7606,
+      "md5_checksum": "a02d88da33d7d99d3585804a6cc127fc",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/previews/06_preview_props_and_landmarks.png",
+      "drive_folder": "00_MASTER_INDEX/Preview Contact Sheets",
+      "drive_file_id": "1oNv77GjntZuLsabD-np-Hk3vvXjWm9wB",
+      "web_view_link": "https://drive.google.com/file/d/1oNv77GjntZuLsabD-np-Hk3vvXjWm9wB/view?usp=drivesdk",
+      "size_bytes": 170845,
+      "md5_checksum": "314487cb5bce73c01e39093abb64f6a8",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/previews/07_preview_vfx_and_lighting.png",
+      "drive_folder": "00_MASTER_INDEX/Preview Contact Sheets",
+      "drive_file_id": "1CF1tNkDeqeS86w22RRioqAqmVTGAu5X1",
+      "web_view_link": "https://drive.google.com/file/d/1CF1tNkDeqeS86w22RRioqAqmVTGAu5X1/view?usp=drivesdk",
+      "size_bytes": 226355,
+      "md5_checksum": "90f433a720204613ba547649b83e0477",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/previews/08_preview_audio_and_ui_card.png",
+      "drive_folder": "00_MASTER_INDEX/Preview Contact Sheets",
+      "drive_file_id": "1iFB-LwHqTzs-8dVjqZRjL4IZDeGn2kSl",
+      "web_view_link": "https://drive.google.com/file/d/1iFB-LwHqTzs-8dVjqZRjL4IZDeGn2kSl/view?usp=drivesdk",
+      "size_bytes": 21722,
+      "md5_checksum": "de9acad2ed971574b6d2a6ca57083be6",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/previews/09_preview_reference_and_qa_proofs.png",
+      "drive_folder": "00_MASTER_INDEX/Preview Contact Sheets",
+      "drive_file_id": "17Wnea84lyo9eeP1pM5LeN6WCGCl8lrdj",
+      "web_view_link": "https://drive.google.com/file/d/17Wnea84lyo9eeP1pM5LeN6WCGCl8lrdj/view?usp=drivesdk",
+      "size_bytes": 1375445,
+      "md5_checksum": "43eaed2694b525dcd2a135358a8b14de",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-library/previews/10_preview_archive_and_historical_studies.png",
+      "drive_folder": "00_MASTER_INDEX/Preview Contact Sheets",
+      "drive_file_id": "1XjNIRlE4Ec998Dsuo37rqPnZNgaoxLlx",
+      "web_view_link": "https://drive.google.com/file/d/1XjNIRlE4Ec998Dsuo37rqPnZNgaoxLlx/view?usp=drivesdk",
+      "size_bytes": 860341,
+      "md5_checksum": "00ee651e6f88b40b05b0a3574078bb11",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/art-direction/mara_lin_v1_vs_v2_comparison.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/Before and After",
+      "drive_file_id": "1z1ZUEg-gWiqWISOj26T2T5PuZAfJGCww",
+      "web_view_link": "https://drive.google.com/file/d/1z1ZUEg-gWiqWISOj26T2T5PuZAfJGCww/view?usp=drivesdk",
+      "size_bytes": 78967,
+      "md5_checksum": "820705a0ee76e0830dcef0084f7c9442",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/qa_evidence/qa_ast001_biome_poses_3x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1NROUdJslKQ4kBD5RuSi57vxHxan-eBCm",
+      "web_view_link": "https://drive.google.com/file/d/1NROUdJslKQ4kBD5RuSi57vxHxan-eBCm/view?usp=drivesdk",
+      "size_bytes": 1106452,
+      "md5_checksum": "0488a313b8117029884855f2a7e73bb0",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/qa_evidence/scene_a_drop_pod_hero_spawn_480x270_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1uODc1hxtCy282yN-yshQTeJG4QDUeP8w",
+      "web_view_link": "https://drive.google.com/file/d/1uODc1hxtCy282yN-yshQTeJG4QDUeP8w/view?usp=drivesdk",
+      "size_bytes": 518773,
+      "md5_checksum": "e4164b4af398d74ec4821740f7178e57",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/qa_evidence/scene_a_drop_pod_hero_spawn_960x540_2x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1yVuJYLu44-vUdJ2-kT17a_Dp2Imu7DSw",
+      "web_view_link": "https://drive.google.com/file/d/1yVuJYLu44-vUdJ2-kT17a_Dp2Imu7DSw/view?usp=drivesdk",
+      "size_bytes": 2074363,
+      "md5_checksum": "152d54969163224f5c84f069753cfe1b",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/qa_evidence/scene_b_coast_ecotone_cutaway_480x270_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "10LcYhYZPcLsNf7B5yCPHIXNeqtwku41N",
+      "web_view_link": "https://drive.google.com/file/d/10LcYhYZPcLsNf7B5yCPHIXNeqtwku41N/view?usp=drivesdk",
+      "size_bytes": 518773,
+      "md5_checksum": "96a7e5464cbf98a0d0a18b489fd770ad",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/qa_evidence/scene_b_coast_ecotone_cutaway_960x540_2x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1M-RhwWIwXlfdYOwH1aSOV69Ae-cFo14a",
+      "web_view_link": "https://drive.google.com/file/d/1M-RhwWIwXlfdYOwH1aSOV69Ae-cFo14a/view?usp=drivesdk",
+      "size_bytes": 2074363,
+      "md5_checksum": "5bed393b452fbbf1fd2859ea85f20ee7",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/qa_evidence/scene_c_twilight_night_biolum_480x270_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1emOdeT3t8TElVLvPhr1xWfckgg1X9BUV",
+      "web_view_link": "https://drive.google.com/file/d/1emOdeT3t8TElVLvPhr1xWfckgg1X9BUV/view?usp=drivesdk",
+      "size_bytes": 518773,
+      "md5_checksum": "54cb1c042e6874f29f2354e5d76290a1",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/qa_evidence/scene_c_twilight_night_biolum_960x540_2x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1qlhCRG4wyu3Yb8yJzPEZ1A9WuTZipNIu",
+      "web_view_link": "https://drive.google.com/file/d/1qlhCRG4wyu3Yb8yJzPEZ1A9WuTZipNIu/view?usp=drivesdk",
+      "size_bytes": 2074363,
+      "md5_checksum": "29e3fd1ba29d221479d979c0cb1b9b94",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_balanced_coastal_light_after_med_640x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "19edc3cy4abxq-7SMROdyVCB1cjhGnHsJ",
+      "web_view_link": "https://drive.google.com/file/d/19edc3cy4abxq-7SMROdyVCB1cjhGnHsJ/view?usp=drivesdk",
+      "size_bytes": 451549,
+      "md5_checksum": "585e9282acd4b10d2f2febef63d2903f",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_balanced_coastal_light_before_640x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1OFx7o0nGqUIrhWFZyIkcbC27CWQqNILj",
+      "web_view_link": "https://drive.google.com/file/d/1OFx7o0nGqUIrhWFZyIkcbC27CWQqNILj/view?usp=drivesdk",
+      "size_bytes": 372378,
+      "md5_checksum": "01e848129d8374909cda3f786a63ee0f",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_balanced_coastal_light_before_vs_after_1282x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/Before and After",
+      "drive_file_id": "1bQ769WQDaurgjERDQaqTBDVU3kgnV6JB",
+      "web_view_link": "https://drive.google.com/file/d/1bQ769WQDaurgjERDQaqTBDVU3kgnV6JB/view?usp=drivesdk",
+      "size_bytes": 842302,
+      "md5_checksum": "ae7888d1c1c6efe4505d13e10e4bde49",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_dense_canopy_shade_after_med_640x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1ul8OqjeJjONCyJ6AaqPryoyu6jF7t8sP",
+      "web_view_link": "https://drive.google.com/file/d/1ul8OqjeJjONCyJ6AaqPryoyu6jF7t8sP/view?usp=drivesdk",
+      "size_bytes": 538056,
+      "md5_checksum": "1abe275977d655450ef3c1d247d3885e",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_dense_canopy_shade_before_640x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1FtHIP1Aj5LQC9sCYk3CBUyP8WgmkLeWt",
+      "web_view_link": "https://drive.google.com/file/d/1FtHIP1Aj5LQC9sCYk3CBUyP8WgmkLeWt/view?usp=drivesdk",
+      "size_bytes": 497590,
+      "md5_checksum": "d88bef6d0febfbbf6839a26ab558bc28",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_dense_canopy_shade_before_vs_after_1282x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/Before and After",
+      "drive_file_id": "169hXE2V7kULUCCc-rlkjjyDeIyK4Addz",
+      "web_view_link": "https://drive.google.com/file/d/169hXE2V7kULUCCc-rlkjjyDeIyK4Addz/view?usp=drivesdk",
+      "size_bytes": 1062791,
+      "md5_checksum": "1ec8a84b2c4cd1ac9ee165a101caf6b6",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_full_showcase_1152x720_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/Approved Reference Images",
+      "drive_file_id": "1tEdpMFX-LZo0GodrNHcgkq3tMv5FuV3E",
+      "web_view_link": "https://drive.google.com/file/d/1tEdpMFX-LZo0GodrNHcgkq3tMv5FuV3E/view?usp=drivesdk",
+      "size_bytes": 1800841,
+      "md5_checksum": "82c122cb0d5b84318601a09c45496985",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_quality_high_640x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1Y8e0SlldXIdoX4xDJaxjXb4jgNIKkaYr",
+      "web_view_link": "https://drive.google.com/file/d/1Y8e0SlldXIdoX4xDJaxjXb4jgNIKkaYr/view?usp=drivesdk",
+      "size_bytes": 554160,
+      "md5_checksum": "59a5dc1e38f37107b986b4d011e2ee4b",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_quality_low_640x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1NOiF5cbT5flfr-GWvS8Vx_WUKfQ4_NUa",
+      "web_view_link": "https://drive.google.com/file/d/1NOiF5cbT5flfr-GWvS8Vx_WUKfQ4_NUa/view?usp=drivesdk",
+      "size_bytes": 544654,
+      "md5_checksum": "25adfb503fe9718315a507a3da7812d8",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_quality_low_med_high_1924x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/Asset Sheets",
+      "drive_file_id": "17nTNeTIxgQtL6Ax2yMi4burZ0QYvuTOP",
+      "web_view_link": "https://drive.google.com/file/d/17nTNeTIxgQtL6Ax2yMi4burZ0QYvuTOP/view?usp=drivesdk",
+      "size_bytes": 1560420,
+      "md5_checksum": "42486e49f623f83df30307f03da347d9",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_quality_med_640x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1VuW-0RI7WsaeHSjfbZdp6koREboT7umt",
+      "web_view_link": "https://drive.google.com/file/d/1VuW-0RI7WsaeHSjfbZdp6koREboT7umt/view?usp=drivesdk",
+      "size_bytes": 554953,
+      "md5_checksum": "1b4fcc0bf8eb809a71fbbe329b9c21d5",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_sunlight_breaking_canopy_after_med_640x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1YlNK5gB7YZSki664MHNp1yCbWk6NSMC3",
+      "web_view_link": "https://drive.google.com/file/d/1YlNK5gB7YZSki664MHNp1yCbWk6NSMC3/view?usp=drivesdk",
+      "size_bytes": 554953,
+      "md5_checksum": "1b4fcc0bf8eb809a71fbbe329b9c21d5",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_sunlight_breaking_canopy_before_640x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_file_id": "1g0cwGxzHJFDpm7Rh8Cli9gNibftHcCMF",
+      "web_view_link": "https://drive.google.com/file/d/1g0cwGxzHJFDpm7Rh8Cli9gNibftHcCMF/view?usp=drivesdk",
+      "size_bytes": 507347,
+      "md5_checksum": "829fa1cbbf0c568e76d22d517a9cab73",
+      "md5_verified_exact": true
+    },
+    {
+      "local_path": "docs/asset-production/v130_lighting_review/v130_sunlight_breaking_canopy_before_vs_after_1282x360_1x.png",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/Before and After",
+      "drive_file_id": "1WDoG7klCL7nUOaqaOvS8MZ6r_7_P2vYI",
+      "web_view_link": "https://drive.google.com/file/d/1WDoG7klCL7nUOaqaOvS8MZ6r_7_P2vYI/view?usp=drivesdk",
+      "size_bytes": 1091326,
+      "md5_checksum": "07c2ec489fddb8def400843446cdec0b",
+      "md5_verified_exact": true
+    }
+  ],
+  "pending_uploads": [
+    {
+      "source_path": "docs/world-atlas-v140/maps_v14_1/01_planetary_master_map_v14_1_2048x1152.png",
+      "name": "01_planetary_master_map_v14_1_2048x1152.png",
+      "drive_folder": "02_ENVIRONMENTS/Other Approved Regions",
+      "drive_parent_id": "1_KD90fT9h4QaGbAO27SkgYOTE-2gwd1W",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-ENV-0002 | V14.1 | USER_APPROVED | SHA256:76851fd8f8590de9"
+    },
+    {
+      "source_path": "docs/world-atlas-v140/maps_v14_1/02b_regional_atlas_eastern_veridia_v14_1_1600x1080.png",
+      "name": "02b_regional_atlas_eastern_veridia_v14_1_1600x1080.png",
+      "drive_folder": "02_ENVIRONMENTS/Basalt Steppe",
+      "drive_parent_id": "1oNd5DBmKaygEqJOxjhGioJtXYFo6tu4D",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-ENV-0004 | V14.1 | USER_APPROVED | SHA256:95345c6526115b35"
+    },
+    {
+      "source_path": "game/assets/icon.svg",
+      "name": "icon.svg",
+      "drive_folder": "09_UI_AND_INTERFACE/Icons",
+      "drive_parent_id": "1JHQR9ml473MQqj4r15Iv9PxkyapPSy_x",
+      "mime_type": "image/svg+xml",
+      "covers_asset_count": 1,
+      "description": "VS-UI-0001 | M01 | PRODUCTION_APPROVED | SHA256:aa2b4cd7f5c6c313"
+    },
+    {
+      "source_path": "game/assets/characters/player/char_mara_lin_sheet.png",
+      "name": "char_mara_lin_sheet.png",
+      "drive_folder": "12_ARCHIVE_AND_SUPERSEDED/Previous Versions",
+      "drive_parent_id": "1npLcYG4tmk96TQ12VECn_mJ8S50u3u3E",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "AST-001 | M01 | SUPERSEDED | SHA256:e28112afd0e546b1"
+    },
+    {
+      "source_path": "game/assets/characters/player/mara_lin_concept_128x128_v2.png",
+      "name": "mara_lin_concept_128x128_v2.png",
+      "drive_folder": "01_CHARACTERS/Mara",
+      "drive_parent_id": "1l3x5AbnLztmVnH9nhCiV3QuxrZdGU2vS",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-CHAR-0002 | V3 | STUDY | SHA256:0670749526e31ffc"
+    },
+    {
+      "source_path": "game/assets/characters/player/mara_original/char_idle_88x88_8x4.png",
+      "name": "char_idle_88x88_8x4.png",
+      "drive_folder": "01_CHARACTERS/Mara",
+      "drive_parent_id": "1l3x5AbnLztmVnH9nhCiV3QuxrZdGU2vS",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-CHAR-0020 | V7.3-V8.0 | PRODUCTION_APPROVED | SHA256:3f1af2382e43545d"
+    },
+    {
+      "source_path": "game/assets/characters/player/mara_original/char_running_88x88_8x4.png",
+      "name": "char_running_88x88_8x4.png",
+      "drive_folder": "01_CHARACTERS/Mara",
+      "drive_parent_id": "1l3x5AbnLztmVnH9nhCiV3QuxrZdGU2vS",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-CHAR-0021 | V7.3-V8.0 | PRODUCTION_APPROVED | SHA256:a08a8bfd95f044a5"
+    },
+    {
+      "source_path": "game/assets/characters/player/mara_original/char_walking_88x88_8x4.png",
+      "name": "char_walking_88x88_8x4.png",
+      "drive_folder": "01_CHARACTERS/Mara",
+      "drive_parent_id": "1l3x5AbnLztmVnH9nhCiV3QuxrZdGU2vS",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-CHAR-0022 | V7.3-V8.0 | PRODUCTION_APPROVED | SHA256:202c20c0826f64c9"
+    },
+    {
+      "source_path": "game/assets/v73_open_world_playability_study/character_source_original/A_highly_detailed_full-body_pixel_121240.zip",
+      "name": "A_highly_detailed_full-body_pixel_121240.zip",
+      "drive_folder": "10_EDITABLE_SOURCE_FILES/Original Artwork Sources",
+      "drive_parent_id": "17Z0OU1iVJFyDPq-dBhoSqb6W_mK-UMF_",
+      "mime_type": "application/zip",
+      "covers_asset_count": 1,
+      "description": "VS-SRC-0070 | V7.3 | USER_APPROVED | SHA256:56cc3179177be5d3"
+    },
+    {
+      "source_path": "game/assets/world/broken_shore/v90_broken_shore_floor_2304x1536.png",
+      "name": "v90_broken_shore_floor_2304x1536.png",
+      "drive_folder": "02_ENVIRONMENTS/Broken Shore",
+      "drive_parent_id": "1Q9zgIssHa2BYcRpunfPQF7GmMQWy3Ksp",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-ENV-0013 | V9.0 | PRODUCTION_APPROVED | SHA256:8f09f2e4c55357c9"
+    },
+    {
+      "source_path": "game/assets/world/broken_shore/animated/coastal_fauna_24x20_4x2.png",
+      "name": "coastal_fauna_24x20_4x2.png",
+      "drive_folder": "05_FAUNA/Creatures",
+      "drive_parent_id": "15Z3xb-XV76oW2RoRP0LaUBvN1dWHIBuu",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-FAU-0001 | V9.0 | PRODUCTION_APPROVED | SHA256:8467efe6d093a067"
+    },
+    {
+      "source_path": "game/assets/world/broken_shore/animated/coastal_spore_moths_16x16_4x2.png",
+      "name": "coastal_spore_moths_16x16_4x2.png",
+      "drive_folder": "05_FAUNA/Animation Sheets",
+      "drive_parent_id": "1HL2tYxOiIkUXEMCRQif8oMLdvVumRXvy",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-FAU-0002 | V10.0 | PRODUCTION_APPROVED | SHA256:0e2d2e5d94f86b80"
+    },
+    {
+      "source_path": "game/assets/world/broken_shore/sand_artisanal/v120_artisanal_sand_master_atlas_256x320.png",
+      "name": "v120_artisanal_sand_master_atlas_256x320.png",
+      "drive_folder": "03_TERRAIN_AND_TILES/Sand",
+      "drive_parent_id": "1-ECQxFrBb0LVJTvMTurSqZBc6nFj-QDU",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-TER-0015 | V12.0 | PRODUCTION_APPROVED | SHA256:c82bb46ac466b913"
+    },
+    {
+      "source_path": "game/assets/world/broken_shore/sprites/coastal_driftwood_log.png",
+      "name": "coastal_driftwood_log.png",
+      "drive_folder": "04_FLORA/Other Vegetation",
+      "drive_parent_id": "1NUjwKd2f8sm8mPrxlQ9Q_JTOy91Lb57n",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-FLR-0003 | V9.0 | PRODUCTION_APPROVED | SHA256:7ab61020460cae0b"
+    },
+    {
+      "source_path": "game/assets/world/broken_shore/sprites/meridian_wreck_hull.png",
+      "name": "meridian_wreck_hull.png",
+      "drive_folder": "06_PROPS_AND_LANDMARKS/Wreckage",
+      "drive_parent_id": "1Fyy78nlLXcn1QKlkJdUX1lE9oO7Nx48c",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-PRP-0008 | V9.0 | PRODUCTION_APPROVED | SHA256:e1464c8431b4d087"
+    },
+    {
+      "source_path": "game/assets/world/flora/prop_rimlands_flora_sheet.png",
+      "name": "prop_rimlands_flora_sheet.png",
+      "drive_folder": "04_FLORA/Flowers",
+      "drive_parent_id": "1JuVL5DA2B6947_kGMhw03CdjmRG9haFG",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "AST-005 | M01 | PRODUCTION_APPROVED | SHA256:57a9c02e984ec858"
+    },
+    {
+      "source_path": "game/assets/world/immersion/sprites/metallic_blight_crust.png",
+      "name": "metallic_blight_crust.png",
+      "drive_folder": "06_PROPS_AND_LANDMARKS/Environmental Props",
+      "drive_parent_id": "1qOo4dGmqDlMyP3rE70rvbNY-LbgaSYly",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-PRP-0009 | V11.0 | PRODUCTION_APPROVED | SHA256:b737cc1ed3f068ac"
+    },
+    {
+      "source_path": "game/assets/world/immersion/sprites/mycelial_luminous_seam.png",
+      "name": "mycelial_luminous_seam.png",
+      "drive_folder": "04_FLORA/Fungi",
+      "drive_parent_id": "1nmcc1mRG48vWv4oeEArqpqih-waGWFw0",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-FLR-0008 | V11.0 | PRODUCTION_APPROVED | SHA256:be3c1b8e983dc613"
+    },
+    {
+      "source_path": "game/assets/world/living_forest/sprites/living_critters_12x12_4x3.png",
+      "name": "living_critters_12x12_4x3.png",
+      "drive_folder": "05_FAUNA/Wildlife",
+      "drive_parent_id": "10vJx-nY45ZLEM0xJyNpSuMQA5wzAZjSB",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-FAU-0003 | V8.0 | PRODUCTION_APPROVED | SHA256:3c18ca995dd42ea4"
+    },
+    {
+      "source_path": "game/assets/world/living_forest/sprites/v80_living_floor_2304x1536.png",
+      "name": "v80_living_floor_2304x1536.png",
+      "drive_folder": "02_ENVIRONMENTS/Living Forest",
+      "drive_parent_id": "10G8MmfUhpDR-LuprzvVZQkWLiZcBWx5e",
+      "mime_type": "image/png",
+      "covers_asset_count": 1,
+      "description": "VS-ENV-0015 | V8.0 | PRODUCTION_APPROVED | SHA256:a0f8c534d6070400"
+    },
+    {
+      "source_path": "game/audio/sfx/glider_mimic_call.wav",
+      "name": "glider_mimic_call.wav",
+      "drive_folder": "08_AUDIO/Wildlife",
+      "drive_parent_id": "1XC8rztFV_WjDfeKScUMjZqvlBzVTEpOI",
+      "mime_type": "audio/wav",
+      "covers_asset_count": 1,
+      "description": "VS-AUD-0007 | V11.0 | PRODUCTION_APPROVED | SHA256:19947ad8d08b801c"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/01_characters__character_animations__11_files.zip",
+      "name": "01_characters__character_animations__11_files.zip",
+      "drive_folder": "01_CHARACTERS/Character Animations",
+      "drive_parent_id": "19xEB5cFEhUO-O_e3hlByV_hepwR01AU5",
+      "mime_type": "application/zip",
+      "covers_asset_count": 11,
+      "description": "Lossless archive for 01_CHARACTERS/Character Animations (11 files, verified byte-exact) | SHA256:c0d360253f5c3a7f"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/01_characters__character_variants__7_files.zip",
+      "name": "01_characters__character_variants__7_files.zip",
+      "drive_folder": "01_CHARACTERS/Character Variants",
+      "drive_parent_id": "1swjuDmZEZk6Zh8PBEtXG4rFAE4As8TYO",
+      "mime_type": "application/zip",
+      "covers_asset_count": 7,
+      "description": "Lossless archive for 01_CHARACTERS/Character Variants (7 files, verified byte-exact) | SHA256:555d345c839cf3cf"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/02_environments__broken_shore__2_files.zip",
+      "name": "02_environments__broken_shore__2_files.zip",
+      "drive_folder": "02_ENVIRONMENTS/Broken Shore",
+      "drive_parent_id": "1Q9zgIssHa2BYcRpunfPQF7GmMQWy3Ksp",
+      "mime_type": "application/zip",
+      "covers_asset_count": 2,
+      "description": "Lossless archive for 02_ENVIRONMENTS/Broken Shore (2 files, verified byte-exact) | SHA256:328d7679e17052d2"
+    },
+    {
+      "source_path": "game/assets/world/living_forest/data/living_ecosystem_data.json",
+      "name": "living_ecosystem_data.json",
+      "drive_folder": "02_ENVIRONMENTS/Living Forest",
+      "drive_parent_id": "10G8MmfUhpDR-LuprzvVZQkWLiZcBWx5e",
+      "mime_type": "application/json",
+      "covers_asset_count": 1,
+      "description": "VS-ENV-0014 | V8.0 | PRODUCTION_APPROVED | SHA256:7db2acef8ef709e2"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/02_environments__other_approved_regions__8_files.zip",
+      "name": "02_environments__other_approved_regions__8_files.zip",
+      "drive_folder": "02_ENVIRONMENTS/Other Approved Regions",
+      "drive_parent_id": "1_KD90fT9h4QaGbAO27SkgYOTE-2gwd1W",
+      "mime_type": "application/zip",
+      "covers_asset_count": 8,
+      "description": "Lossless archive for 02_ENVIRONMENTS/Other Approved Regions (8 files, verified byte-exact) | SHA256:a58d715d345fe736"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/03_terrain_and_tiles__grass__2_files.zip",
+      "name": "03_terrain_and_tiles__grass__2_files.zip",
+      "drive_folder": "03_TERRAIN_AND_TILES/Grass",
+      "drive_parent_id": "1RU5deXZFEVctbt3AsCeuS7onpe14zHQ3",
+      "mime_type": "application/zip",
+      "covers_asset_count": 2,
+      "description": "Lossless archive for 03_TERRAIN_AND_TILES/Grass (2 files, verified byte-exact) | SHA256:28a51e9624a0fac8"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/03_terrain_and_tiles__rocks_and_cliffs__11_files.zip",
+      "name": "03_terrain_and_tiles__rocks_and_cliffs__11_files.zip",
+      "drive_folder": "03_TERRAIN_AND_TILES/Rocks and Cliffs",
+      "drive_parent_id": "1sTJ0fkVo4YQl7Anc_U5WJ_NbhahP5ioE",
+      "mime_type": "application/zip",
+      "covers_asset_count": 11,
+      "description": "Lossless archive for 03_TERRAIN_AND_TILES/Rocks and Cliffs (11 files, verified byte-exact) | SHA256:6e63ca6908e1efd5"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/03_terrain_and_tiles__sand__11_files.zip",
+      "name": "03_terrain_and_tiles__sand__11_files.zip",
+      "drive_folder": "03_TERRAIN_AND_TILES/Sand",
+      "drive_parent_id": "1-ECQxFrBb0LVJTvMTurSqZBc6nFj-QDU",
+      "mime_type": "application/zip",
+      "covers_asset_count": 11,
+      "description": "Lossless archive for 03_TERRAIN_AND_TILES/Sand (11 files, verified byte-exact) | SHA256:492e75dbb092ee31"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/03_terrain_and_tiles__soil_and_ground__3_files.zip",
+      "name": "03_terrain_and_tiles__soil_and_ground__3_files.zip",
+      "drive_folder": "03_TERRAIN_AND_TILES/Soil and Ground",
+      "drive_parent_id": "1luhl2F0ZDz32iS1ve0_NH7NHIttq4xET",
+      "mime_type": "application/zip",
+      "covers_asset_count": 3,
+      "description": "Lossless archive for 03_TERRAIN_AND_TILES/Soil and Ground (3 files, verified byte-exact) | SHA256:244f5eca43a3f969"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/03_terrain_and_tiles__water_and_shorelines__3_files.zip",
+      "name": "03_terrain_and_tiles__water_and_shorelines__3_files.zip",
+      "drive_folder": "03_TERRAIN_AND_TILES/Water and Shorelines",
+      "drive_parent_id": "1xfHhUmGdu-wQfaMK6TV9arrudfZEFJkr",
+      "mime_type": "application/zip",
+      "covers_asset_count": 3,
+      "description": "Lossless archive for 03_TERRAIN_AND_TILES/Water and Shorelines (3 files, verified byte-exact) | SHA256:f47f698a81a76fdf"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/04_flora__plants__14_files.zip",
+      "name": "04_flora__plants__14_files.zip",
+      "drive_folder": "04_FLORA/Plants",
+      "drive_parent_id": "1vjX4cy8Iq2mii1lkbSrOeGS4txMH4tOC",
+      "mime_type": "application/zip",
+      "covers_asset_count": 14,
+      "description": "Lossless archive for 04_FLORA/Plants (14 files, verified byte-exact) | SHA256:512ac46e055513e1"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/04_flora__trees__18_files.zip",
+      "name": "04_flora__trees__18_files.zip",
+      "drive_folder": "04_FLORA/Trees",
+      "drive_parent_id": "1RMsgRmG3b_bPR21P852lIpslug0GGRm9",
+      "mime_type": "application/zip",
+      "covers_asset_count": 18,
+      "description": "Lossless archive for 04_FLORA/Trees (18 files, verified byte-exact) | SHA256:b62534361fc6038c"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/06_props_and_landmarks__equipment__4_files.zip",
+      "name": "06_props_and_landmarks__equipment__4_files.zip",
+      "drive_folder": "06_PROPS_AND_LANDMARKS/Equipment",
+      "drive_parent_id": "1vKBggdSJmgWjWzEyuQju1SK0KNJAdRLv",
+      "mime_type": "application/zip",
+      "covers_asset_count": 4,
+      "description": "Lossless archive for 06_PROPS_AND_LANDMARKS/Equipment (4 files, verified byte-exact) | SHA256:c7518bfa36231723"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/06_props_and_landmarks__structures__3_files.zip",
+      "name": "06_props_and_landmarks__structures__3_files.zip",
+      "drive_folder": "06_PROPS_AND_LANDMARKS/Structures",
+      "drive_parent_id": "19GV3r1slsQjpQIHXsnMG7og_H1Zd79BK",
+      "mime_type": "application/zip",
+      "covers_asset_count": 3,
+      "description": "Lossless archive for 06_PROPS_AND_LANDMARKS/Structures (3 files, verified byte-exact) | SHA256:71827a45eaf5ea48"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/06_props_and_landmarks__wreckage__3_files.zip",
+      "name": "06_props_and_landmarks__wreckage__3_files.zip",
+      "drive_folder": "06_PROPS_AND_LANDMARKS/Wreckage",
+      "drive_parent_id": "1Fyy78nlLXcn1QKlkJdUX1lE9oO7Nx48c",
+      "mime_type": "application/zip",
+      "covers_asset_count": 3,
+      "description": "Lossless archive for 06_PROPS_AND_LANDMARKS/Wreckage (3 files, verified byte-exact) | SHA256:4242e715ead8fa49"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/07_visual_effects__lighting__10_files.zip",
+      "name": "07_visual_effects__lighting__10_files.zip",
+      "drive_folder": "07_VISUAL_EFFECTS/Lighting",
+      "drive_parent_id": "1D1QpzWS2T72JY5zpA9tQc0yiAd1nWEXR",
+      "mime_type": "application/zip",
+      "covers_asset_count": 10,
+      "description": "Lossless archive for 07_VISUAL_EFFECTS/Lighting (10 files, verified byte-exact) | SHA256:a13639dea6d11636"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/07_visual_effects__particles__2_files.zip",
+      "name": "07_visual_effects__particles__2_files.zip",
+      "drive_folder": "07_VISUAL_EFFECTS/Particles",
+      "drive_parent_id": "1utbCowwBu_CQiKUYHlt0V2yJNGeB7uT1",
+      "mime_type": "application/zip",
+      "covers_asset_count": 2,
+      "description": "Lossless archive for 07_VISUAL_EFFECTS/Particles (2 files, verified byte-exact) | SHA256:f88889869a45c852"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/07_visual_effects__shaders__7_files.zip",
+      "name": "07_visual_effects__shaders__7_files.zip",
+      "drive_folder": "07_VISUAL_EFFECTS/Shaders",
+      "drive_parent_id": "1eU7hzI50qzRvio05K2_0kK_d6LvY6QHi",
+      "mime_type": "application/zip",
+      "covers_asset_count": 7,
+      "description": "Lossless archive for 07_VISUAL_EFFECTS/Shaders (7 files, verified byte-exact) | SHA256:dcd26c15b9de6f71"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/08_audio__ambient__3_files.zip",
+      "name": "08_audio__ambient__3_files.zip",
+      "drive_folder": "08_AUDIO/Ambient",
+      "drive_parent_id": "1ey1TIoz3xf3oNDamtn-0JWC-5GRlOyNN",
+      "mime_type": "application/zip",
+      "covers_asset_count": 3,
+      "description": "Lossless archive for 08_AUDIO/Ambient (3 files, verified byte-exact) | SHA256:666264c93c78cdf2"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/08_audio__effects__9_files.zip",
+      "name": "08_audio__effects__9_files.zip",
+      "drive_folder": "08_AUDIO/Effects",
+      "drive_parent_id": "1w3ZP9OrZE9m3O1zgdYD5FMfJ_ZkNI06i",
+      "mime_type": "application/zip",
+      "covers_asset_count": 9,
+      "description": "Lossless archive for 08_AUDIO/Effects (9 files, verified byte-exact) | SHA256:807e5fb114026cdc"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/09_ui_and_interface__hud__2_files.zip",
+      "name": "09_ui_and_interface__hud__2_files.zip",
+      "drive_folder": "09_UI_AND_INTERFACE/HUD",
+      "drive_parent_id": "12LvBRvmIe8QmSvegpMsnbfTZMa8zVSkZ",
+      "mime_type": "application/zip",
+      "covers_asset_count": 2,
+      "description": "Lossless archive for 09_UI_AND_INTERFACE/HUD (2 files, verified byte-exact) | SHA256:995975183e23eb82"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/10_editable_source_files__generator_sources__82_files.zip",
+      "name": "10_editable_source_files__generator_sources__82_files.zip",
+      "drive_folder": "10_EDITABLE_SOURCE_FILES/Generator Sources",
+      "drive_parent_id": "1ZgopZ9LGD4KRYlgKTn1hXjPB6o4WEA1I",
+      "mime_type": "application/zip",
+      "covers_asset_count": 82,
+      "description": "Lossless archive for 10_EDITABLE_SOURCE_FILES/Generator Sources (82 files, verified byte-exact) | SHA256:86530351e008d2e3"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/10_editable_source_files__original_artwork_sources__6_files.zip",
+      "name": "10_editable_source_files__original_artwork_sources__6_files.zip",
+      "drive_folder": "10_EDITABLE_SOURCE_FILES/Original Artwork Sources",
+      "drive_parent_id": "17Z0OU1iVJFyDPq-dBhoSqb6W_mK-UMF_",
+      "mime_type": "application/zip",
+      "covers_asset_count": 6,
+      "description": "Lossless archive for 10_EDITABLE_SOURCE_FILES/Original Artwork Sources (6 files, verified byte-exact) | SHA256:944d5473700a10d6"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/10_editable_source_files__other_editable_sources__3_files.zip",
+      "name": "10_editable_source_files__other_editable_sources__3_files.zip",
+      "drive_folder": "10_EDITABLE_SOURCE_FILES/Other Editable Sources",
+      "drive_parent_id": "1kMMGZ-BAUUeHShlegLoNw0CX3XDkIYph",
+      "mime_type": "application/zip",
+      "covers_asset_count": 3,
+      "description": "Lossless archive for 10_EDITABLE_SOURCE_FILES/Other Editable Sources (3 files, verified byte-exact) | SHA256:fd5d5ca18a0859f6"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/10_editable_source_files__vpf_sources__58_files.zip",
+      "name": "10_editable_source_files__vpf_sources__58_files.zip",
+      "drive_folder": "10_EDITABLE_SOURCE_FILES/VPF Sources",
+      "drive_parent_id": "1a9ogaFqwdCqsxsaoevmINIHjXsz8Y3dV",
+      "mime_type": "application/zip",
+      "covers_asset_count": 58,
+      "description": "Lossless archive for 10_EDITABLE_SOURCE_FILES/VPF Sources (58 files, verified byte-exact) | SHA256:166af920606898c3"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/11_reference_and_presentation__approved_reference_images__4_files.zip",
+      "name": "11_reference_and_presentation__approved_reference_images__4_files.zip",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/Approved Reference Images",
+      "drive_parent_id": "1CUB4m71YZT-hUejZ1pnbxnmY8o-XXbB3",
+      "mime_type": "application/zip",
+      "covers_asset_count": 4,
+      "description": "Lossless archive for 11_REFERENCE_AND_PRESENTATION/Approved Reference Images (4 files, verified byte-exact) | SHA256:2309d7ff6af8e1a8"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/11_reference_and_presentation__asset_sheets__4_files.zip",
+      "name": "11_reference_and_presentation__asset_sheets__4_files.zip",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/Asset Sheets",
+      "drive_parent_id": "1Nx0L37-Md1KvhZPZTJ3jIUqMKVTYYe1M",
+      "mime_type": "application/zip",
+      "covers_asset_count": 4,
+      "description": "Lossless archive for 11_REFERENCE_AND_PRESENTATION/Asset Sheets (4 files, verified byte-exact) | SHA256:dd7c8fd3293e05bb"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/11_reference_and_presentation__before_and_after__11_files.zip",
+      "name": "11_reference_and_presentation__before_and_after__11_files.zip",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/Before and After",
+      "drive_parent_id": "1uM_rYt6veSM6To5QCIYoYoAaG5GVTzNy",
+      "mime_type": "application/zip",
+      "covers_asset_count": 11,
+      "description": "Lossless archive for 11_REFERENCE_AND_PRESENTATION/Before and After (11 files, verified byte-exact) | SHA256:32f9d1fed4153308"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/11_reference_and_presentation__qa_composites__3_files.zip",
+      "name": "11_reference_and_presentation__qa_composites__3_files.zip",
+      "drive_folder": "11_REFERENCE_AND_PRESENTATION/QA Composites",
+      "drive_parent_id": "12Yxx1nraMUITlwo9gSG5uMrixTKfLdmB",
+      "mime_type": "application/zip",
+      "covers_asset_count": 3,
+      "description": "Lossless archive for 11_REFERENCE_AND_PRESENTATION/QA Composites (3 files, verified byte-exact) | SHA256:3bd3d3085462f4c3"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/12_archive_and_superseded__deprecated_assets__7_files.zip",
+      "name": "12_archive_and_superseded__deprecated_assets__7_files.zip",
+      "drive_folder": "12_ARCHIVE_AND_SUPERSEDED/Deprecated Assets",
+      "drive_parent_id": "1DjzH16wLxb-hKcPgT4uVo48woJcgSQ2C",
+      "mime_type": "application/zip",
+      "covers_asset_count": 7,
+      "description": "Lossless archive for 12_ARCHIVE_AND_SUPERSEDED/Deprecated Assets (7 files, verified byte-exact) | SHA256:ce1661d83818c729"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/12_archive_and_superseded__experimental_assets__324_files.zip",
+      "name": "12_archive_and_superseded__experimental_assets__324_files.zip",
+      "drive_folder": "12_ARCHIVE_AND_SUPERSEDED/Experimental Assets",
+      "drive_parent_id": "1MiCfqjcVxCCc82mXTk0qkXLxYAz3exxN",
+      "mime_type": "application/zip",
+      "covers_asset_count": 324,
+      "description": "Lossless archive for 12_ARCHIVE_AND_SUPERSEDED/Experimental Assets (324 files, verified byte-exact) | SHA256:2087862e8852ebeb"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/compact/12_archive_and_superseded__previous_versions__188_files.zip",
+      "name": "12_archive_and_superseded__previous_versions__188_files.zip",
+      "drive_folder": "12_ARCHIVE_AND_SUPERSEDED/Previous Versions",
+      "drive_parent_id": "1npLcYG4tmk96TQ12VECn_mJ8S50u3u3E",
+      "mime_type": "application/zip",
+      "covers_asset_count": 188,
+      "description": "Lossless archive for 12_ARCHIVE_AND_SUPERSEDED/Previous Versions (188 files, verified byte-exact) | SHA256:bfac45aba5ea46f7"
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/notes/README_BASALT_STEPPE_STATUS.md",
+      "name": "README_BASALT_STEPPE_STATUS.md",
+      "drive_folder": "02_ENVIRONMENTS/Basalt Steppe",
+      "drive_parent_id": "1oNd5DBmKaygEqJOxjhGioJtXYFo6tu4D",
+      "mime_type": "text/markdown",
+      "covers_asset_count": 0,
+      "description": "VERDANT SIGNAL Asset Library status note for 02_ENVIRONMENTS/Basalt Steppe."
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/notes/WEATHER_SYSTEM_STATUS.md",
+      "name": "WEATHER_SYSTEM_STATUS.md",
+      "drive_folder": "07_VISUAL_EFFECTS/Weather",
+      "drive_parent_id": "1aOKOe-h5zWynyVfuDdENQNgdvpMLhG5F",
+      "mime_type": "text/markdown",
+      "covers_asset_count": 0,
+      "description": "VERDANT SIGNAL Asset Library status note for 07_VISUAL_EFFECTS/Weather."
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/notes/WEATHER_AUDIO_STATUS.md",
+      "name": "WEATHER_AUDIO_STATUS.md",
+      "drive_folder": "08_AUDIO/Weather",
+      "drive_parent_id": "1TKYrGQdxtxJM5rFF_BazH001YHPNSQT6",
+      "mime_type": "text/markdown",
+      "covers_asset_count": 0,
+      "description": "VERDANT SIGNAL Asset Library status note for 08_AUDIO/Weather."
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/notes/MUSIC_STATUS.md",
+      "name": "MUSIC_STATUS.md",
+      "drive_folder": "08_AUDIO/Music",
+      "drive_parent_id": "1DukHQheTINV-zMmoQ_bE8eYnm5Lk-x3U",
+      "mime_type": "text/markdown",
+      "covers_asset_count": 0,
+      "description": "VERDANT SIGNAL Asset Library status note for 08_AUDIO/Music."
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/notes/MENUS_STATUS.md",
+      "name": "MENUS_STATUS.md",
+      "drive_folder": "09_UI_AND_INTERFACE/Menus",
+      "drive_parent_id": "13O7YW3sdUgIzHoJbpvsVE6SfLIsiL1bu",
+      "mime_type": "text/markdown",
+      "covers_asset_count": 0,
+      "description": "VERDANT SIGNAL Asset Library status note for 09_UI_AND_INTERFACE/Menus."
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/notes/INTERFACE_ELEMENTS_STATUS.md",
+      "name": "INTERFACE_ELEMENTS_STATUS.md",
+      "drive_folder": "09_UI_AND_INTERFACE/Interface Elements",
+      "drive_parent_id": "173ZfZm5-tLiZeUFczOjaLM0wqJpxWhPt",
+      "mime_type": "text/markdown",
+      "covers_asset_count": 0,
+      "description": "VERDANT SIGNAL Asset Library status note for 09_UI_AND_INTERFACE/Interface Elements."
+    },
+    {
+      "source_path": "/tmp/verdant_drive_compact_stage/notes/REJECTED_CANDIDATES_NOTES.md",
+      "name": "REJECTED_CANDIDATES_NOTES.md",
+      "drive_folder": "12_ARCHIVE_AND_SUPERSEDED/Rejected Candidates",
+      "drive_parent_id": "1bgllamD26vdcdHOrtoT1J4dT4wGl9RCW",
+      "mime_type": "text/markdown",
+      "covers_asset_count": 0,
+      "description": "VERDANT SIGNAL Asset Library status note for 12_ARCHIVE_AND_SUPERSEDED/Rejected Candidates."
+    }
+  ]
+}
