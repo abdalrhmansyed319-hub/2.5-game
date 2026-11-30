@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+[SMOKE] === VERDANT SIGNAL Production V13.0 Godot 4.7.2 Headless Smoke Runner ===
+[SMOKE] AudioBusLayout OK (7 buses)
+[SMOKE] InputMap actions verified (10 checked)
+[SMOKE] Scripts loaded: 27/27
+[SMOKE] Scenes loaded: 12/12
+[SMOKE] M01 Textures loaded: 7/7 (placeholders active: 0)
+[SMOKE] V8.0 Living World & Unmodified Mara assets verified (12 paths)
+[SMOKE] V9.0 Broken Shore assets verified (24 paths)
+[SMOKE] V10.0 Living World storytelling assets & audio verified (13 paths)
+[SMOKE] V11.0 Art of Immersion micro-storytelling sprites & audio verified (11 paths)
+[SMOKE] V12.0 Artisanal Sand collection verified (14 paths)
+[SMOKE] V13.0 Magical Lighting System & Showcase verified (16 paths)
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _ready (res://world/broken_shore/sand_showcase_preview.gd:27)
+         [1] _check_assets_and_tileset (res://tests/smoke_runner.gd:193)
+         [2] _ready (res://tests/smoke_runner.gd:82)
+[SMOKE] SandShowcasePreview OK (categories=10, tiling_sprites=225)
+[SMOKE] RimlandsTileSetBuilder OK (sources=2)
+
+PROJECT   : VERDANT SIGNAL — Oura-IV (Catalog K-419b)
+GODOT VER : 4.7.2-stable (custom_build) (Linux)
+RENDERER  : gl_compatibility (opengl3)
+GPU       :
+MONITOR   : 0x0 @ -1.0 Hz (640x360 scale: 0.00x / 0.00x)
+WINDOW    : 0x0 | Viewport: 640x360 (Integer Pixel-Perfect)
+AUDIO BUS : OK (7 buses)
+ART GATE  : V13 (16/16) + V12 (14/14) + V11 (11/11) + V10..V8 OK | 0/7 placeholders
+NEXT STEP : [ENTER]/[SPACE] Living World  |  [L] V13.0 Magical Lighting Showcase
+
+[SMOKE] BootDiagnostics instantiated & freed cleanly
+[SMOKE] WorldChunkStreamer active chunks: 9 (core 9 plus optional GLF halo)
+[SMOKE] VerdantBrokenShore stepped 12 ticks | tufts=60/1037 | fauna=14 | surface=dry_sand
+[SMOKE] VerdantLivingForest continuity verified | tufts=98/718 | critters=7 | mood=Golden Afternoon
+[SMOKE] V13.0 LAST-PRESSED 4-dir matrix PASSED (4/4 singles, 12/12 transitions, nested=true, mid=true, rapid=true, 16/16 masks)
+[SMOKE] V13.0 MagicalLightingShowcase verified | presets=4 | shafts(L/M/H)=2/5/6 | motes(L/M/H)=14/34/64
+[SMOKE] RESULT: PASS (0 smoke assertion failures)

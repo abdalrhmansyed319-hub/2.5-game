@@ -26,6 +26,15 @@ describe('V16.1 production wiring static checks (not gameplay)', () => {
     expect(streamer).toContain('crown_wide_b_flip.png');
     expect(streamer).toContain('[V161 PROFILE] load');
   });
+  it('validates GLF inputs before publishing a chunk and retains the previous ring on core failure', () => {
+    const streamer = read('game/world/world_chunk_streamer.gd');
+    expect(streamer).toContain('if is_glf and not _validate_glf_chunk(chunk_coord):');
+    expect(streamer).toContain('if not _load_glf_chunk(chunk_coord, prop_bucket):');
+    expect(streamer).toContain('if not core_ready:\n\t\treturn');
+    expect(streamer).toContain('_stream_retry_seconds = 2.0');
+    expect(streamer).toContain('get_parent().remove_child(bucket)');
+    expect(streamer).toContain('func get_streamed_node_count() -> int:');
+  });
   it('provides explicit production capture and gateway controls', () => {
     const world = read('game/world/rimlands_prototype.gd');
     expect(world).toContain('--capture-v161-proofs');

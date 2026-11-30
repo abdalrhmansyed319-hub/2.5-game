@@ -1,0 +1,744 @@
+WorkerThreadPool: 2 threads, 1 max low-priority.
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+Loading resource: res://audio/default_bus_layout.tres remapped: res://audio/default_bus_layout.tres
+Completed load for: 'res://audio/default_bus_layout.tres' remapped 'res://audio/default_bus_layout.tres' at thread -1
+CORE API HASH: 697775110
+EDITOR API HASH: 1696660745
+Loading resource: res://tests/v161_boundary_readiness.gd remapped: res://tests/v161_boundary_readiness.gd
+Loading resource: res://world/props/singing_reedwood_tree.tscn remapped: res://world/props/singing_reedwood_tree.tscn
+Loading resource: res://world/props/singing_reedwood_tree.gd remapped: res://world/props/singing_reedwood_tree.gd
+Loading resource: res://assets/characters/player/mara_original/char_idle_88x88_8x4.png remapped: res://assets/characters/player/mara_original/char_idle_88x88_8x4.png
+Loading resource: res://.godot/imported/char_idle_88x88_8x4.png-7189f145e963b59a9c2af959b4da1319.ctex remapped: res://.godot/imported/char_idle_88x88_8x4.png-7189f145e963b59a9c2af959b4da1319.ctex
+Completed load for: 'res://assets/characters/player/mara_original/char_idle_88x88_8x4.png' remapped 'res://assets/characters/player/mara_original/char_idle_88x88_8x4.png' at thread -1
+Loading resource: res://assets/characters/player/mara_original/char_walking_88x88_8x4.png remapped: res://assets/characters/player/mara_original/char_walking_88x88_8x4.png
+Loading resource: res://.godot/imported/char_walking_88x88_8x4.png-b42b457a0816f712e048591f8df65943.ctex remapped: res://.godot/imported/char_walking_88x88_8x4.png-b42b457a0816f712e048591f8df65943.ctex
+Completed load for: 'res://assets/characters/player/mara_original/char_walking_88x88_8x4.png' remapped 'res://assets/characters/player/mara_original/char_walking_88x88_8x4.png' at thread -1
+Loading resource: res://assets/characters/player/mara_original/char_running_88x88_8x4.png remapped: res://assets/characters/player/mara_original/char_running_88x88_8x4.png
+Loading resource: res://.godot/imported/char_running_88x88_8x4.png-18ae7231378e01879b29b925a1b660b6.ctex remapped: res://.godot/imported/char_running_88x88_8x4.png-18ae7231378e01879b29b925a1b660b6.ctex
+Completed load for: 'res://assets/characters/player/mara_original/char_running_88x88_8x4.png' remapped 'res://assets/characters/player/mara_original/char_running_88x88_8x4.png' at thread -1
+Completed load for: 'res://world/props/singing_reedwood_tree.gd' remapped 'res://world/props/singing_reedwood_tree.gd' at thread -1
+Completed load for: 'res://world/props/singing_reedwood_tree.tscn' remapped 'res://world/props/singing_reedwood_tree.tscn' at thread -1
+Loading resource: res://world/flora/flora_prop.tscn remapped: res://world/flora/flora_prop.tscn
+Loading resource: res://world/flora/flora_prop.gd remapped: res://world/flora/flora_prop.gd
+Completed load for: 'res://world/flora/flora_prop.gd' remapped 'res://world/flora/flora_prop.gd' at thread -1
+Completed load for: 'res://world/flora/flora_prop.tscn' remapped 'res://world/flora/flora_prop.tscn' at thread -1
+Loading resource: res://world/landmarks/drop_pod_clearing.tscn remapped: res://world/landmarks/drop_pod_clearing.tscn
+Loading resource: res://world/landmarks/drop_pod_clearing.gd remapped: res://world/landmarks/drop_pod_clearing.gd
+Completed load for: 'res://world/landmarks/drop_pod_clearing.gd' remapped 'res://world/landmarks/drop_pod_clearing.gd' at thread -1
+Completed load for: 'res://world/landmarks/drop_pod_clearing.tscn' remapped 'res://world/landmarks/drop_pod_clearing.tscn' at thread -1
+Completed load for: 'res://tests/v161_boundary_readiness.gd' remapped 'res://tests/v161_boundary_readiness.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://autoload/game_state.gd remapped: res://autoload/game_state.gd
+Completed load for: 'res://autoload/game_state.gd' remapped 'res://autoload/game_state.gd' at thread -1
+Loading resource: res://autoload/audio_director.gd remapped: res://autoload/audio_director.gd
+Completed load for: 'res://autoload/audio_director.gd' remapped 'res://autoload/audio_director.gd' at thread -1
+Loaded system CA certificates
+Loading resource: res://audio/ambient/coastal_surf_breeze.wav remapped: res://audio/ambient/coastal_surf_breeze.wav
+Loading resource: res://.godot/imported/coastal_surf_breeze.wav-61fcf920e258599a8ab5b163ea2dd90c.sample remapped: res://.godot/imported/coastal_surf_breeze.wav-61fcf920e258599a8ab5b163ea2dd90c.sample
+Completed load for: 'res://audio/ambient/coastal_surf_breeze.wav' remapped 'res://audio/ambient/coastal_surf_breeze.wav' at thread -1
+Loading resource: res://audio/ambient/living_forest_canopy.wav remapped: res://audio/ambient/living_forest_canopy.wav
+Loading resource: res://.godot/imported/living_forest_canopy.wav-e62e562aeba818ca0d43071c7c65e61c.sample remapped: res://.godot/imported/living_forest_canopy.wav-e62e562aeba818ca0d43071c7c65e61c.sample
+Completed load for: 'res://audio/ambient/living_forest_canopy.wav' remapped 'res://audio/ambient/living_forest_canopy.wav' at thread -1
+Loading resource: res://audio/ambient/waymarker_resonance.wav remapped: res://audio/ambient/waymarker_resonance.wav
+Loading resource: res://.godot/imported/waymarker_resonance.wav-16067bc06aaac23d1730121344be1b43.sample remapped: res://.godot/imported/waymarker_resonance.wav-16067bc06aaac23d1730121344be1b43.sample
+Completed load for: 'res://audio/ambient/waymarker_resonance.wav' remapped 'res://audio/ambient/waymarker_resonance.wav' at thread -1
+Loading resource: res://audio/sfx/step_sand.wav remapped: res://audio/sfx/step_sand.wav
+Loading resource: res://.godot/imported/step_sand.wav-d100e907f76546e40b37cec2dc001a97.sample remapped: res://.godot/imported/step_sand.wav-d100e907f76546e40b37cec2dc001a97.sample
+Completed load for: 'res://audio/sfx/step_sand.wav' remapped 'res://audio/sfx/step_sand.wav' at thread -1
+Loading resource: res://audio/sfx/step_grass.wav remapped: res://audio/sfx/step_grass.wav
+Loading resource: res://.godot/imported/step_grass.wav-dc3a8bc9499de7d9882b49f3b050dac6.sample remapped: res://.godot/imported/step_grass.wav-dc3a8bc9499de7d9882b49f3b050dac6.sample
+Completed load for: 'res://audio/sfx/step_grass.wav' remapped 'res://audio/sfx/step_grass.wav' at thread -1
+Loading resource: res://audio/sfx/step_water.wav remapped: res://audio/sfx/step_water.wav
+Loading resource: res://.godot/imported/step_water.wav-5fcc9585dd43e8cb59cc52e39b051e5b.sample remapped: res://.godot/imported/step_water.wav-5fcc9585dd43e8cb59cc52e39b051e5b.sample
+Completed load for: 'res://audio/sfx/step_water.wav' remapped 'res://audio/sfx/step_water.wav' at thread -1
+Loading resource: res://audio/sfx/step_metal.wav remapped: res://audio/sfx/step_metal.wav
+Loading resource: res://.godot/imported/step_metal.wav-a8bd6f64890af0f52ca06048c92fbaf2.sample remapped: res://.godot/imported/step_metal.wav-a8bd6f64890af0f52ca06048c92fbaf2.sample
+Completed load for: 'res://audio/sfx/step_metal.wav' remapped 'res://audio/sfx/step_metal.wav' at thread -1
+Loading resource: res://audio/sfx/acoustic_lens_chime.wav remapped: res://audio/sfx/acoustic_lens_chime.wav
+Loading resource: res://.godot/imported/acoustic_lens_chime.wav-4966518f1d67eaa45bfbe9b21f2e413c.sample remapped: res://.godot/imported/acoustic_lens_chime.wav-4966518f1d67eaa45bfbe9b21f2e413c.sample
+Completed load for: 'res://audio/sfx/acoustic_lens_chime.wav' remapped 'res://audio/sfx/acoustic_lens_chime.wav' at thread -1
+Loading resource: res://audio/sfx/sample_confirm.wav remapped: res://audio/sfx/sample_confirm.wav
+Loading resource: res://.godot/imported/sample_confirm.wav-4c03cc74574e69322d5a305a03ec317a.sample remapped: res://.godot/imported/sample_confirm.wav-4c03cc74574e69322d5a305a03ec317a.sample
+Completed load for: 'res://audio/sfx/sample_confirm.wav' remapped 'res://audio/sfx/sample_confirm.wav' at thread -1
+Loading resource: res://audio/sfx/insight_discovery.wav remapped: res://audio/sfx/insight_discovery.wav
+Loading resource: res://.godot/imported/insight_discovery.wav-e031f932e79b42f05648244223675df6.sample remapped: res://.godot/imported/insight_discovery.wav-e031f932e79b42f05648244223675df6.sample
+Completed load for: 'res://audio/sfx/insight_discovery.wav' remapped 'res://audio/sfx/insight_discovery.wav' at thread -1
+Loading resource: res://audio/sfx/blight_static.wav remapped: res://audio/sfx/blight_static.wav
+Loading resource: res://.godot/imported/blight_static.wav-77083884e96cde7ce7efeec017e4d320.sample remapped: res://.godot/imported/blight_static.wav-77083884e96cde7ce7efeec017e4d320.sample
+Completed load for: 'res://audio/sfx/blight_static.wav' remapped 'res://audio/sfx/blight_static.wav' at thread -1
+Loading resource: res://audio/sfx/glider_mimic_call.wav remapped: res://audio/sfx/glider_mimic_call.wav
+Loading resource: res://.godot/imported/glider_mimic_call.wav-8d2ab7a712d810bf9f0c02522a528773.sample remapped: res://.godot/imported/glider_mimic_call.wav-8d2ab7a712d810bf9f0c02522a528773.sample
+Completed load for: 'res://audio/sfx/glider_mimic_call.wav' remapped 'res://audio/sfx/glider_mimic_call.wav' at thread -1
+Loading resource: res://world/rimlands_prototype.tscn remapped: res://world/rimlands_prototype.tscn
+Loading resource: res://world/rimlands_prototype.gd remapped: res://world/rimlands_prototype.gd
+Loading resource: res://shaders/magical_canopy_shade.gdshader remapped: res://shaders/magical_canopy_shade.gdshader
+Completed load for: 'res://shaders/magical_canopy_shade.gdshader' remapped 'res://shaders/magical_canopy_shade.gdshader' at thread -1
+Loading resource: res://shaders/magical_sun_glow_and_depth.gdshader remapped: res://shaders/magical_sun_glow_and_depth.gdshader
+Completed load for: 'res://shaders/magical_sun_glow_and_depth.gdshader' remapped 'res://shaders/magical_sun_glow_and_depth.gdshader' at thread -1
+Loading resource: res://shaders/magical_sun_shaft.gdshader remapped: res://shaders/magical_sun_shaft.gdshader
+Completed load for: 'res://shaders/magical_sun_shaft.gdshader' remapped 'res://shaders/magical_sun_shaft.gdshader' at thread -1
+Loading resource: res://assets/world/lighting/canopy_dapple_tile_256x256.png remapped: res://assets/world/lighting/canopy_dapple_tile_256x256.png
+Loading resource: res://.godot/imported/canopy_dapple_tile_256x256.png-7b0aa2bc58d5ce7055956112424315bb.ctex remapped: res://.godot/imported/canopy_dapple_tile_256x256.png-7b0aa2bc58d5ce7055956112424315bb.ctex
+Completed load for: 'res://assets/world/lighting/canopy_dapple_tile_256x256.png' remapped 'res://assets/world/lighting/canopy_dapple_tile_256x256.png' at thread -1
+Loading resource: res://assets/world/lighting/sun_shaft_wide_192x288.png remapped: res://assets/world/lighting/sun_shaft_wide_192x288.png
+Loading resource: res://.godot/imported/sun_shaft_wide_192x288.png-fde44f8c010f5c8c7d704253189ed206.ctex remapped: res://.godot/imported/sun_shaft_wide_192x288.png-fde44f8c010f5c8c7d704253189ed206.ctex
+Completed load for: 'res://assets/world/lighting/sun_shaft_wide_192x288.png' remapped 'res://assets/world/lighting/sun_shaft_wide_192x288.png' at thread -1
+Loading resource: res://assets/world/lighting/sun_shaft_mid_144x256.png remapped: res://assets/world/lighting/sun_shaft_mid_144x256.png
+Loading resource: res://.godot/imported/sun_shaft_mid_144x256.png-e3dec981e2b9e3503a9a416ff8b2a68e.ctex remapped: res://.godot/imported/sun_shaft_mid_144x256.png-e3dec981e2b9e3503a9a416ff8b2a68e.ctex
+Completed load for: 'res://assets/world/lighting/sun_shaft_mid_144x256.png' remapped 'res://assets/world/lighting/sun_shaft_mid_144x256.png' at thread -1
+Loading resource: res://assets/world/lighting/sun_shaft_slender_112x224.png remapped: res://assets/world/lighting/sun_shaft_slender_112x224.png
+Loading resource: res://.godot/imported/sun_shaft_slender_112x224.png-b116f1a61021353c886617c1d49695d5.ctex remapped: res://.godot/imported/sun_shaft_slender_112x224.png-b116f1a61021353c886617c1d49695d5.ctex
+Completed load for: 'res://assets/world/lighting/sun_shaft_slender_112x224.png' remapped 'res://assets/world/lighting/sun_shaft_slender_112x224.png' at thread -1
+Loading resource: res://assets/world/lighting/sun_ground_pool_192x112.png remapped: res://assets/world/lighting/sun_ground_pool_192x112.png
+Loading resource: res://.godot/imported/sun_ground_pool_192x112.png-41a8c09499a4290e707371f422db4540.ctex remapped: res://.godot/imported/sun_ground_pool_192x112.png-41a8c09499a4290e707371f422db4540.ctex
+Completed load for: 'res://assets/world/lighting/sun_ground_pool_192x112.png' remapped 'res://assets/world/lighting/sun_ground_pool_192x112.png' at thread -1
+Loading resource: res://assets/world/lighting/canopy_shade_blob_192x128.png remapped: res://assets/world/lighting/canopy_shade_blob_192x128.png
+Loading resource: res://.godot/imported/canopy_shade_blob_192x128.png-baab91037f63504b12cc816926b3a51c.ctex remapped: res://.godot/imported/canopy_shade_blob_192x128.png-baab91037f63504b12cc816926b3a51c.ctex
+Completed load for: 'res://assets/world/lighting/canopy_shade_blob_192x128.png' remapped 'res://assets/world/lighting/canopy_shade_blob_192x128.png' at thread -1
+Loading resource: res://assets/world/lighting/sun_mote_sprites_16x8.png remapped: res://assets/world/lighting/sun_mote_sprites_16x8.png
+Loading resource: res://.godot/imported/sun_mote_sprites_16x8.png-c209425b5412befd811af322d5971563.ctex remapped: res://.godot/imported/sun_mote_sprites_16x8.png-c209425b5412befd811af322d5971563.ctex
+Completed load for: 'res://assets/world/lighting/sun_mote_sprites_16x8.png' remapped 'res://assets/world/lighting/sun_mote_sprites_16x8.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/living_grass_tufts_24x24_6x8.png remapped: res://assets/world/living_forest/sprites/living_grass_tufts_24x24_6x8.png
+Loading resource: res://.godot/imported/living_grass_tufts_24x24_6x8.png-b4660cb8611eb6bbf7daf6652c5606a3.ctex remapped: res://.godot/imported/living_grass_tufts_24x24_6x8.png-b4660cb8611eb6bbf7daf6652c5606a3.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/living_grass_tufts_24x24_6x8.png' remapped 'res://assets/world/living_forest/sprites/living_grass_tufts_24x24_6x8.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/living_critters_12x12_4x3.png remapped: res://assets/world/living_forest/sprites/living_critters_12x12_4x3.png
+Loading resource: res://.godot/imported/living_critters_12x12_4x3.png-90f7c3e0ee8a496da18d23c95f711d85.ctex remapped: res://.godot/imported/living_critters_12x12_4x3.png-90f7c3e0ee8a496da18d23c95f711d85.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/living_critters_12x12_4x3.png' remapped 'res://assets/world/living_forest/sprites/living_critters_12x12_4x3.png' at thread -1
+Loading resource: res://assets/world/immersion/sprites/metallic_blight_crust.png remapped: res://assets/world/immersion/sprites/metallic_blight_crust.png
+Loading resource: res://.godot/imported/metallic_blight_crust.png-4035daa314496f3ac8b931f7715099f3.ctex remapped: res://.godot/imported/metallic_blight_crust.png-4035daa314496f3ac8b931f7715099f3.ctex
+Completed load for: 'res://assets/world/immersion/sprites/metallic_blight_crust.png' remapped 'res://assets/world/immersion/sprites/metallic_blight_crust.png' at thread -1
+Loading resource: res://assets/world/immersion/sprites/mycelial_luminous_seam.png remapped: res://assets/world/immersion/sprites/mycelial_luminous_seam.png
+Loading resource: res://.godot/imported/mycelial_luminous_seam.png-eb61ab7d7e650fa5ba0a954a4bfc17c8.ctex remapped: res://.godot/imported/mycelial_luminous_seam.png-eb61ab7d7e650fa5ba0a954a4bfc17c8.ctex
+Completed load for: 'res://assets/world/immersion/sprites/mycelial_luminous_seam.png' remapped 'res://assets/world/immersion/sprites/mycelial_luminous_seam.png' at thread -1
+Loading resource: res://shaders/foliage_sway.gdshader remapped: res://shaders/foliage_sway.gdshader
+Completed load for: 'res://shaders/foliage_sway.gdshader' remapped 'res://shaders/foliage_sway.gdshader' at thread -1
+Loading resource: res://assets/world/broken_shore/animated/coastal_grass_tufts_24x24_6x8.png remapped: res://assets/world/broken_shore/animated/coastal_grass_tufts_24x24_6x8.png
+Loading resource: res://.godot/imported/coastal_grass_tufts_24x24_6x8.png-9a04f88cd45900579a13b0ca7f27bddf.ctex remapped: res://.godot/imported/coastal_grass_tufts_24x24_6x8.png-9a04f88cd45900579a13b0ca7f27bddf.ctex
+Completed load for: 'res://assets/world/broken_shore/animated/coastal_grass_tufts_24x24_6x8.png' remapped 'res://assets/world/broken_shore/animated/coastal_grass_tufts_24x24_6x8.png' at thread -1
+Loading resource: res://assets/world/broken_shore/animated/amber_tide_kelp_48x40_4f.png remapped: res://assets/world/broken_shore/animated/amber_tide_kelp_48x40_4f.png
+Loading resource: res://.godot/imported/amber_tide_kelp_48x40_4f.png-1ecf603fbdd003d5569c51056ed2770b.ctex remapped: res://.godot/imported/amber_tide_kelp_48x40_4f.png-1ecf603fbdd003d5569c51056ed2770b.ctex
+Completed load for: 'res://assets/world/broken_shore/animated/amber_tide_kelp_48x40_4f.png' remapped 'res://assets/world/broken_shore/animated/amber_tide_kelp_48x40_4f.png' at thread -1
+Loading resource: res://assets/world/broken_shore/animated/ocean_surf_foam_64x48_8f.png remapped: res://assets/world/broken_shore/animated/ocean_surf_foam_64x48_8f.png
+Loading resource: res://.godot/imported/ocean_surf_foam_64x48_8f.png-d0d85ca61041745df5be179930e9d0cd.ctex remapped: res://.godot/imported/ocean_surf_foam_64x48_8f.png-d0d85ca61041745df5be179930e9d0cd.ctex
+Completed load for: 'res://assets/world/broken_shore/animated/ocean_surf_foam_64x48_8f.png' remapped 'res://assets/world/broken_shore/animated/ocean_surf_foam_64x48_8f.png' at thread -1
+Loading resource: res://assets/world/broken_shore/animated/coastal_fauna_24x20_4x2.png remapped: res://assets/world/broken_shore/animated/coastal_fauna_24x20_4x2.png
+Loading resource: res://.godot/imported/coastal_fauna_24x20_4x2.png-3330ea5949141f0194bf444a0e4accd8.ctex remapped: res://.godot/imported/coastal_fauna_24x20_4x2.png-3330ea5949141f0194bf444a0e4accd8.ctex
+Completed load for: 'res://assets/world/broken_shore/animated/coastal_fauna_24x20_4x2.png' remapped 'res://assets/world/broken_shore/animated/coastal_fauna_24x20_4x2.png' at thread -1
+Loading resource: res://assets/world/broken_shore/animated/coastal_spore_moths_16x16_4x2.png remapped: res://assets/world/broken_shore/animated/coastal_spore_moths_16x16_4x2.png
+Loading resource: res://.godot/imported/coastal_spore_moths_16x16_4x2.png-5aeb83100fd20f5eb5d94869cdd54dc9.ctex remapped: res://.godot/imported/coastal_spore_moths_16x16_4x2.png-5aeb83100fd20f5eb5d94869cdd54dc9.ctex
+Completed load for: 'res://assets/world/broken_shore/animated/coastal_spore_moths_16x16_4x2.png' remapped 'res://assets/world/broken_shore/animated/coastal_spore_moths_16x16_4x2.png' at thread -1
+Loading resource: res://assets/world/broken_shore/animated/coastal_fx_decals_16x16_4x3.png remapped: res://assets/world/broken_shore/animated/coastal_fx_decals_16x16_4x3.png
+Loading resource: res://.godot/imported/coastal_fx_decals_16x16_4x3.png-ced0a3c25007b9013943b36d649dbb55.ctex remapped: res://.godot/imported/coastal_fx_decals_16x16_4x3.png-ced0a3c25007b9013943b36d649dbb55.ctex
+Completed load for: 'res://assets/world/broken_shore/animated/coastal_fx_decals_16x16_4x3.png' remapped 'res://assets/world/broken_shore/animated/coastal_fx_decals_16x16_4x3.png' at thread -1
+Loading resource: res://assets/world/immersion/sprites/surveyor01_peg.png remapped: res://assets/world/immersion/sprites/surveyor01_peg.png
+Loading resource: res://.godot/imported/surveyor01_peg.png-0aece713c096d55359792b29000823a4.ctex remapped: res://.godot/imported/surveyor01_peg.png-0aece713c096d55359792b29000823a4.ctex
+Completed load for: 'res://assets/world/immersion/sprites/surveyor01_peg.png' remapped 'res://assets/world/immersion/sprites/surveyor01_peg.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_steppe_floor_2048x1280.png remapped: res://assets/world/basalt_steppe/sprites/r05_steppe_floor_2048x1280.png
+Loading resource: res://.godot/imported/r05_steppe_floor_2048x1280.png-44fe416224fc29f6e6bae932ea4c879f.ctex remapped: res://.godot/imported/r05_steppe_floor_2048x1280.png-44fe416224fc29f6e6bae932ea4c879f.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_steppe_floor_2048x1280.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_steppe_floor_2048x1280.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_r06_horizon_strip_2048x180.png remapped: res://assets/world/basalt_steppe/sprites/r05_r06_horizon_strip_2048x180.png
+Loading resource: res://.godot/imported/r05_r06_horizon_strip_2048x180.png-d7f1254bf700cbcb7b144b061cb745d3.ctex remapped: res://.godot/imported/r05_r06_horizon_strip_2048x180.png-d7f1254bf700cbcb7b144b061cb745d3.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_r06_horizon_strip_2048x180.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_r06_horizon_strip_2048x180.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_cloud_shadow_band_512x256.png remapped: res://assets/world/basalt_steppe/sprites/r05_cloud_shadow_band_512x256.png
+Loading resource: res://.godot/imported/r05_cloud_shadow_band_512x256.png-11fd9ad7ea468d47cca9e996800ecc05.ctex remapped: res://.godot/imported/r05_cloud_shadow_band_512x256.png-11fd9ad7ea468d47cca9e996800ecc05.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_cloud_shadow_band_512x256.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_cloud_shadow_band_512x256.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_wind_grain_grass_32x28_6x3.png remapped: res://assets/world/basalt_steppe/sprites/r05_wind_grain_grass_32x28_6x3.png
+Loading resource: res://.godot/imported/r05_wind_grain_grass_32x28_6x3.png-e1be2dbba947e9207421fa89666d4fe8.ctex remapped: res://.godot/imported/r05_wind_grain_grass_32x28_6x3.png-e1be2dbba947e9207421fa89666d4fe8.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_wind_grain_grass_32x28_6x3.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_wind_grain_grass_32x28_6x3.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_wind_streaks_and_motes_64x16.png remapped: res://assets/world/basalt_steppe/sprites/r05_wind_streaks_and_motes_64x16.png
+Loading resource: res://.godot/imported/r05_wind_streaks_and_motes_64x16.png-0fe6414c490bcb91459dc3658600b76f.ctex remapped: res://.godot/imported/r05_wind_streaks_and_motes_64x16.png-0fe6414c490bcb91459dc3658600b76f.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_wind_streaks_and_motes_64x16.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_wind_streaks_and_motes_64x16.png' at thread -1
+Loading resource: res://shaders/r05_cloud_shadow.gdshader remapped: res://shaders/r05_cloud_shadow.gdshader
+Completed load for: 'res://shaders/r05_cloud_shadow.gdshader' remapped 'res://shaders/r05_cloud_shadow.gdshader' at thread -1
+Loading resource: res://shaders/r05_wind_sway.gdshader remapped: res://shaders/r05_wind_sway.gdshader
+Completed load for: 'res://shaders/r05_wind_sway.gdshader' remapped 'res://shaders/r05_wind_sway.gdshader' at thread -1
+Loading resource: res://audio/ambient/r05_katabatic_wind_loop.wav remapped: res://audio/ambient/r05_katabatic_wind_loop.wav
+Loading resource: res://.godot/imported/r05_katabatic_wind_loop.wav-02bc1ab11408285c5668f1343f552b30.sample remapped: res://.godot/imported/r05_katabatic_wind_loop.wav-02bc1ab11408285c5668f1343f552b30.sample
+Completed load for: 'res://audio/ambient/r05_katabatic_wind_loop.wav' remapped 'res://audio/ambient/r05_katabatic_wind_loop.wav' at thread -1
+Loading resource: res://audio/ambient/r05_wind_flute_cliff_loop.wav remapped: res://audio/ambient/r05_wind_flute_cliff_loop.wav
+Loading resource: res://.godot/imported/r05_wind_flute_cliff_loop.wav-652a20b8cdc7016b898a1b66e87b69ea.sample remapped: res://.godot/imported/r05_wind_flute_cliff_loop.wav-652a20b8cdc7016b898a1b66e87b69ea.sample
+Completed load for: 'res://audio/ambient/r05_wind_flute_cliff_loop.wav' remapped 'res://audio/ambient/r05_wind_flute_cliff_loop.wav' at thread -1
+Loading resource: res://audio/ambient/r05_resonance_scar_hum.wav remapped: res://audio/ambient/r05_resonance_scar_hum.wav
+Loading resource: res://.godot/imported/r05_resonance_scar_hum.wav-89be2f26eeb08e20e7fbd805cb3d0765.sample remapped: res://.godot/imported/r05_resonance_scar_hum.wav-89be2f26eeb08e20e7fbd805cb3d0765.sample
+Completed load for: 'res://audio/ambient/r05_resonance_scar_hum.wav' remapped 'res://audio/ambient/r05_resonance_scar_hum.wav' at thread -1
+Loading resource: res://audio/sfx/r05_step_basalt.wav remapped: res://audio/sfx/r05_step_basalt.wav
+Loading resource: res://.godot/imported/r05_step_basalt.wav-71df3aa382de988224e8452c3d471797.sample remapped: res://.godot/imported/r05_step_basalt.wav-71df3aa382de988224e8452c3d471797.sample
+Completed load for: 'res://audio/sfx/r05_step_basalt.wav' remapped 'res://audio/sfx/r05_step_basalt.wav' at thread -1
+Loading resource: res://audio/sfx/r05_step_steppe_grass.wav remapped: res://audio/sfx/r05_step_steppe_grass.wav
+Loading resource: res://.godot/imported/r05_step_steppe_grass.wav-d3761c06b325eeec9889838f07d4b906.sample remapped: res://.godot/imported/r05_step_steppe_grass.wav-d3761c06b325eeec9889838f07d4b906.sample
+Completed load for: 'res://audio/sfx/r05_step_steppe_grass.wav' remapped 'res://audio/sfx/r05_step_steppe_grass.wav' at thread -1
+Loading resource: res://audio/sfx/r05_pebble_lure.wav remapped: res://audio/sfx/r05_pebble_lure.wav
+Loading resource: res://.godot/imported/r05_pebble_lure.wav-9d3b8b52ecc05296cf05079a20b1d03d.sample remapped: res://.godot/imported/r05_pebble_lure.wav-9d3b8b52ecc05296cf05079a20b1d03d.sample
+Completed load for: 'res://audio/sfx/r05_pebble_lure.wav' remapped 'res://audio/sfx/r05_pebble_lure.wav' at thread -1
+Loading resource: res://audio/sfx/r05_sonic_deterrent.wav remapped: res://audio/sfx/r05_sonic_deterrent.wav
+Loading resource: res://.godot/imported/r05_sonic_deterrent.wav-c8bd49d63ebc91ea853b54829ddffb80.sample remapped: res://.godot/imported/r05_sonic_deterrent.wav-c8bd49d63ebc91ea853b54829ddffb80.sample
+Completed load for: 'res://audio/sfx/r05_sonic_deterrent.wav' remapped 'res://audio/sfx/r05_sonic_deterrent.wav' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_apex_predator_128x96_6x12.png remapped: res://assets/world/basalt_steppe/sprites/r05_apex_predator_128x96_6x12.png
+Loading resource: res://.godot/imported/r05_apex_predator_128x96_6x12.png-b1e95df4718fc79ae48e713835dad37d.ctex remapped: res://.godot/imported/r05_apex_predator_128x96_6x12.png-b1e95df4718fc79ae48e713835dad37d.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_apex_predator_128x96_6x12.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_apex_predator_128x96_6x12.png' at thread -1
+Loading resource: res://audio/sfx/r05_predator_alert.wav remapped: res://audio/sfx/r05_predator_alert.wav
+Loading resource: res://.godot/imported/r05_predator_alert.wav-de959e5e6b3ca4232bd5364556e2f222.sample remapped: res://.godot/imported/r05_predator_alert.wav-de959e5e6b3ca4232bd5364556e2f222.sample
+Completed load for: 'res://audio/sfx/r05_predator_alert.wav' remapped 'res://audio/sfx/r05_predator_alert.wav' at thread -1
+Loading resource: res://audio/sfx/r05_predator_roar.wav remapped: res://audio/sfx/r05_predator_roar.wav
+Loading resource: res://.godot/imported/r05_predator_roar.wav-d62559a2ceeaca16093527440066c950.sample remapped: res://.godot/imported/r05_predator_roar.wav-d62559a2ceeaca16093527440066c950.sample
+Completed load for: 'res://audio/sfx/r05_predator_roar.wav' remapped 'res://audio/sfx/r05_predator_roar.wav' at thread -1
+Loading resource: res://audio/sfx/r05_predator_attack.wav remapped: res://audio/sfx/r05_predator_attack.wav
+Loading resource: res://.godot/imported/r05_predator_attack.wav-d4f0e94070898e1d735fcb3b8651f1b9.sample remapped: res://.godot/imported/r05_predator_attack.wav-d4f0e94070898e1d735fcb3b8651f1b9.sample
+Completed load for: 'res://audio/sfx/r05_predator_attack.wav' remapped 'res://audio/sfx/r05_predator_attack.wav' at thread -1
+Loading resource: res://audio/sfx/r05_predator_stagger.wav remapped: res://audio/sfx/r05_predator_stagger.wav
+Loading resource: res://.godot/imported/r05_predator_stagger.wav-77ee0e55c3bd42d436839c1fc5c75280.sample remapped: res://.godot/imported/r05_predator_stagger.wav-77ee0e55c3bd42d436839c1fc5c75280.sample
+Completed load for: 'res://audio/sfx/r05_predator_stagger.wav' remapped 'res://audio/sfx/r05_predator_stagger.wav' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_rift_hound_anim_56x38_4x1.png remapped: res://assets/world/basalt_steppe/sprites/r05_rift_hound_anim_56x38_4x1.png
+Loading resource: res://.godot/imported/r05_rift_hound_anim_56x38_4x1.png-e6b4c3f015aaf4646e1af15fd10b19fd.ctex remapped: res://.godot/imported/r05_rift_hound_anim_56x38_4x1.png-e6b4c3f015aaf4646e1af15fd10b19fd.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_rift_hound_anim_56x38_4x1.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_rift_hound_anim_56x38_4x1.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/biolum_halo_64x64.png remapped: res://assets/world/living_forest/sprites/biolum_halo_64x64.png
+Loading resource: res://.godot/imported/biolum_halo_64x64.png-ddde2aac6722f86b7cc676a533dbf593.ctex remapped: res://.godot/imported/biolum_halo_64x64.png-ddde2aac6722f86b7cc676a533dbf593.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/biolum_halo_64x64.png' remapped 'res://assets/world/living_forest/sprites/biolum_halo_64x64.png' at thread -1
+Completed load for: 'res://world/rimlands_prototype.gd' remapped 'res://world/rimlands_prototype.gd' at thread -1
+Loading resource: res://characters/player/player.tscn remapped: res://characters/player/player.tscn
+Loading resource: res://shaders/mara_natural_occlusion.gdshader remapped: res://shaders/mara_natural_occlusion.gdshader
+Completed load for: 'res://shaders/mara_natural_occlusion.gdshader' remapped 'res://shaders/mara_natural_occlusion.gdshader' at thread -1
+Completed load for: 'res://characters/player/player.tscn' remapped 'res://characters/player/player.tscn' at thread -1
+Loading resource: res://ui/prototype_hud.tscn remapped: res://ui/prototype_hud.tscn
+Completed load for: 'res://ui/prototype_hud.tscn' remapped 'res://ui/prototype_hud.tscn' at thread -1
+Loading resource: res://world/living_forest/verdant_living_forest.tscn remapped: res://world/living_forest/verdant_living_forest.tscn
+Loading resource: res://shaders/puddle_ripples.gdshader remapped: res://shaders/puddle_ripples.gdshader
+Completed load for: 'res://shaders/puddle_ripples.gdshader' remapped 'res://shaders/puddle_ripples.gdshader' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/v80_living_floor_2304x1536.png remapped: res://assets/world/living_forest/sprites/v80_living_floor_2304x1536.png
+Loading resource: res://.godot/imported/v80_living_floor_2304x1536.png-94f72bd6cf5130788ebed5401bf137e9.ctex remapped: res://.godot/imported/v80_living_floor_2304x1536.png-94f72bd6cf5130788ebed5401bf137e9.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/v80_living_floor_2304x1536.png' remapped 'res://assets/world/living_forest/sprites/v80_living_floor_2304x1536.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/sunbeams_1152x768.png remapped: res://assets/world/living_forest/sprites/sunbeams_1152x768.png
+Loading resource: res://.godot/imported/sunbeams_1152x768.png-9e3471418724d31509f6a533e524762e.ctex remapped: res://.godot/imported/sunbeams_1152x768.png-9e3471418724d31509f6a533e524762e.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/sunbeams_1152x768.png' remapped 'res://assets/world/living_forest/sprites/sunbeams_1152x768.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/titan_moss_pillar.png remapped: res://assets/world/living_forest/sprites/titan_moss_pillar.png
+Loading resource: res://.godot/imported/titan_moss_pillar.png-0d966e50aa9896a0cd2ef07bf4fbf2c3.ctex remapped: res://.godot/imported/titan_moss_pillar.png-0d966e50aa9896a0cd2ef07bf4fbf2c3.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/titan_moss_pillar.png' remapped 'res://assets/world/living_forest/sprites/titan_moss_pillar.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/crown_dome_a.png remapped: res://assets/world/living_forest/sprites/crown_dome_a.png
+Loading resource: res://.godot/imported/crown_dome_a.png-3c146c7c9f4183c979900911063e1286.ctex remapped: res://.godot/imported/crown_dome_a.png-3c146c7c9f4183c979900911063e1286.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/crown_dome_a.png' remapped 'res://assets/world/living_forest/sprites/crown_dome_a.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/full_tree_rock.png remapped: res://assets/world/living_forest/sprites/full_tree_rock.png
+Loading resource: res://.godot/imported/full_tree_rock.png-eeffde71ce0765e23a019d670cc5a01c.ctex remapped: res://.godot/imported/full_tree_rock.png-eeffde71ce0765e23a019d670cc5a01c.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/full_tree_rock.png' remapped 'res://assets/world/living_forest/sprites/full_tree_rock.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/full_tree_redwood.png remapped: res://assets/world/living_forest/sprites/full_tree_redwood.png
+Loading resource: res://.godot/imported/full_tree_redwood.png-efae47a5d8c230d5351a6c3c7445d904.ctex remapped: res://.godot/imported/full_tree_redwood.png-efae47a5d8c230d5351a6c3c7445d904.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/full_tree_redwood.png' remapped 'res://assets/world/living_forest/sprites/full_tree_redwood.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/full_tree_redwood_flip.png remapped: res://assets/world/living_forest/sprites/full_tree_redwood_flip.png
+Loading resource: res://.godot/imported/full_tree_redwood_flip.png-38d0be5c553985962eafa6dfc7c7b549.ctex remapped: res://.godot/imported/full_tree_redwood_flip.png-38d0be5c553985962eafa6dfc7c7b549.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/full_tree_redwood_flip.png' remapped 'res://assets/world/living_forest/sprites/full_tree_redwood_flip.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/full_tree_rock_flip.png remapped: res://assets/world/living_forest/sprites/full_tree_rock_flip.png
+Loading resource: res://.godot/imported/full_tree_rock_flip.png-9a0f0b3c69395eabcfea6c0eb2833eec.ctex remapped: res://.godot/imported/full_tree_rock_flip.png-9a0f0b3c69395eabcfea6c0eb2833eec.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/full_tree_rock_flip.png' remapped 'res://assets/world/living_forest/sprites/full_tree_rock_flip.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/bush_mid.png remapped: res://assets/world/living_forest/sprites/bush_mid.png
+Loading resource: res://.godot/imported/bush_mid.png-8298eec42b96aa5c5fe5706413dcf563.ctex remapped: res://.godot/imported/bush_mid.png-8298eec42b96aa5c5fe5706413dcf563.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/bush_mid.png' remapped 'res://assets/world/living_forest/sprites/bush_mid.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/bush_mid_dark.png remapped: res://assets/world/living_forest/sprites/bush_mid_dark.png
+Loading resource: res://.godot/imported/bush_mid_dark.png-21357498b4475285859dd8634a21938f.ctex remapped: res://.godot/imported/bush_mid_dark.png-21357498b4475285859dd8634a21938f.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/bush_mid_dark.png' remapped 'res://assets/world/living_forest/sprites/bush_mid_dark.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/mossy_boulder_small.png remapped: res://assets/world/living_forest/sprites/mossy_boulder_small.png
+Loading resource: res://.godot/imported/mossy_boulder_small.png-d97209cb20f2c0e16120f57496c213f8.ctex remapped: res://.godot/imported/mossy_boulder_small.png-d97209cb20f2c0e16120f57496c213f8.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/mossy_boulder_small.png' remapped 'res://assets/world/living_forest/sprites/mossy_boulder_small.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/mossy_boulder_small_flip.png remapped: res://assets/world/living_forest/sprites/mossy_boulder_small_flip.png
+Loading resource: res://.godot/imported/mossy_boulder_small_flip.png-1a4d5ec7e91ae91e834af96e66728b93.ctex remapped: res://.godot/imported/mossy_boulder_small_flip.png-1a4d5ec7e91ae91e834af96e66728b93.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/mossy_boulder_small_flip.png' remapped 'res://assets/world/living_forest/sprites/mossy_boulder_small_flip.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/titan_buttress.png remapped: res://assets/world/living_forest/sprites/titan_buttress.png
+Loading resource: res://.godot/imported/titan_buttress.png-e669d9aa1b96214d6c1547c08953372d.ctex remapped: res://.godot/imported/titan_buttress.png-e669d9aa1b96214d6c1547c08953372d.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/titan_buttress.png' remapped 'res://assets/world/living_forest/sprites/titan_buttress.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/crown_wide_b.png remapped: res://assets/world/living_forest/sprites/crown_wide_b.png
+Loading resource: res://.godot/imported/crown_wide_b.png-2cc7bcca6054504f7bb4ac47ea20c2a5.ctex remapped: res://.godot/imported/crown_wide_b.png-2cc7bcca6054504f7bb4ac47ea20c2a5.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/crown_wide_b.png' remapped 'res://assets/world/living_forest/sprites/crown_wide_b.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/titan_gnarled.png remapped: res://assets/world/living_forest/sprites/titan_gnarled.png
+Loading resource: res://.godot/imported/titan_gnarled.png-35465e83f56e4604fb23b234f6f1f944.ctex remapped: res://.godot/imported/titan_gnarled.png-35465e83f56e4604fb23b234f6f1f944.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/titan_gnarled.png' remapped 'res://assets/world/living_forest/sprites/titan_gnarled.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/full_tree_broad_base.png remapped: res://assets/world/living_forest/sprites/full_tree_broad_base.png
+Loading resource: res://.godot/imported/full_tree_broad_base.png-d487f5931b021582902480c2471615b7.ctex remapped: res://.godot/imported/full_tree_broad_base.png-d487f5931b021582902480c2471615b7.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/full_tree_broad_base.png' remapped 'res://assets/world/living_forest/sprites/full_tree_broad_base.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/crown_wide_b_flip.png remapped: res://assets/world/living_forest/sprites/crown_wide_b_flip.png
+Loading resource: res://.godot/imported/crown_wide_b_flip.png-e17a93b4031680b2ad4095969f84decb.ctex remapped: res://.godot/imported/crown_wide_b_flip.png-e17a93b4031680b2ad4095969f84decb.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/crown_wide_b_flip.png' remapped 'res://assets/world/living_forest/sprites/crown_wide_b_flip.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/root_arch_flip.png remapped: res://assets/world/living_forest/sprites/root_arch_flip.png
+Loading resource: res://.godot/imported/root_arch_flip.png-829eba38be3da9f9fbdac8bf15a3e9a9.ctex remapped: res://.godot/imported/root_arch_flip.png-829eba38be3da9f9fbdac8bf15a3e9a9.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/root_arch_flip.png' remapped 'res://assets/world/living_forest/sprites/root_arch_flip.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/root_arch.png remapped: res://assets/world/living_forest/sprites/root_arch.png
+Loading resource: res://.godot/imported/root_arch.png-c5aebd547ddfcd6a10eca9341c903d17.ctex remapped: res://.godot/imported/root_arch.png-c5aebd547ddfcd6a10eca9341c903d17.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/root_arch.png' remapped 'res://assets/world/living_forest/sprites/root_arch.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/waystone_landmark.png remapped: res://assets/world/living_forest/sprites/waystone_landmark.png
+Loading resource: res://.godot/imported/waystone_landmark.png-d04d891aa44595e02a1625e4f7de7a25.ctex remapped: res://.godot/imported/waystone_landmark.png-d04d891aa44595e02a1625e4f7de7a25.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/waystone_landmark.png' remapped 'res://assets/world/living_forest/sprites/waystone_landmark.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/titan_gnarled_flip.png remapped: res://assets/world/living_forest/sprites/titan_gnarled_flip.png
+Loading resource: res://.godot/imported/titan_gnarled_flip.png-7a5a2245e05fe4436a72f1be73191e8f.ctex remapped: res://.godot/imported/titan_gnarled_flip.png-7a5a2245e05fe4436a72f1be73191e8f.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/titan_gnarled_flip.png' remapped 'res://assets/world/living_forest/sprites/titan_gnarled_flip.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/clearing_chime_outcrop.png remapped: res://assets/world/living_forest/sprites/clearing_chime_outcrop.png
+Loading resource: res://.godot/imported/clearing_chime_outcrop.png-01501a5790454993a7490c8ed0f92d5a.ctex remapped: res://.godot/imported/clearing_chime_outcrop.png-01501a5790454993a7490c8ed0f92d5a.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/clearing_chime_outcrop.png' remapped 'res://assets/world/living_forest/sprites/clearing_chime_outcrop.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/titan_split_arch.png remapped: res://assets/world/living_forest/sprites/titan_split_arch.png
+Loading resource: res://.godot/imported/titan_split_arch.png-22c5b7a35141a5bde02c4b191f7c79d9.ctex remapped: res://.godot/imported/titan_split_arch.png-22c5b7a35141a5bde02c4b191f7c79d9.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/titan_split_arch.png' remapped 'res://assets/world/living_forest/sprites/titan_split_arch.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/titan_straight.png remapped: res://assets/world/living_forest/sprites/titan_straight.png
+Loading resource: res://.godot/imported/titan_straight.png-8b28067c83b1fb5d064c1f6ad7acb139.ctex remapped: res://.godot/imported/titan_straight.png-8b28067c83b1fb5d064c1f6ad7acb139.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/titan_straight.png' remapped 'res://assets/world/living_forest/sprites/titan_straight.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/mossy_boulder_cluster.png remapped: res://assets/world/living_forest/sprites/mossy_boulder_cluster.png
+Loading resource: res://.godot/imported/mossy_boulder_cluster.png-ae8c1a08c7d4902b6cd20d2e34c808fe.ctex remapped: res://.godot/imported/mossy_boulder_cluster.png-ae8c1a08c7d4902b6cd20d2e34c808fe.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/mossy_boulder_cluster.png' remapped 'res://assets/world/living_forest/sprites/mossy_boulder_cluster.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/mossy_boulder_cluster_flip.png remapped: res://assets/world/living_forest/sprites/mossy_boulder_cluster_flip.png
+Loading resource: res://.godot/imported/mossy_boulder_cluster_flip.png-df6d53d37384a32211bccb75b751d942.ctex remapped: res://.godot/imported/mossy_boulder_cluster_flip.png-df6d53d37384a32211bccb75b751d942.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/mossy_boulder_cluster_flip.png' remapped 'res://assets/world/living_forest/sprites/mossy_boulder_cluster_flip.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/fallen_hollow_log.png remapped: res://assets/world/living_forest/sprites/fallen_hollow_log.png
+Loading resource: res://.godot/imported/fallen_hollow_log.png-b5d81cb12379a689d5f165bc14c268b9.ctex remapped: res://.godot/imported/fallen_hollow_log.png-b5d81cb12379a689d5f165bc14c268b9.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/fallen_hollow_log.png' remapped 'res://assets/world/living_forest/sprites/fallen_hollow_log.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/fern_cluster.png remapped: res://assets/world/living_forest/sprites/fern_cluster.png
+Loading resource: res://.godot/imported/fern_cluster.png-3f35b396dc1a1ea85f4e80e45d2aa7fe.ctex remapped: res://.godot/imported/fern_cluster.png-3f35b396dc1a1ea85f4e80e45d2aa7fe.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/fern_cluster.png' remapped 'res://assets/world/living_forest/sprites/fern_cluster.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/fern_cluster_small.png remapped: res://assets/world/living_forest/sprites/fern_cluster_small.png
+Loading resource: res://.godot/imported/fern_cluster_small.png-061a91818d1de06def39c8038f9da53e.ctex remapped: res://.godot/imported/fern_cluster_small.png-061a91818d1de06def39c8038f9da53e.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/fern_cluster_small.png' remapped 'res://assets/world/living_forest/sprites/fern_cluster_small.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/fern_cluster_flip.png remapped: res://assets/world/living_forest/sprites/fern_cluster_flip.png
+Loading resource: res://.godot/imported/fern_cluster_flip.png-20e9d18913bf17c262e54d084225d905.ctex remapped: res://.godot/imported/fern_cluster_flip.png-20e9d18913bf17c262e54d084225d905.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/fern_cluster_flip.png' remapped 'res://assets/world/living_forest/sprites/fern_cluster_flip.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/fern_cluster_small_flip.png remapped: res://assets/world/living_forest/sprites/fern_cluster_small_flip.png
+Loading resource: res://.godot/imported/fern_cluster_small_flip.png-fba9b08f129bec53101e55f148df39db.ctex remapped: res://.godot/imported/fern_cluster_small_flip.png-fba9b08f129bec53101e55f148df39db.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/fern_cluster_small_flip.png' remapped 'res://assets/world/living_forest/sprites/fern_cluster_small_flip.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/bush_fg_huge.png remapped: res://assets/world/living_forest/sprites/bush_fg_huge.png
+Loading resource: res://.godot/imported/bush_fg_huge.png-941f165dec1e406b8b74aecbc7aa19a1.ctex remapped: res://.godot/imported/bush_fg_huge.png-941f165dec1e406b8b74aecbc7aa19a1.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/bush_fg_huge.png' remapped 'res://assets/world/living_forest/sprites/bush_fg_huge.png' at thread -1
+Loading resource: res://assets/world/living_forest/sprites/bush_fg_small_flip.png remapped: res://assets/world/living_forest/sprites/bush_fg_small_flip.png
+Loading resource: res://.godot/imported/bush_fg_small_flip.png-baf70b03d05989f66e4bbe311de7f567.ctex remapped: res://.godot/imported/bush_fg_small_flip.png-baf70b03d05989f66e4bbe311de7f567.ctex
+Completed load for: 'res://assets/world/living_forest/sprites/bush_fg_small_flip.png' remapped 'res://assets/world/living_forest/sprites/bush_fg_small_flip.png' at thread -1
+Completed load for: 'res://world/living_forest/verdant_living_forest.tscn' remapped 'res://world/living_forest/verdant_living_forest.tscn' at thread -1
+Loading resource: res://world/broken_shore/verdant_broken_shore.tscn remapped: res://world/broken_shore/verdant_broken_shore.tscn
+Loading resource: res://shaders/coastal_ocean.gdshader remapped: res://shaders/coastal_ocean.gdshader
+Completed load for: 'res://shaders/coastal_ocean.gdshader' remapped 'res://shaders/coastal_ocean.gdshader' at thread -1
+Loading resource: res://assets/world/broken_shore/v90_broken_shore_floor_2304x1536.png remapped: res://assets/world/broken_shore/v90_broken_shore_floor_2304x1536.png
+Loading resource: res://.godot/imported/v90_broken_shore_floor_2304x1536.png-496b7de2c8996e8e055ca13b4de3f07a.ctex remapped: res://.godot/imported/v90_broken_shore_floor_2304x1536.png-496b7de2c8996e8e055ca13b4de3f07a.ctex
+Completed load for: 'res://assets/world/broken_shore/v90_broken_shore_floor_2304x1536.png' remapped 'res://assets/world/broken_shore/v90_broken_shore_floor_2304x1536.png' at thread -1
+Completed load for: 'res://world/broken_shore/verdant_broken_shore.tscn' remapped 'res://world/broken_shore/verdant_broken_shore.tscn' at thread -1
+Loading resource: res://world/basalt_steppe/verdant_basalt_steppe.tscn remapped: res://world/basalt_steppe/verdant_basalt_steppe.tscn
+Completed load for: 'res://world/basalt_steppe/verdant_basalt_steppe.tscn' remapped 'res://world/basalt_steppe/verdant_basalt_steppe.tscn' at thread -1
+Completed load for: 'res://world/rimlands_prototype.tscn' remapped 'res://world/rimlands_prototype.tscn' at thread -1
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/v161_boundary_readiness.gd:22)
+Loading resource: res://assets/world/tilesets/env_amber_coast_ground_tileset.png remapped: res://assets/world/tilesets/env_amber_coast_ground_tileset.png
+Loading resource: res://.godot/imported/env_amber_coast_ground_tileset.png-dc1fb63efc9c8d22b10206c6b097207a.ctex remapped: res://.godot/imported/env_amber_coast_ground_tileset.png-dc1fb63efc9c8d22b10206c6b097207a.ctex
+Completed load for: 'res://assets/world/tilesets/env_amber_coast_ground_tileset.png' remapped 'res://assets/world/tilesets/env_amber_coast_ground_tileset.png' at thread -1
+Loading resource: res://assets/world/tilesets/env_singing_canopy_ground_tileset.png remapped: res://assets/world/tilesets/env_singing_canopy_ground_tileset.png
+Loading resource: res://.godot/imported/env_singing_canopy_ground_tileset.png-7f2c05eba2baf48dc77e4038a4947a1a.ctex remapped: res://.godot/imported/env_singing_canopy_ground_tileset.png-7f2c05eba2baf48dc77e4038a4947a1a.ctex
+Completed load for: 'res://assets/world/tilesets/env_singing_canopy_ground_tileset.png' remapped 'res://assets/world/tilesets/env_singing_canopy_ground_tileset.png' at thread -1
+Loading resource: res://assets/world/flora/prop_rimlands_flora_sheet.png remapped: res://assets/world/flora/prop_rimlands_flora_sheet.png
+Loading resource: res://.godot/imported/prop_rimlands_flora_sheet.png-fea446616902bcf147bc83538f7681e9.ctex remapped: res://.godot/imported/prop_rimlands_flora_sheet.png-fea446616902bcf147bc83538f7681e9.ctex
+Completed load for: 'res://assets/world/flora/prop_rimlands_flora_sheet.png' remapped 'res://assets/world/flora/prop_rimlands_flora_sheet.png' at thread -1
+Loading resource: res://assets/vfx/fx_shadows_ripples_lens_sheet.png remapped: res://assets/vfx/fx_shadows_ripples_lens_sheet.png
+Loading resource: res://.godot/imported/fx_shadows_ripples_lens_sheet.png-8ff6cd454268b75b76a31b45fc158f6d.ctex remapped: res://.godot/imported/fx_shadows_ripples_lens_sheet.png-8ff6cd454268b75b76a31b45fc158f6d.ctex
+Completed load for: 'res://assets/vfx/fx_shadows_ripples_lens_sheet.png' remapped 'res://assets/vfx/fx_shadows_ripples_lens_sheet.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_tufts_meadow_gorge_24x24_6x8.png remapped: res://assets/world/great_living_forest/sprites/glf_tufts_meadow_gorge_24x24_6x8.png
+Loading resource: res://.godot/imported/glf_tufts_meadow_gorge_24x24_6x8.png-46f4dde65571c123a4e8867cc97d2e62.ctex remapped: res://.godot/imported/glf_tufts_meadow_gorge_24x24_6x8.png-46f4dde65571c123a4e8867cc97d2e62.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_tufts_meadow_gorge_24x24_6x8.png' remapped 'res://assets/world/great_living_forest/sprites/glf_tufts_meadow_gorge_24x24_6x8.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_-1_-5.png remapped: res://assets/world/great_living_forest/chunks/chunk_-1_-5.png
+Loading resource: res://.godot/imported/chunk_-1_-5.png-443cd6bb4edb12543b6f621625ccbd99.ctex remapped: res://.godot/imported/chunk_-1_-5.png-443cd6bb4edb12543b6f621625ccbd99.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_-1_-5.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_-1_-5.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_leaning_216x264.png remapped: res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_leaning_216x264.png
+Loading resource: res://.godot/imported/glf_fluted_reedwood_leaning_216x264.png-2bb4cd0f292ee22397e03058c5f12a8c.ctex remapped: res://.godot/imported/glf_fluted_reedwood_leaning_216x264.png-2bb4cd0f292ee22397e03058c5f12a8c.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_leaning_216x264.png' remapped 'res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_leaning_216x264.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_sentinel_184x280.png remapped: res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_sentinel_184x280.png
+Loading resource: res://.godot/imported/glf_fluted_reedwood_sentinel_184x280.png-0403b261fc26e91d2d89babdb55db54f.ctex remapped: res://.godot/imported/glf_fluted_reedwood_sentinel_184x280.png-0403b261fc26e91d2d89babdb55db54f.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_sentinel_184x280.png' remapped 'res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_sentinel_184x280.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_spray_fern_cluster_52x44.png remapped: res://assets/world/great_living_forest/sprites/glf_spray_fern_cluster_52x44.png
+Loading resource: res://.godot/imported/glf_spray_fern_cluster_52x44.png-8ad6282e0b8309b4251b1f2d1f3abbdb.ctex remapped: res://.godot/imported/glf_spray_fern_cluster_52x44.png-8ad6282e0b8309b4251b1f2d1f3abbdb.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_spray_fern_cluster_52x44.png' remapped 'res://assets/world/great_living_forest/sprites/glf_spray_fern_cluster_52x44.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_mist_berry_sedge_44x40.png remapped: res://assets/world/great_living_forest/sprites/glf_mist_berry_sedge_44x40.png
+Loading resource: res://.godot/imported/glf_mist_berry_sedge_44x40.png-cd059679d1aad6d59413a96c38d83284.ctex remapped: res://.godot/imported/glf_mist_berry_sedge_44x40.png-cd059679d1aad6d59413a96c38d83284.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_mist_berry_sedge_44x40.png' remapped 'res://assets/world/great_living_forest/sprites/glf_mist_berry_sedge_44x40.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_0_-5.png remapped: res://assets/world/great_living_forest/chunks/chunk_0_-5.png
+Loading resource: res://.godot/imported/chunk_0_-5.png-3acd917cec2f7995090d943ac8701690.ctex remapped: res://.godot/imported/chunk_0_-5.png-3acd917cec2f7995090d943ac8701690.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_0_-5.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_0_-5.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_gorge_waterfall_curtain_240x192_4x1.png remapped: res://assets/world/great_living_forest/sprites/glf_gorge_waterfall_curtain_240x192_4x1.png
+Loading resource: res://.godot/imported/glf_gorge_waterfall_curtain_240x192_4x1.png-4b922c91bb1610dce3043df52ee96946.ctex remapped: res://.godot/imported/glf_gorge_waterfall_curtain_240x192_4x1.png-4b922c91bb1610dce3043df52ee96946.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_gorge_waterfall_curtain_240x192_4x1.png' remapped 'res://assets/world/great_living_forest/sprites/glf_gorge_waterfall_curtain_240x192_4x1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_waterfall_plunge_foam_168x64_4x1.png remapped: res://assets/world/great_living_forest/sprites/glf_waterfall_plunge_foam_168x64_4x1.png
+Loading resource: res://.godot/imported/glf_waterfall_plunge_foam_168x64_4x1.png-99be31ad14b791f269bca619e21c3e65.ctex remapped: res://.godot/imported/glf_waterfall_plunge_foam_168x64_4x1.png-99be31ad14b791f269bca619e21c3e65.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_waterfall_plunge_foam_168x64_4x1.png' remapped 'res://assets/world/great_living_forest/sprites/glf_waterfall_plunge_foam_168x64_4x1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_1_-5.png remapped: res://assets/world/great_living_forest/chunks/chunk_1_-5.png
+Loading resource: res://.godot/imported/chunk_1_-5.png-a610272807b2f6900b947576dfea42cc.ctex remapped: res://.godot/imported/chunk_1_-5.png-a610272807b2f6900b947576dfea42cc.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_1_-5.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_1_-5.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_ancient_meadow_canopy_240x290.png remapped: res://assets/world/great_living_forest/sprites/glf_ancient_meadow_canopy_240x290.png
+Loading resource: res://.godot/imported/glf_ancient_meadow_canopy_240x290.png-e12724c93ca9184d96aa3fbe4a754c5f.ctex remapped: res://.godot/imported/glf_ancient_meadow_canopy_240x290.png-e12724c93ca9184d96aa3fbe4a754c5f.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_ancient_meadow_canopy_240x290.png' remapped 'res://assets/world/great_living_forest/sprites/glf_ancient_meadow_canopy_240x290.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_sundrop_bulb_cluster_40x40_4x1.png remapped: res://assets/world/great_living_forest/sprites/glf_sundrop_bulb_cluster_40x40_4x1.png
+Loading resource: res://.godot/imported/glf_sundrop_bulb_cluster_40x40_4x1.png-f28b81bfe4e803b821dc61acfeb48771.ctex remapped: res://.godot/imported/glf_sundrop_bulb_cluster_40x40_4x1.png-f28b81bfe4e803b821dc61acfeb48771.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_sundrop_bulb_cluster_40x40_4x1.png' remapped 'res://assets/world/great_living_forest/sprites/glf_sundrop_bulb_cluster_40x40_4x1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_2_-5.png remapped: res://assets/world/great_living_forest/chunks/chunk_2_-5.png
+Loading resource: res://.godot/imported/chunk_2_-5.png-de7ff9d2d043a29fde5cbcec59261a38.ctex remapped: res://.godot/imported/chunk_2_-5.png-de7ff9d2d043a29fde5cbcec59261a38.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_2_-5.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_2_-5.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_meadow_standing_stone_64x88.png remapped: res://assets/world/great_living_forest/sprites/glf_meadow_standing_stone_64x88.png
+Loading resource: res://.godot/imported/glf_meadow_standing_stone_64x88.png-02148e8ed5598f5d33133cf647495d0e.ctex remapped: res://.godot/imported/glf_meadow_standing_stone_64x88.png-02148e8ed5598f5d33133cf647495d0e.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_meadow_standing_stone_64x88.png' remapped 'res://assets/world/great_living_forest/sprites/glf_meadow_standing_stone_64x88.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_3_-5.png remapped: res://assets/world/great_living_forest/chunks/chunk_3_-5.png
+Loading resource: res://.godot/imported/chunk_3_-5.png-1491a4cf0690fa9924eb135d3cb0e0ac.ctex remapped: res://.godot/imported/chunk_3_-5.png-1491a4cf0690fa9924eb135d3cb0e0ac.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_3_-5.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_3_-5.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_-1_-4.png remapped: res://assets/world/great_living_forest/chunks/chunk_-1_-4.png
+Loading resource: res://.godot/imported/chunk_-1_-4.png-8fb6fe24d992dd9ccdffb5a4373c3209.ctex remapped: res://.godot/imported/chunk_-1_-4.png-8fb6fe24d992dd9ccdffb5a4373c3209.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_-1_-4.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_-1_-4.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_0_-4.png remapped: res://assets/world/great_living_forest/chunks/chunk_0_-4.png
+Loading resource: res://.godot/imported/chunk_0_-4.png-7375555710c66530e7b87cb3d13c1803.ctex remapped: res://.godot/imported/chunk_0_-4.png-7375555710c66530e7b87cb3d13c1803.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_0_-4.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_0_-4.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_river_stepping_stones_64x44.png remapped: res://assets/world/great_living_forest/sprites/glf_river_stepping_stones_64x44.png
+Loading resource: res://.godot/imported/glf_river_stepping_stones_64x44.png-a2835d72410524fe4f6edcceccf03697.ctex remapped: res://.godot/imported/glf_river_stepping_stones_64x44.png-a2835d72410524fe4f6edcceccf03697.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_river_stepping_stones_64x44.png' remapped 'res://assets/world/great_living_forest/sprites/glf_river_stepping_stones_64x44.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_1_-4.png remapped: res://assets/world/great_living_forest/chunks/chunk_1_-4.png
+Loading resource: res://.godot/imported/chunk_1_-4.png-1e7b3a52ef4c20fef7901b932c89aa12.ctex remapped: res://.godot/imported/chunk_1_-4.png-1e7b3a52ef4c20fef7901b932c89aa12.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_1_-4.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_1_-4.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_2_-4.png remapped: res://assets/world/great_living_forest/chunks/chunk_2_-4.png
+Loading resource: res://.godot/imported/chunk_2_-4.png-182999b3c2f0dbf3eb49b3b4e07671be.ctex remapped: res://.godot/imported/chunk_2_-4.png-182999b3c2f0dbf3eb49b3b4e07671be.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_2_-4.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_2_-4.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_resonance_basin_128x96_4x1.png remapped: res://assets/world/great_living_forest/sprites/glf_resonance_basin_128x96_4x1.png
+Loading resource: res://.godot/imported/glf_resonance_basin_128x96_4x1.png-ddf037f1303e5778a550f95ffe20eb81.ctex remapped: res://.godot/imported/glf_resonance_basin_128x96_4x1.png-ddf037f1303e5778a550f95ffe20eb81.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_resonance_basin_128x96_4x1.png' remapped 'res://assets/world/great_living_forest/sprites/glf_resonance_basin_128x96_4x1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_3_-4.png remapped: res://assets/world/great_living_forest/chunks/chunk_3_-4.png
+Loading resource: res://.godot/imported/chunk_3_-4.png-4f24142808b74f753d49846e407ec680.ctex remapped: res://.godot/imported/chunk_3_-4.png-4f24142808b74f753d49846e407ec680.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_3_-4.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_3_-4.png' at thread -1
+Loading resource: res://audio/ambient/glf_meadow_breeze_loop.wav remapped: res://audio/ambient/glf_meadow_breeze_loop.wav
+Loading resource: res://.godot/imported/glf_meadow_breeze_loop.wav-5cb0cab48eb0052ed58096067b44e4a7.sample remapped: res://.godot/imported/glf_meadow_breeze_loop.wav-5cb0cab48eb0052ed58096067b44e4a7.sample
+Completed load for: 'res://audio/ambient/glf_meadow_breeze_loop.wav' remapped 'res://audio/ambient/glf_meadow_breeze_loop.wav' at thread -1
+Loading resource: res://audio/ambient/glf_river_cascade_loop.wav remapped: res://audio/ambient/glf_river_cascade_loop.wav
+Loading resource: res://.godot/imported/glf_river_cascade_loop.wav-380d592160efedbd3fe62e24edc2a79c.sample remapped: res://.godot/imported/glf_river_cascade_loop.wav-380d592160efedbd3fe62e24edc2a79c.sample
+Completed load for: 'res://audio/ambient/glf_river_cascade_loop.wav' remapped 'res://audio/ambient/glf_river_cascade_loop.wav' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/basalt_sea_stack.png remapped: res://assets/world/broken_shore/sprites/basalt_sea_stack.png
+Loading resource: res://.godot/imported/basalt_sea_stack.png-ee1c490253b817802ed516b29761bab6.ctex remapped: res://.godot/imported/basalt_sea_stack.png-ee1c490253b817802ed516b29761bab6.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/basalt_sea_stack.png' remapped 'res://assets/world/broken_shore/sprites/basalt_sea_stack.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/basalt_sea_stack_med.png remapped: res://assets/world/broken_shore/sprites/basalt_sea_stack_med.png
+Loading resource: res://.godot/imported/basalt_sea_stack_med.png-892ff766d100e8c4798040fc0dcedc2e.ctex remapped: res://.godot/imported/basalt_sea_stack_med.png-892ff766d100e8c4798040fc0dcedc2e.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/basalt_sea_stack_med.png' remapped 'res://assets/world/broken_shore/sprites/basalt_sea_stack_med.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/coastal_boulder_sm.png remapped: res://assets/world/broken_shore/sprites/coastal_boulder_sm.png
+Loading resource: res://.godot/imported/coastal_boulder_sm.png-3c2f7d995e02cfe0041404b9169ba99d.ctex remapped: res://.godot/imported/coastal_boulder_sm.png-3c2f7d995e02cfe0041404b9169ba99d.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/coastal_boulder_sm.png' remapped 'res://assets/world/broken_shore/sprites/coastal_boulder_sm.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/coastal_boulder_cluster.png remapped: res://assets/world/broken_shore/sprites/coastal_boulder_cluster.png
+Loading resource: res://.godot/imported/coastal_boulder_cluster.png-3bd2be420494ce8c8844d5d70fae90db.ctex remapped: res://.godot/imported/coastal_boulder_cluster.png-3bd2be420494ce8c8844d5d70fae90db.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/coastal_boulder_cluster.png' remapped 'res://assets/world/broken_shore/sprites/coastal_boulder_cluster.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/meridian_wreck_hull.png remapped: res://assets/world/broken_shore/sprites/meridian_wreck_hull.png
+Loading resource: res://.godot/imported/meridian_wreck_hull.png-07e8696008c882f10a1932ff09ed9e6e.ctex remapped: res://.godot/imported/meridian_wreck_hull.png-07e8696008c882f10a1932ff09ed9e6e.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/meridian_wreck_hull.png' remapped 'res://assets/world/broken_shore/sprites/meridian_wreck_hull.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/meridian_interior_bay.png remapped: res://assets/world/broken_shore/sprites/meridian_interior_bay.png
+Loading resource: res://.godot/imported/meridian_interior_bay.png-f8c9ad2862704f9dd9e2309bc991aba0.ctex remapped: res://.godot/imported/meridian_interior_bay.png-f8c9ad2862704f9dd9e2309bc991aba0.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/meridian_interior_bay.png' remapped 'res://assets/world/broken_shore/sprites/meridian_interior_bay.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/meridian_debris_cowling.png remapped: res://assets/world/broken_shore/sprites/meridian_debris_cowling.png
+Loading resource: res://.godot/imported/meridian_debris_cowling.png-6c445f84aeddaf41b3d491dacabf1073.ctex remapped: res://.godot/imported/meridian_debris_cowling.png-6c445f84aeddaf41b3d491dacabf1073.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/meridian_debris_cowling.png' remapped 'res://assets/world/broken_shore/sprites/meridian_debris_cowling.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/meridian_cargo_crate.png remapped: res://assets/world/broken_shore/sprites/meridian_cargo_crate.png
+Loading resource: res://.godot/imported/meridian_cargo_crate.png-6ff480903a07c45b31c3cbd5c0ee7859.ctex remapped: res://.godot/imported/meridian_cargo_crate.png-6ff480903a07c45b31c3cbd5c0ee7859.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/meridian_cargo_crate.png' remapped 'res://assets/world/broken_shore/sprites/meridian_cargo_crate.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/meridian_rescue_beacon.png remapped: res://assets/world/broken_shore/sprites/meridian_rescue_beacon.png
+Loading resource: res://.godot/imported/meridian_rescue_beacon.png-d6248676f2c8aee45f50640ed5d69178.ctex remapped: res://.godot/imported/meridian_rescue_beacon.png-d6248676f2c8aee45f50640ed5d69178.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/meridian_rescue_beacon.png' remapped 'res://assets/world/broken_shore/sprites/meridian_rescue_beacon.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/meridian_field_relay.png remapped: res://assets/world/broken_shore/sprites/meridian_field_relay.png
+Loading resource: res://.godot/imported/meridian_field_relay.png-4e66eb52b2420bc70ca3113e33570793.ctex remapped: res://.godot/imported/meridian_field_relay.png-4e66eb52b2420bc70ca3113e33570793.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/meridian_field_relay.png' remapped 'res://assets/world/broken_shore/sprites/meridian_field_relay.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/meridian_specimen_pod.png remapped: res://assets/world/broken_shore/sprites/meridian_specimen_pod.png
+Loading resource: res://.godot/imported/meridian_specimen_pod.png-6ab60a51afafd601d99ed377226024ef.ctex remapped: res://.godot/imported/meridian_specimen_pod.png-6ab60a51afafd601d99ed377226024ef.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/meridian_specimen_pod.png' remapped 'res://assets/world/broken_shore/sprites/meridian_specimen_pod.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/coastal_driftwood_log.png remapped: res://assets/world/broken_shore/sprites/coastal_driftwood_log.png
+Loading resource: res://.godot/imported/coastal_driftwood_log.png-779534d19e3c8180dc2efbfe9ffad216.ctex remapped: res://.godot/imported/coastal_driftwood_log.png-779534d19e3c8180dc2efbfe9ffad216.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/coastal_driftwood_log.png' remapped 'res://assets/world/broken_shore/sprites/coastal_driftwood_log.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/basalt_cliff_monolith.png remapped: res://assets/world/broken_shore/sprites/basalt_cliff_monolith.png
+Loading resource: res://.godot/imported/basalt_cliff_monolith.png-daede1e68178c03265c8a41f67383784.ctex remapped: res://.godot/imported/basalt_cliff_monolith.png-daede1e68178c03265c8a41f67383784.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/basalt_cliff_monolith.png' remapped 'res://assets/world/broken_shore/sprites/basalt_cliff_monolith.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/coastal_succulent.png remapped: res://assets/world/broken_shore/sprites/coastal_succulent.png
+Loading resource: res://.godot/imported/coastal_succulent.png-c9da61097ba96d629eaf5d142d7bebd3.ctex remapped: res://.godot/imported/coastal_succulent.png-c9da61097ba96d629eaf5d142d7bebd3.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/coastal_succulent.png' remapped 'res://assets/world/broken_shore/sprites/coastal_succulent.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/coastal_succulent_sm.png remapped: res://assets/world/broken_shore/sprites/coastal_succulent_sm.png
+Loading resource: res://.godot/imported/coastal_succulent_sm.png-96cebfe042bee521a31169d5ab92c9e1.ctex remapped: res://.godot/imported/coastal_succulent_sm.png-96cebfe042bee521a31169d5ab92c9e1.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/coastal_succulent_sm.png' remapped 'res://assets/world/broken_shore/sprites/coastal_succulent_sm.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/coastal_biolum_coral.png remapped: res://assets/world/broken_shore/sprites/coastal_biolum_coral.png
+Loading resource: res://.godot/imported/coastal_biolum_coral.png-03d49c7a6b930b825bf9ca0397bfc749.ctex remapped: res://.godot/imported/coastal_biolum_coral.png-03d49c7a6b930b825bf9ca0397bfc749.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/coastal_biolum_coral.png' remapped 'res://assets/world/broken_shore/sprites/coastal_biolum_coral.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/coastal_salt_shrub.png remapped: res://assets/world/broken_shore/sprites/coastal_salt_shrub.png
+Loading resource: res://.godot/imported/coastal_salt_shrub.png-e3341fcef7d598cc782ca02c504a96a7.ctex remapped: res://.godot/imported/coastal_salt_shrub.png-e3341fcef7d598cc782ca02c504a96a7.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/coastal_salt_shrub.png' remapped 'res://assets/world/broken_shore/sprites/coastal_salt_shrub.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/coastal_salt_shrub_sm.png remapped: res://assets/world/broken_shore/sprites/coastal_salt_shrub_sm.png
+Loading resource: res://.godot/imported/coastal_salt_shrub_sm.png-6e034e87a59a3e8604e8b964957610c5.ctex remapped: res://.godot/imported/coastal_salt_shrub_sm.png-6e034e87a59a3e8604e8b964957610c5.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/coastal_salt_shrub_sm.png' remapped 'res://assets/world/broken_shore/sprites/coastal_salt_shrub_sm.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/ecotone_moss_boulder.png remapped: res://assets/world/broken_shore/sprites/ecotone_moss_boulder.png
+Loading resource: res://.godot/imported/ecotone_moss_boulder.png-34f9ba9def9ffcc2049bac2655f746c7.ctex remapped: res://.godot/imported/ecotone_moss_boulder.png-34f9ba9def9ffcc2049bac2655f746c7.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/ecotone_moss_boulder.png' remapped 'res://assets/world/broken_shore/sprites/ecotone_moss_boulder.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/coastal_canopy_fern_clump.png remapped: res://assets/world/broken_shore/sprites/coastal_canopy_fern_clump.png
+Loading resource: res://.godot/imported/coastal_canopy_fern_clump.png-74db6252b724b14779958a00f13fd1f1.ctex remapped: res://.godot/imported/coastal_canopy_fern_clump.png-74db6252b724b14779958a00f13fd1f1.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/coastal_canopy_fern_clump.png' remapped 'res://assets/world/broken_shore/sprites/coastal_canopy_fern_clump.png' at thread -1
+Loading resource: res://assets/world/broken_shore/sprites/ancient_waymarker_stone.png remapped: res://assets/world/broken_shore/sprites/ancient_waymarker_stone.png
+Loading resource: res://.godot/imported/ancient_waymarker_stone.png-63c80f4d3d6e3d7744606b7dea96a0e7.ctex remapped: res://.godot/imported/ancient_waymarker_stone.png-63c80f4d3d6e3d7744606b7dea96a0e7.ctex
+Completed load for: 'res://assets/world/broken_shore/sprites/ancient_waymarker_stone.png' remapped 'res://assets/world/broken_shore/sprites/ancient_waymarker_stone.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_ecotone_wind_reedwood.png remapped: res://assets/world/basalt_steppe/sprites/r05_ecotone_wind_reedwood.png
+Loading resource: res://.godot/imported/r05_ecotone_wind_reedwood.png-5ecac1ad5da391c3cb10c1b7303fa3cd.ctex remapped: res://.godot/imported/r05_ecotone_wind_reedwood.png-5ecac1ad5da391c3cb10c1b7303fa3cd.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_ecotone_wind_reedwood.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_ecotone_wind_reedwood.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_waystone_cairn_marker.png remapped: res://assets/world/basalt_steppe/sprites/r05_waystone_cairn_marker.png
+Loading resource: res://.godot/imported/r05_waystone_cairn_marker.png-8017e2954ddcc171a3ff41745006e13e.ctex remapped: res://.godot/imported/r05_waystone_cairn_marker.png-8017e2954ddcc171a3ff41745006e13e.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_waystone_cairn_marker.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_waystone_cairn_marker.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_basalt_boulder_strata.png remapped: res://assets/world/basalt_steppe/sprites/r05_basalt_boulder_strata.png
+Loading resource: res://.godot/imported/r05_basalt_boulder_strata.png-4bfc2567832186a85cc59061776183fb.ctex remapped: res://.godot/imported/r05_basalt_boulder_strata.png-4bfc2567832186a85cc59061776183fb.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_basalt_boulder_strata.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_basalt_boulder_strata.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_sundrop_steppe_bulb.png remapped: res://assets/world/basalt_steppe/sprites/r05_sundrop_steppe_bulb.png
+Loading resource: res://.godot/imported/r05_sundrop_steppe_bulb.png-7e003961fdfab5489386b1e1eb051161.ctex remapped: res://.godot/imported/r05_sundrop_steppe_bulb.png-7e003961fdfab5489386b1e1eb051161.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_sundrop_steppe_bulb.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_sundrop_steppe_bulb.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_basalt_pillar_tall.png remapped: res://assets/world/basalt_steppe/sprites/r05_basalt_pillar_tall.png
+Loading resource: res://.godot/imported/r05_basalt_pillar_tall.png-ced6bfa2d5cf5c47c724963abf53bbd8.ctex remapped: res://.godot/imported/r05_basalt_pillar_tall.png-ced6bfa2d5cf5c47c724963abf53bbd8.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_basalt_pillar_tall.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_basalt_pillar_tall.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_basalt_outcrop_windcarved.png remapped: res://assets/world/basalt_steppe/sprites/r05_basalt_outcrop_windcarved.png
+Loading resource: res://.godot/imported/r05_basalt_outcrop_windcarved.png-4b28793b2cf9450a66b1744863f7920d.ctex remapped: res://.godot/imported/r05_basalt_outcrop_windcarved.png-4b28793b2cf9450a66b1744863f7920d.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_basalt_outcrop_windcarved.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_basalt_outcrop_windcarved.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_snap_burr_thistle_large.png remapped: res://assets/world/basalt_steppe/sprites/r05_snap_burr_thistle_large.png
+Loading resource: res://.godot/imported/r05_snap_burr_thistle_large.png-9c93dcdbc29e1bc8526fc80435032574.ctex remapped: res://.godot/imported/r05_snap_burr_thistle_large.png-9c93dcdbc29e1bc8526fc80435032574.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_snap_burr_thistle_large.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_snap_burr_thistle_large.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_thistle_sway_52x48_4x1.png remapped: res://assets/world/basalt_steppe/sprites/r05_thistle_sway_52x48_4x1.png
+Loading resource: res://.godot/imported/r05_thistle_sway_52x48_4x1.png-c5361a2a4e8e48ec330d6e382c5a0f7a.ctex remapped: res://.godot/imported/r05_thistle_sway_52x48_4x1.png-c5361a2a4e8e48ec330d6e382c5a0f7a.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_thistle_sway_52x48_4x1.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_thistle_sway_52x48_4x1.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_snap_burr_thistle_cluster.png remapped: res://assets/world/basalt_steppe/sprites/r05_snap_burr_thistle_cluster.png
+Loading resource: res://.godot/imported/r05_snap_burr_thistle_cluster.png-db20b52caf59b417bbf74cc0a9a32d8f.ctex remapped: res://.godot/imported/r05_snap_burr_thistle_cluster.png-db20b52caf59b417bbf74cc0a9a32d8f.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_snap_burr_thistle_cluster.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_snap_burr_thistle_cluster.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_wildlife_tracks_and_bones.png remapped: res://assets/world/basalt_steppe/sprites/r05_wildlife_tracks_and_bones.png
+Loading resource: res://.godot/imported/r05_wildlife_tracks_and_bones.png-dca30476c4d48b0dacd025badd978712.ctex remapped: res://.godot/imported/r05_wildlife_tracks_and_bones.png-dca30476c4d48b0dacd025badd978712.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_wildlife_tracks_and_bones.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_wildlife_tracks_and_bones.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_monolith_organ_grand.png remapped: res://assets/world/basalt_steppe/sprites/r05_monolith_organ_grand.png
+Loading resource: res://.godot/imported/r05_monolith_organ_grand.png-cc13ada4afd889d31f5f8642d44e8897.ctex remapped: res://.godot/imported/r05_monolith_organ_grand.png-cc13ada4afd889d31f5f8642d44e8897.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_monolith_organ_grand.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_monolith_organ_grand.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_monolith_organ_arch.png remapped: res://assets/world/basalt_steppe/sprites/r05_monolith_organ_arch.png
+Loading resource: res://.godot/imported/r05_monolith_organ_arch.png-b4dc903cf330a4bd318ff7b50680ff57.ctex remapped: res://.godot/imported/r05_monolith_organ_arch.png-b4dc903cf330a4bd318ff7b50680ff57.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_monolith_organ_arch.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_monolith_organ_arch.png' at thread -1
+Loading resource: res://assets/world/basalt_steppe/sprites/r05_resonance_scar_anim_164x156_4x1.png remapped: res://assets/world/basalt_steppe/sprites/r05_resonance_scar_anim_164x156_4x1.png
+Loading resource: res://.godot/imported/r05_resonance_scar_anim_164x156_4x1.png-e44d6f24312699e6b9f191639845b1ba.ctex remapped: res://.godot/imported/r05_resonance_scar_anim_164x156_4x1.png-e44d6f24312699e6b9f191639845b1ba.ctex
+Completed load for: 'res://assets/world/basalt_steppe/sprites/r05_resonance_scar_anim_164x156_4x1.png' remapped 'res://assets/world/basalt_steppe/sprites/r05_resonance_scar_anim_164x156_4x1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_0_-3.png remapped: res://assets/world/great_living_forest/chunks/chunk_0_-3.png
+Loading resource: res://.godot/imported/chunk_0_-3.png-eaa33bce4cb0302b0f4179ad9268ed5f.ctex remapped: res://.godot/imported/chunk_0_-3.png-eaa33bce4cb0302b0f4179ad9268ed5f.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_0_-3.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_0_-3.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_tufts_meadow_gorge_24x24_6x8.png remapped: res://assets/world/great_living_forest/sprites/glf_tufts_meadow_gorge_24x24_6x8.png
+Loading resource: res://.godot/imported/glf_tufts_meadow_gorge_24x24_6x8.png-46f4dde65571c123a4e8867cc97d2e62.ctex remapped: res://.godot/imported/glf_tufts_meadow_gorge_24x24_6x8.png-46f4dde65571c123a4e8867cc97d2e62.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_tufts_meadow_gorge_24x24_6x8.png' remapped 'res://assets/world/great_living_forest/sprites/glf_tufts_meadow_gorge_24x24_6x8.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_gorge_waterfall_curtain_240x192_4x1.png remapped: res://assets/world/great_living_forest/sprites/glf_gorge_waterfall_curtain_240x192_4x1.png
+Loading resource: res://.godot/imported/glf_gorge_waterfall_curtain_240x192_4x1.png-4b922c91bb1610dce3043df52ee96946.ctex remapped: res://.godot/imported/glf_gorge_waterfall_curtain_240x192_4x1.png-4b922c91bb1610dce3043df52ee96946.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_gorge_waterfall_curtain_240x192_4x1.png' remapped 'res://assets/world/great_living_forest/sprites/glf_gorge_waterfall_curtain_240x192_4x1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_waterfall_plunge_foam_168x64_4x1.png remapped: res://assets/world/great_living_forest/sprites/glf_waterfall_plunge_foam_168x64_4x1.png
+Loading resource: res://.godot/imported/glf_waterfall_plunge_foam_168x64_4x1.png-99be31ad14b791f269bca619e21c3e65.ctex remapped: res://.godot/imported/glf_waterfall_plunge_foam_168x64_4x1.png-99be31ad14b791f269bca619e21c3e65.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_waterfall_plunge_foam_168x64_4x1.png' remapped 'res://assets/world/great_living_forest/sprites/glf_waterfall_plunge_foam_168x64_4x1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_canyon_basalt_cliff_face_176x112.png remapped: res://assets/world/great_living_forest/sprites/glf_canyon_basalt_cliff_face_176x112.png
+Loading resource: res://.godot/imported/glf_canyon_basalt_cliff_face_176x112.png-31e4eccf7e64fd0a1c50a81c5dba88dc.ctex remapped: res://.godot/imported/glf_canyon_basalt_cliff_face_176x112.png-31e4eccf7e64fd0a1c50a81c5dba88dc.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_canyon_basalt_cliff_face_176x112.png' remapped 'res://assets/world/great_living_forest/sprites/glf_canyon_basalt_cliff_face_176x112.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_mossy_terrace_steps_96x64.png remapped: res://assets/world/great_living_forest/sprites/glf_mossy_terrace_steps_96x64.png
+Loading resource: res://.godot/imported/glf_mossy_terrace_steps_96x64.png-174e61755d82d9e63995968b54ac961f.ctex remapped: res://.godot/imported/glf_mossy_terrace_steps_96x64.png-174e61755d82d9e63995968b54ac961f.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_mossy_terrace_steps_96x64.png' remapped 'res://assets/world/great_living_forest/sprites/glf_mossy_terrace_steps_96x64.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_leaning_216x264.png remapped: res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_leaning_216x264.png
+Loading resource: res://.godot/imported/glf_fluted_reedwood_leaning_216x264.png-2bb4cd0f292ee22397e03058c5f12a8c.ctex remapped: res://.godot/imported/glf_fluted_reedwood_leaning_216x264.png-2bb4cd0f292ee22397e03058c5f12a8c.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_leaning_216x264.png' remapped 'res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_leaning_216x264.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_mist_berry_sedge_44x40.png remapped: res://assets/world/great_living_forest/sprites/glf_mist_berry_sedge_44x40.png
+Loading resource: res://.godot/imported/glf_mist_berry_sedge_44x40.png-cd059679d1aad6d59413a96c38d83284.ctex remapped: res://.godot/imported/glf_mist_berry_sedge_44x40.png-cd059679d1aad6d59413a96c38d83284.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_mist_berry_sedge_44x40.png' remapped 'res://assets/world/great_living_forest/sprites/glf_mist_berry_sedge_44x40.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_1_-3.png remapped: res://assets/world/great_living_forest/chunks/chunk_1_-3.png
+Loading resource: res://.godot/imported/chunk_1_-3.png-7282bd34cf25af51d31fa358a125c755.ctex remapped: res://.godot/imported/chunk_1_-3.png-7282bd34cf25af51d31fa358a125c755.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_1_-3.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_1_-3.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_ancient_meadow_canopy_240x290.png remapped: res://assets/world/great_living_forest/sprites/glf_ancient_meadow_canopy_240x290.png
+Loading resource: res://.godot/imported/glf_ancient_meadow_canopy_240x290.png-e12724c93ca9184d96aa3fbe4a754c5f.ctex remapped: res://.godot/imported/glf_ancient_meadow_canopy_240x290.png-e12724c93ca9184d96aa3fbe4a754c5f.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_ancient_meadow_canopy_240x290.png' remapped 'res://assets/world/great_living_forest/sprites/glf_ancient_meadow_canopy_240x290.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_sundrop_bulb_cluster_40x40_4x1.png remapped: res://assets/world/great_living_forest/sprites/glf_sundrop_bulb_cluster_40x40_4x1.png
+Loading resource: res://.godot/imported/glf_sundrop_bulb_cluster_40x40_4x1.png-f28b81bfe4e803b821dc61acfeb48771.ctex remapped: res://.godot/imported/glf_sundrop_bulb_cluster_40x40_4x1.png-f28b81bfe4e803b821dc61acfeb48771.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_sundrop_bulb_cluster_40x40_4x1.png' remapped 'res://assets/world/great_living_forest/sprites/glf_sundrop_bulb_cluster_40x40_4x1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_2_-3.png remapped: res://assets/world/great_living_forest/chunks/chunk_2_-3.png
+Loading resource: res://.godot/imported/chunk_2_-3.png-780cd3eb54c1c77d87360e7dc45ef590.ctex remapped: res://.godot/imported/chunk_2_-3.png-780cd3eb54c1c77d87360e7dc45ef590.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_2_-3.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_2_-3.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_sentinel_184x280.png remapped: res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_sentinel_184x280.png
+Loading resource: res://.godot/imported/glf_fluted_reedwood_sentinel_184x280.png-0403b261fc26e91d2d89babdb55db54f.ctex remapped: res://.godot/imported/glf_fluted_reedwood_sentinel_184x280.png-0403b261fc26e91d2d89babdb55db54f.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_sentinel_184x280.png' remapped 'res://assets/world/great_living_forest/sprites/glf_fluted_reedwood_sentinel_184x280.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_0_-2.png remapped: res://assets/world/great_living_forest/chunks/chunk_0_-2.png
+Loading resource: res://.godot/imported/chunk_0_-2.png-c4e37d676ee9a474c98997000933f559.ctex remapped: res://.godot/imported/chunk_0_-2.png-c4e37d676ee9a474c98997000933f559.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_0_-2.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_0_-2.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_river_current_shimmer_64x32_4x1.png remapped: res://assets/world/great_living_forest/sprites/glf_river_current_shimmer_64x32_4x1.png
+Loading resource: res://.godot/imported/glf_river_current_shimmer_64x32_4x1.png-bb4d6723da173cae8fa5414a77c2e246.ctex remapped: res://.godot/imported/glf_river_current_shimmer_64x32_4x1.png-bb4d6723da173cae8fa5414a77c2e246.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_river_current_shimmer_64x32_4x1.png' remapped 'res://assets/world/great_living_forest/sprites/glf_river_current_shimmer_64x32_4x1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_spray_fern_cluster_52x44.png remapped: res://assets/world/great_living_forest/sprites/glf_spray_fern_cluster_52x44.png
+Loading resource: res://.godot/imported/glf_spray_fern_cluster_52x44.png-8ad6282e0b8309b4251b1f2d1f3abbdb.ctex remapped: res://.godot/imported/glf_spray_fern_cluster_52x44.png-8ad6282e0b8309b4251b1f2d1f3abbdb.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_spray_fern_cluster_52x44.png' remapped 'res://assets/world/great_living_forest/sprites/glf_spray_fern_cluster_52x44.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_1_-2.png remapped: res://assets/world/great_living_forest/chunks/chunk_1_-2.png
+Loading resource: res://.godot/imported/chunk_1_-2.png-0086973327378aee36240d0b61ff482a.ctex remapped: res://.godot/imported/chunk_1_-2.png-0086973327378aee36240d0b61ff482a.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_1_-2.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_1_-2.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_cordage_frond_lush_56x48.png remapped: res://assets/world/great_living_forest/sprites/glf_cordage_frond_lush_56x48.png
+Loading resource: res://.godot/imported/glf_cordage_frond_lush_56x48.png-4ed85e35b61d2bbf9afe04896ac11e73.ctex remapped: res://.godot/imported/glf_cordage_frond_lush_56x48.png-4ed85e35b61d2bbf9afe04896ac11e73.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_cordage_frond_lush_56x48.png' remapped 'res://assets/world/great_living_forest/sprites/glf_cordage_frond_lush_56x48.png' at thread -1
+ERROR: [V161 STREAM] Invalid chunk coordinates or contents: res://assets/world/great_living_forest/chunks/chunk_2_-2.json
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _validate_glf_chunk (res://world/world_chunk_streamer.gd:654)
+       [1] _load_chunk (res://world/world_chunk_streamer.gd:337)
+       [2] _sync_active_chunks (res://world/world_chunk_streamer.gd:294)
+       [3] update_around_world_pos (res://world/world_chunk_streamer.gd:122)
+       [4] _run (res://tests/v161_boundary_readiness.gd:37)
+ERROR: [V161 STREAM] Chunk (2, -2) not loaded; resources missing or invalid.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _load_chunk (res://world/world_chunk_streamer.gd:338)
+       [1] _sync_active_chunks (res://world/world_chunk_streamer.gd:294)
+       [2] update_around_world_pos (res://world/world_chunk_streamer.gd:122)
+       [3] _run (res://tests/v161_boundary_readiness.gd:37)
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_0_-1.png remapped: res://assets/world/great_living_forest/chunks/chunk_0_-1.png
+Loading resource: res://.godot/imported/chunk_0_-1.png-326a0e069872211b7001b7907ebb1cf0.ctex remapped: res://.godot/imported/chunk_0_-1.png-326a0e069872211b7001b7907ebb1cf0.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_0_-1.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_0_-1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_1_-1.png remapped: res://assets/world/great_living_forest/chunks/chunk_1_-1.png
+Loading resource: res://.godot/imported/chunk_1_-1.png-dcfc49fe9fbb84470a8db98c18238c20.ctex remapped: res://.godot/imported/chunk_1_-1.png-dcfc49fe9fbb84470a8db98c18238c20.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_1_-1.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_1_-1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_2_-1.png remapped: res://assets/world/great_living_forest/chunks/chunk_2_-1.png
+Loading resource: res://.godot/imported/chunk_2_-1.png-66825ea6c2f18d799c4e170f30335478.ctex remapped: res://.godot/imported/chunk_2_-1.png-66825ea6c2f18d799c4e170f30335478.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_2_-1.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_2_-1.png' at thread -1
+ERROR: [V161 STREAM] Core incomplete at (1, -2); retaining previous chunks and retrying.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _sync_active_chunks (res://world/world_chunk_streamer.gd:299)
+       [1] update_around_world_pos (res://world/world_chunk_streamer.gd:122)
+       [2] _run (res://tests/v161_boundary_readiness.gd:37)
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_3_-3.png remapped: res://assets/world/great_living_forest/chunks/chunk_3_-3.png
+Loading resource: res://.godot/imported/chunk_3_-3.png-ec982b9d902d2951361ec2f053d4c5a4.ctex remapped: res://.godot/imported/chunk_3_-3.png-ec982b9d902d2951361ec2f053d4c5a4.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_3_-3.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_3_-3.png' at thread -1
+ERROR: [V161 STREAM] Invalid chunk coordinates or contents: res://assets/world/great_living_forest/chunks/chunk_2_-2.json
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _validate_glf_chunk (res://world/world_chunk_streamer.gd:654)
+       [1] _load_chunk (res://world/world_chunk_streamer.gd:337)
+       [2] _sync_active_chunks (res://world/world_chunk_streamer.gd:294)
+       [3] update_around_world_pos (res://world/world_chunk_streamer.gd:122)
+       [4] _try_warp_player (res://world/rimlands_prototype.gd:462)
+       [5] _run (res://tests/v161_boundary_readiness.gd:40)
+ERROR: [V161 STREAM] Chunk (2, -2) not loaded; resources missing or invalid.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _load_chunk (res://world/world_chunk_streamer.gd:338)
+       [1] _sync_active_chunks (res://world/world_chunk_streamer.gd:294)
+       [2] update_around_world_pos (res://world/world_chunk_streamer.gd:122)
+       [3] _try_warp_player (res://world/rimlands_prototype.gd:462)
+       [4] _run (res://tests/v161_boundary_readiness.gd:40)
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_3_-2.png remapped: res://assets/world/great_living_forest/chunks/chunk_3_-2.png
+Loading resource: res://.godot/imported/chunk_3_-2.png-54c1e262cc6842bb786690010b1f067d.ctex remapped: res://.godot/imported/chunk_3_-2.png-54c1e262cc6842bb786690010b1f067d.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_3_-2.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_3_-2.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_3_-1.png remapped: res://assets/world/great_living_forest/chunks/chunk_3_-1.png
+Loading resource: res://.godot/imported/chunk_3_-1.png-970b4df6a674a3675c640ce09bea67cd.ctex remapped: res://.godot/imported/chunk_3_-1.png-970b4df6a674a3675c640ce09bea67cd.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_3_-1.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_3_-1.png' at thread -1
+ERROR: [V161 STREAM] Core incomplete at (2, -2); retaining previous chunks and retrying.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _sync_active_chunks (res://world/world_chunk_streamer.gd:299)
+       [1] update_around_world_pos (res://world/world_chunk_streamer.gd:122)
+       [2] _try_warp_player (res://world/rimlands_prototype.gd:462)
+       [3] _run (res://tests/v161_boundary_readiness.gd:40)
+WARNING: [V161 STREAM] Warp blocked; destination core incomplete: (1280.0, -750.0)
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _try_warp_player (res://world/rimlands_prototype.gd:467)
+         [1] _run (res://tests/v161_boundary_readiness.gd:40)
+ERROR: [V161 STREAM] Invalid chunk coordinates or contents: res://assets/world/great_living_forest/chunks/chunk_2_-2.json
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _validate_glf_chunk (res://world/world_chunk_streamer.gd:654)
+       [1] _load_chunk (res://world/world_chunk_streamer.gd:337)
+       [2] _sync_active_chunks (res://world/world_chunk_streamer.gd:294)
+       [3] update_around_world_pos (res://world/world_chunk_streamer.gd:122)
+       [4] _try_warp_player (res://world/rimlands_prototype.gd:468)
+       [5] _run (res://tests/v161_boundary_readiness.gd:40)
+ERROR: [V161 STREAM] Chunk (2, -2) not loaded; resources missing or invalid.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _load_chunk (res://world/world_chunk_streamer.gd:338)
+       [1] _sync_active_chunks (res://world/world_chunk_streamer.gd:294)
+       [2] update_around_world_pos (res://world/world_chunk_streamer.gd:122)
+       [3] _try_warp_player (res://world/rimlands_prototype.gd:468)
+       [4] _run (res://tests/v161_boundary_readiness.gd:40)
+ERROR: [V161 STREAM] Core incomplete at (1, -2); retaining previous chunks and retrying.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _sync_active_chunks (res://world/world_chunk_streamer.gd:299)
+       [1] update_around_world_pos (res://world/world_chunk_streamer.gd:122)
+       [2] _try_warp_player (res://world/rimlands_prototype.gd:468)
+       [3] _run (res://tests/v161_boundary_readiness.gd:40)
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_1_-4.png remapped: res://assets/world/great_living_forest/chunks/chunk_1_-4.png
+Loading resource: res://.godot/imported/chunk_1_-4.png-1e7b3a52ef4c20fef7901b932c89aa12.ctex remapped: res://.godot/imported/chunk_1_-4.png-1e7b3a52ef4c20fef7901b932c89aa12.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_1_-4.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_1_-4.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_-1_-2.png remapped: res://assets/world/great_living_forest/chunks/chunk_-1_-2.png
+Loading resource: res://.godot/imported/chunk_-1_-2.png-be45abf2209c957981eeb4ce4f834a64.ctex remapped: res://.godot/imported/chunk_-1_-2.png-be45abf2209c957981eeb4ce4f834a64.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_-1_-2.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_-1_-2.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_hollow_log_river_bridge_224x112.png remapped: res://assets/world/great_living_forest/sprites/glf_hollow_log_river_bridge_224x112.png
+Loading resource: res://.godot/imported/glf_hollow_log_river_bridge_224x112.png-c280a53a052cccc7b42bfea6692489e2.ctex remapped: res://.godot/imported/glf_hollow_log_river_bridge_224x112.png-c280a53a052cccc7b42bfea6692489e2.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_hollow_log_river_bridge_224x112.png' remapped 'res://assets/world/great_living_forest/sprites/glf_hollow_log_river_bridge_224x112.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_1_0.png remapped: res://assets/world/great_living_forest/chunks/chunk_1_0.png
+Loading resource: res://.godot/imported/chunk_1_0.png-f2383a878442f4169c9f27f0845f291f.ctex remapped: res://.godot/imported/chunk_1_0.png-f2383a878442f4169c9f27f0845f291f.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_1_0.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_1_0.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_0_-4.png remapped: res://assets/world/great_living_forest/chunks/chunk_0_-4.png
+Loading resource: res://.godot/imported/chunk_0_-4.png-7375555710c66530e7b87cb3d13c1803.ctex remapped: res://.godot/imported/chunk_0_-4.png-7375555710c66530e7b87cb3d13c1803.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_0_-4.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_0_-4.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_river_stepping_stones_64x44.png remapped: res://assets/world/great_living_forest/sprites/glf_river_stepping_stones_64x44.png
+Loading resource: res://.godot/imported/glf_river_stepping_stones_64x44.png-a2835d72410524fe4f6edcceccf03697.ctex remapped: res://.godot/imported/glf_river_stepping_stones_64x44.png-a2835d72410524fe4f6edcceccf03697.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_river_stepping_stones_64x44.png' remapped 'res://assets/world/great_living_forest/sprites/glf_river_stepping_stones_64x44.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_2_-4.png remapped: res://assets/world/great_living_forest/chunks/chunk_2_-4.png
+Loading resource: res://.godot/imported/chunk_2_-4.png-182999b3c2f0dbf3eb49b3b4e07671be.ctex remapped: res://.godot/imported/chunk_2_-4.png-182999b3c2f0dbf3eb49b3b4e07671be.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_2_-4.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_2_-4.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_resonance_basin_128x96_4x1.png remapped: res://assets/world/great_living_forest/sprites/glf_resonance_basin_128x96_4x1.png
+Loading resource: res://.godot/imported/glf_resonance_basin_128x96_4x1.png-ddf037f1303e5778a550f95ffe20eb81.ctex remapped: res://.godot/imported/glf_resonance_basin_128x96_4x1.png-ddf037f1303e5778a550f95ffe20eb81.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_resonance_basin_128x96_4x1.png' remapped 'res://assets/world/great_living_forest/sprites/glf_resonance_basin_128x96_4x1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_meadow_standing_stone_64x88.png remapped: res://assets/world/great_living_forest/sprites/glf_meadow_standing_stone_64x88.png
+Loading resource: res://.godot/imported/glf_meadow_standing_stone_64x88.png-02148e8ed5598f5d33133cf647495d0e.ctex remapped: res://.godot/imported/glf_meadow_standing_stone_64x88.png-02148e8ed5598f5d33133cf647495d0e.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_meadow_standing_stone_64x88.png' remapped 'res://assets/world/great_living_forest/sprites/glf_meadow_standing_stone_64x88.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_-1_-3.png remapped: res://assets/world/great_living_forest/chunks/chunk_-1_-3.png
+Loading resource: res://.godot/imported/chunk_-1_-3.png-833c1f1208f45ab593fe57280bc9e909.ctex remapped: res://.godot/imported/chunk_-1_-3.png-833c1f1208f45ab593fe57280bc9e909.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_-1_-3.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_-1_-3.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_-1_-1.png remapped: res://assets/world/great_living_forest/chunks/chunk_-1_-1.png
+Loading resource: res://.godot/imported/chunk_-1_-1.png-672ed58731a9f1b92560125949a1f006.ctex remapped: res://.godot/imported/chunk_-1_-1.png-672ed58731a9f1b92560125949a1f006.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_-1_-1.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_-1_-1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/sprites/glf_bog_lantern_reed_36x64_4x1.png remapped: res://assets/world/great_living_forest/sprites/glf_bog_lantern_reed_36x64_4x1.png
+Loading resource: res://.godot/imported/glf_bog_lantern_reed_36x64_4x1.png-9dd8119ccd3b0e45bb0da474142c3735.ctex remapped: res://.godot/imported/glf_bog_lantern_reed_36x64_4x1.png-9dd8119ccd3b0e45bb0da474142c3735.ctex
+Completed load for: 'res://assets/world/great_living_forest/sprites/glf_bog_lantern_reed_36x64_4x1.png' remapped 'res://assets/world/great_living_forest/sprites/glf_bog_lantern_reed_36x64_4x1.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_0_0.png remapped: res://assets/world/great_living_forest/chunks/chunk_0_0.png
+Loading resource: res://.godot/imported/chunk_0_0.png-189d6a580a3238e58a82da46b2fb8c85.ctex remapped: res://.godot/imported/chunk_0_0.png-189d6a580a3238e58a82da46b2fb8c85.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_0_0.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_0_0.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_2_0.png remapped: res://assets/world/great_living_forest/chunks/chunk_2_0.png
+Loading resource: res://.godot/imported/chunk_2_0.png-d1465a6b3245c09f1a752b7636a03b07.ctex remapped: res://.godot/imported/chunk_2_0.png-d1465a6b3245c09f1a752b7636a03b07.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_2_0.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_2_0.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_-1_-4.png remapped: res://assets/world/great_living_forest/chunks/chunk_-1_-4.png
+Loading resource: res://.godot/imported/chunk_-1_-4.png-8fb6fe24d992dd9ccdffb5a4373c3209.ctex remapped: res://.godot/imported/chunk_-1_-4.png-8fb6fe24d992dd9ccdffb5a4373c3209.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_-1_-4.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_-1_-4.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_3_-4.png remapped: res://assets/world/great_living_forest/chunks/chunk_3_-4.png
+Loading resource: res://.godot/imported/chunk_3_-4.png-4f24142808b74f753d49846e407ec680.ctex remapped: res://.godot/imported/chunk_3_-4.png-4f24142808b74f753d49846e407ec680.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_3_-4.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_3_-4.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_3_0.png remapped: res://assets/world/great_living_forest/chunks/chunk_3_0.png
+Loading resource: res://.godot/imported/chunk_3_0.png-6fdf577879afe45c5c55d8932943d44a.ctex remapped: res://.godot/imported/chunk_3_0.png-6fdf577879afe45c5c55d8932943d44a.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_3_0.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_3_0.png' at thread -1
+Loading resource: res://assets/world/great_living_forest/chunks/chunk_2_-2.png remapped: res://assets/world/great_living_forest/chunks/chunk_2_-2.png
+Loading resource: res://.godot/imported/chunk_2_-2.png-dae2b349c5b1aa6b5689b99bc3c1e30b.ctex remapped: res://.godot/imported/chunk_2_-2.png-dae2b349c5b1aa6b5689b99bc3c1e30b.ctex
+Completed load for: 'res://assets/world/great_living_forest/chunks/chunk_2_-2.png' remapped 'res://assets/world/great_living_forest/chunks/chunk_2_-2.png' at thread -1
+[V161 BOUNDARY TEST] final x=1050.034 failures=0
+WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 5 resources still in use at exit.
+   at: clear (core/io/resource.cpp:817)
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Leaked instance: AudioStreamWAV:9223372069402576380 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372069637457406 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372086213346921 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372086465005162 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372086716663403 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372137601961557 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372146795875968 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372146879762049 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372147013979780 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372147097865861 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372230530962228 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372177196192608 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372177212969825 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372231067834256 - Reference count: 1
+Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).
+Resource still in use: res://audio/ambient/r05_katabatic_wind_loop.wav (AudioStreamWAV)
+Resource still in use: res://audio/ambient/r05_wind_flute_cliff_loop.wav (AudioStreamWAV)
+Resource still in use: res://audio/ambient/r05_resonance_scar_hum.wav (AudioStreamWAV)
+Resource still in use: res://audio/ambient/glf_meadow_breeze_loop.wav (AudioStreamWAV)
+Resource still in use: res://audio/ambient/glf_river_cascade_loop.wav (AudioStreamWAV)
+Orphan StringName: Tier5_Atmosphere (static: 0, total: 6)
+Orphan StringName: Tier3_World (static: 0, total: 3)
+Orphan StringName: Master (static: 0, total: 4)
+StringName: 3 unclaimed string names at exit.

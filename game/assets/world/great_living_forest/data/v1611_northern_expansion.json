@@ -1,0 +1,124 @@
+{
+  "version": "v16.1.1-work-in-progress",
+  "description": "Northern S02 rise and upper S04 banks; handcrafted placement, pending graphical review.",
+  "chunkCoordinates": [
+    [
+      -1,
+      -5
+    ],
+    [
+      0,
+      -5
+    ],
+    [
+      1,
+      -5
+    ],
+    [
+      2,
+      -5
+    ],
+    [
+      3,
+      -5
+    ],
+    [
+      -1,
+      -4
+    ],
+    [
+      0,
+      -4
+    ],
+    [
+      1,
+      -4
+    ],
+    [
+      2,
+      -4
+    ],
+    [
+      3,
+      -4
+    ]
+  ],
+  "removePreviousBoundaryIds": [
+    "north_rim_west",
+    "north_rim_east"
+  ],
+  "colliders": [
+    {
+      "id": "north_rise_edge",
+      "x": -512,
+      "y": -2560,
+      "w": 2560,
+      "h": 100,
+      "kind": "boundary_ridge"
+    },
+    {
+      "id": "north_west_edge",
+      "x": -512,
+      "y": -2460,
+      "w": 86,
+      "h": 1084,
+      "kind": "cliff"
+    },
+    {
+      "id": "north_east_edge",
+      "x": 1806,
+      "y": -2460,
+      "w": 242,
+      "h": 1044,
+      "kind": "boundary_ridge"
+    },
+    {
+      "id": "upper_channel_1",
+      "x": 145,
+      "y": -1800,
+      "w": 55,
+      "h": 210,
+      "kind": "deep_water"
+    },
+    {
+      "id": "upper_channel_2",
+      "x": 105,
+      "y": -1590,
+      "w": 55,
+      "h": 54,
+      "kind": "deep_water"
+    },
+    {
+      "id": "upper_channel_3",
+      "x": 128,
+      "y": -1995,
+      "w": 50,
+      "h": 100,
+      "kind": "deep_water"
+    },
+    {
+      "id": "upper_channel_4",
+      "x": 75,
+      "y": -2090,
+      "w": 55,
+      "h": 95,
+      "kind": "deep_water"
+    },
+    {
+      "id": "upper_cascade_pool",
+      "x": -20,
+      "y": -2230,
+      "w": 100,
+      "h": 140,
+      "kind": "waterfall"
+    },
+    {
+      "id": "upper_channel_5",
+      "x": 0,
+      "y": -2460,
+      "w": 54,
+      "h": 230,
+      "kind": "deep_water"
+    }
+  ]
+}

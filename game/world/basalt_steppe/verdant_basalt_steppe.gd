@@ -94,6 +94,14 @@ func _ready() -> void:
 	_register_r05_codex_entries()
 
 
+func _exit_tree() -> void:
+	# These loop callbacks and their playback belong to this scene, not the
+	# global director. Stop them explicitly before their nodes are freed.
+	for player: AudioStreamPlayer in [_wind_player, _flute_player, _scar_player, _sfx_player]:
+		if is_instance_valid(player):
+			player.stop()
+
+
 func open_rimlands_ne_corridor(living_forest: Node2D) -> void:
 	## Opens the canonical Waystone Ridge NE exit passage (y = 370..560, x ~ 1940..2070)
 	## cleanly at runtime so Mara walks straight from Waystone Spiral (1694, 466) into R05

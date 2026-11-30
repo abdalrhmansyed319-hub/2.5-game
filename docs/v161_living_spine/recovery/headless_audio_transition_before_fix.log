@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+[V161 AUDIO LIFECYCLE] baseline nodes=11 objects=1830 static_bytes=86854156
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/v161_audio_scene_lifecycle.gd:36)
+ERROR: [V161 AUDIO LIFECYCLE] CoastalAmbiencePlayer kept playing after world exit
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/v161_audio_scene_lifecycle.gd:12)
+       [1] _run (res://tests/v161_audio_scene_lifecycle.gd:62)
+ERROR: [V161 AUDIO LIFECYCLE] ForestAmbiencePlayer kept playing after world exit
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/v161_audio_scene_lifecycle.gd:12)
+       [1] _run (res://tests/v161_audio_scene_lifecycle.gd:62)
+[V161 AUDIO LIFECYCLE] cycle=1 players=9 playing=5 nodes=11 objects=1856 static_bytes=91432560 failures=2
+ERROR: [V161 AUDIO LIFECYCLE] CoastalAmbiencePlayer kept playing after world exit
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/v161_audio_scene_lifecycle.gd:12)
+       [1] _run (res://tests/v161_audio_scene_lifecycle.gd:62)
+ERROR: [V161 AUDIO LIFECYCLE] ForestAmbiencePlayer kept playing after world exit
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/v161_audio_scene_lifecycle.gd:12)
+       [1] _run (res://tests/v161_audio_scene_lifecycle.gd:62)
+[V161 AUDIO LIFECYCLE] cycle=2 players=9 playing=5 nodes=11 objects=1856 static_bytes=91433560 failures=4
+ERROR: [V161 AUDIO LIFECYCLE] CoastalAmbiencePlayer kept playing after world exit
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/v161_audio_scene_lifecycle.gd:12)
+       [1] _run (res://tests/v161_audio_scene_lifecycle.gd:62)
+ERROR: [V161 AUDIO LIFECYCLE] ForestAmbiencePlayer kept playing after world exit
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/v161_audio_scene_lifecycle.gd:12)
+       [1] _run (res://tests/v161_audio_scene_lifecycle.gd:62)
+[V161 AUDIO LIFECYCLE] cycle=3 players=9 playing=5 nodes=11 objects=1856 static_bytes=91441752 failures=6
+ERROR: [V161 AUDIO LIFECYCLE] CoastalAmbiencePlayer kept playing after world exit
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/v161_audio_scene_lifecycle.gd:12)
+       [1] _run (res://tests/v161_audio_scene_lifecycle.gd:62)
+ERROR: [V161 AUDIO LIFECYCLE] ForestAmbiencePlayer kept playing after world exit
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/v161_audio_scene_lifecycle.gd:12)
+       [1] _run (res://tests/v161_audio_scene_lifecycle.gd:62)
+[V161 AUDIO LIFECYCLE] cycle=4 players=9 playing=5 nodes=11 objects=1856 static_bytes=91443672 failures=8
+[V161 AUDIO LIFECYCLE] autoload=CoastalAmbiencePlayer stream_id=-9223372009122036254 playback_id=-9223371908274187423
+[V161 AUDIO LIFECYCLE] autoload=ForestAmbiencePlayer stream_id=-9223372008920709660 playback_id=-9223371908257410206
+[V161 AUDIO LIFECYCLE] failures=8
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

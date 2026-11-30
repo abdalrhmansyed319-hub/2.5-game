@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+[V161 AUDIO LIFECYCLE] baseline nodes=11 objects=1831 static_bytes=87043048
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/v161_audio_scene_lifecycle.gd:36)
+[V161 AUDIO LIFECYCLE] cycle=1 players=9 playing=5 nodes=11 objects=1855 static_bytes=91597932 failures=0
+[V161 AUDIO LIFECYCLE] cycle=2 players=9 playing=5 nodes=11 objects=1855 static_bytes=91607124 failures=0
+[V161 AUDIO LIFECYCLE] cycle=3 players=9 playing=5 nodes=11 objects=1855 static_bytes=91607124 failures=0
+[V161 AUDIO LIFECYCLE] cycle=4 players=9 playing=5 nodes=11 objects=1855 static_bytes=91609044 failures=0
+[V161 AUDIO LIFECYCLE] failures=0

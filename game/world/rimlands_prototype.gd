@@ -12,12 +12,26 @@ extends Node2D
 ##     poetic region whispers, Field Journal ([Tab]/[J]), CaveReverb interior/arch routing,
 ##     spatial piezo-harmonic landmark drones, stealth-aware fauna & metallic-blight traces.
 
+const GLF_CHUNK_VALIDATION: GDScript = preload("res://world/great_living_forest/chunk_validation.gd")
 const BOOT_SCENE_PATH: String = "res://scenes/boot/main.tscn"
 const HUD_REFRESH_INTERVAL: float = 0.14
 const REGION_WHISPER_COOLDOWN: float = 2.4
 const R05_CORRIDOR_MIN_Y: float = 365.0
 const R05_CORRIDOR_MAX_Y: float = 565.0
 const R05_MAX_SUIT_INTEGRITY: int = 3
+# The last known authored legacy collision set, used only if its manifest is
+# missing or invalid. This keeps the old rim and hazards rather than opening
+# the world with no forest boundaries. Future edits must update both sources.
+const GLF_FALLBACK_BOUNDARIES: Array[Dictionary] = [
+	{"id":"river_deep_upper_pool", "x":-18, "y":-1245, "w":236, "h":175, "kind":"waterfall"},
+	{"id":"river_deep_gorge_n", "x":-67, "y":-1028, "w":96, "h":282, "kind":"deep_water"},
+	{"id":"river_deep_gorge_s", "x":-230, "y":-616, "w":96, "h":204, "kind":"deep_water"},
+	{"id":"north_rim_west", "x":-512, "y":-1536, "w":1024, "h":160, "kind":"cliff"},
+	{"id":"north_rim_east", "x":512, "y":-1536, "w":1536, "h":120, "kind":"boundary_ridge"},
+	{"id":"west_canyon_rim", "x":-512, "y":-1376, "w":86, "h":1376, "kind":"cliff"},
+	{"id":"east_r05_buffer_ridge", "x":1806, "y":-1416, "w":242, "h":1416, "kind":"boundary_ridge"},
+	{"id":"sw_marsh_threshold", "x":-512, "y":-44, "w":840, "h":120, "kind":"boundary_ridge"},
+]
 
 var _mood_index: int = 0
 var _hud_timer: float = 0.0
@@ -31,8 +45,10 @@ var _suit_invuln_timer: float = 0.0
 var _suit_regen_timer: float = 0.0
 var _r05_warp_cycle: int = 0
 var _glf_warp_cycle: int = 0
+var _v1611_expansion_available: bool = false
 var _v161_profile_enabled: bool = false
 var _v161_profile_frames: Array[float] = []
+var _glf_ambient_players: Array[AudioStreamPlayer2D] = []
 
 @onready var _world_streamer: WorldChunkStreamer = $WorldChunkStreamer
 @onready var _living_forest: VerdantLivingForest = $VerdantLivingForest
@@ -50,6 +66,7 @@ func _ready() -> void:
 
 	var ysort_target: Node2D = _living_forest.get_ysort_world()
 	_world_streamer.configure_great_forest(ysort_target, self)
+	_player.stream_motion_guard = _world_streamer.limit_player_motion
 	_open_northern_gateway()
 	_build_great_forest_boundaries()
 	_mount_great_forest_ambience()
@@ -97,16 +114,35 @@ func _ready() -> void:
 		call_deferred("_run_automated_production_capture")
 
 
+func _exit_tree() -> void:
+	# The AudioDirector is an autoload; scene-owned ambient loops would
+	# otherwise keep playing after returning from the world to the boot screen.
+	if is_instance_valid(AudioDirector):
+		AudioDirector.stop_world_ambience()
+		AudioDirector.stop_world_effects()
+	for emitter: AudioStreamPlayer2D in _glf_ambient_players:
+		if is_instance_valid(emitter):
+			emitter.stop()
+	_glf_ambient_players.clear()
+
+
 func _process(delta: float) -> void:
 	if not _v161_profile_enabled:
 		return
 	_v161_profile_frames.append(delta * 1000.0)
+	if delta >= 0.05:
+		print("[V161 PROFILE] slow_frame frame=%d delta_ms=%.3f center=%s" % [Engine.get_process_frames(), delta * 1000.0, str(_world_streamer.get_center_chunk())])
 	if _v161_profile_frames.size() >= 600:
 		_v161_profile_frames.sort()
 		var count: int = _v161_profile_frames.size()
 		print("[V161 PROFILE] frame ms median=%.3f p95=%.3f p99=%.3f max=%.3f (%d frames)" % [
 			_v161_profile_frames[count / 2], _v161_profile_frames[int(float(count) * 0.95)],
 			_v161_profile_frames[int(float(count) * 0.99)], _v161_profile_frames[count - 1], count
+		])
+		print("[V161 PROFILE] chunks=%d streamed_nodes=%d all_nodes=%.0f static_bytes=%.0f video_bytes=%.0f" % [
+			_world_streamer.get_active_chunk_count(), _world_streamer.get_streamed_node_count(),
+			Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Performance.get_monitor(Performance.MEMORY_STATIC),
+			Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)
 		])
 		_v161_profile_frames.clear()
 
@@ -197,7 +233,8 @@ func _physics_process(delta: float) -> void:
 			_suit_integrity = mini(R05_MAX_SUIT_INTEGRITY, _suit_integrity + 1)
 			_suit_regen_timer = 7.5
 
-	_player.position = _clamp_player_to_unified_world(_player.position)
+	var clamp_motion: Vector2 = _clamp_player_to_unified_world(_player.position) - _player.position
+	_player.position += _world_streamer.limit_player_motion(_player.global_position, clamp_motion)
 	_world_streamer.update_around_world_pos(_player.global_position)
 
 	var ppos: Vector2 = _player.global_position
@@ -418,11 +455,28 @@ func _apply_lighting_mood() -> void:
 		)
 
 
+func _try_warp_player(destination: Vector2) -> bool:
+	# Prepare before repositioning. On failure keep the existing player position
+	# and resynchronize around it rather than teleporting into absent terrain.
+	var previous: Vector2 = _player.global_position
+	_world_streamer.update_around_world_pos(destination)
+	var center: Vector2i = _world_streamer.world_to_chunk(destination)
+	for dy: int in range(-1, 2):
+		for dx: int in range(-1, 2):
+			if not _world_streamer.has_active_chunk(center + Vector2i(dx, dy)):
+				push_warning("[V161 STREAM] Warp blocked; destination core incomplete: %s" % str(destination))
+				_world_streamer.update_around_world_pos(previous)
+				return false
+	_player.global_position = destination
+	return true
+
+
 func _warp_to_zone(zone_idx: int) -> void:
 	var warp: Dictionary = _broken_shore.get_warp_point(zone_idx)
 	if warp.is_empty():
 		return
-	_player.position = _dict_vec2(warp, "pos", VerdantBrokenShore.DEFAULT_SPAWN_POS)
+	if not _try_warp_player(_dict_vec2(warp, "pos", VerdantBrokenShore.DEFAULT_SPAWN_POS)):
+		return
 	_player.set_facing_row(_dict_int(warp, "dir", 2))
 	_player.reset_physics_interpolation()
 	var cam: Camera2D = _player.get_camera()
@@ -441,7 +495,8 @@ func _warp_to_forest_zone(forest_idx: int) -> void:
 	var warp: Dictionary = _living_forest.get_warp_point(forest_idx)
 	if warp.is_empty():
 		return
-	_player.position = _dict_vec2(warp, "pos", VerdantLivingForest.DEFAULT_SPAWN_POS)
+	if not _try_warp_player(_dict_vec2(warp, "pos", VerdantLivingForest.DEFAULT_SPAWN_POS)):
+		return
 	_player.set_facing_row(_dict_int(warp, "dir", 2))
 	_player.reset_physics_interpolation()
 	var cam: Camera2D = _player.get_camera()
@@ -479,7 +534,8 @@ func _clamp_player_to_unified_world(pos: Vector2) -> Vector2:
 	#   - Continuous Waystone Ridge NE Corridor: y in [365, 565] crosses smoothly across x = 1974!
 	#   - R05 Basalt Steppe (x >= 1974): x in [1974, 3828], y in [-244, 718]
 	if pos.y < 290.0 and pos.x < 1880.0:
-		return Vector2(clampf(pos.x, -426.0, 1806.0), clampf(pos.y, -1370.0, 290.0))
+		var north_limit: float = -2450.0 if _v1611_expansion_available else -1370.0
+		return Vector2(clampf(pos.x, -426.0, 1806.0), clampf(pos.y, north_limit, 290.0))
 	if pos.x >= 1974.0:
 		var clamped_r05_x: float = clampf(pos.x, VerdantBasaltSteppe.PLAYABLE_MIN_WORLD.x, VerdantBasaltSteppe.PLAYABLE_MAX_WORLD.x)
 		var clamped_r05_y: float = clampf(pos.y, VerdantBasaltSteppe.PLAYABLE_MIN_WORLD.y, VerdantBasaltSteppe.PLAYABLE_MAX_WORLD.y)
@@ -496,7 +552,7 @@ func _update_unified_camera_limits(ppos: Vector2) -> void:
 	if ppos.y < 290.0 and ppos.x < 1880.0:
 		cam.limit_left = -512
 		cam.limit_right = 2048
-		cam.limit_top = -1536
+		cam.limit_top = -2560 if _v1611_expansion_available else -1536
 		cam.limit_bottom = 2860
 		return
 	var in_r05_wing: bool = ppos.x >= 1860.0 and ppos.y <= 840.0
@@ -562,11 +618,13 @@ func _on_player_hit_by_predator(_predator_id: String, _hit_origin: Vector2, knoc
 	_suit_invuln_timer = 1.25
 	_suit_regen_timer = 8.0
 	_suit_integrity = maxi(0, _suit_integrity - 1)
-	_player.position = _clamp_player_to_unified_world(_player.position + knockback_dir.normalized() * 24.0)
+	var knockback_target: Vector2 = _clamp_player_to_unified_world(_player.position + knockback_dir.normalized() * 24.0)
+	_player.position += _world_streamer.limit_player_motion(_player.global_position, knockback_target - _player.position)
 
 	if _suit_integrity <= 0:
 		_suit_integrity = R05_MAX_SUIT_INTEGRITY
-		_player.position = VerdantBasaltSteppe.ENTRY_CAIRN_WORLD
+		if not _try_warp_player(VerdantBasaltSteppe.ENTRY_CAIRN_WORLD):
+			push_warning("[V161 STREAM] Emergency retreat unavailable; retaining current position")
 		_player.set_facing_row(PlayerController.DIR_RIGHT)
 		_player.reset_physics_interpolation()
 		var cam: Camera2D = _player.get_camera()
@@ -608,7 +666,8 @@ func _warp_to_r05_zone(r05_idx: int) -> void:
 		Vector2(3355.0, -178.0), # 4: Piezo-Stair Overlook (R06 Horizon)
 	]
 	var idx: int = clampi(r05_idx, 0, targets.size() - 1)
-	_player.position = targets[idx]
+	if not _try_warp_player(targets[idx]):
+		return
 	_player.set_facing_row(PlayerController.DIR_UP if idx == 4 else PlayerController.DIR_RIGHT)
 	_player.reset_physics_interpolation()
 	_update_unified_camera_limits(_player.global_position)
@@ -1032,20 +1091,27 @@ func _open_northern_gateway() -> void:
 
 func _build_great_forest_boundaries() -> void:
 	var manifest_path: String = "res://assets/world/great_living_forest/data/v161_living_spine_manifest.json"
-	if not FileAccess.file_exists(manifest_path):
-		push_error("Great Forest manifest missing")
-		return
-	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
-	if not (raw is Dictionary):
-		push_error("Great Forest manifest invalid")
-		return
-	var data: Dictionary = raw
+	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path)) if FileAccess.file_exists(manifest_path) else null
+	var base_valid: bool = raw is Dictionary and _valid_base_boundaries(raw.get("colliders"))
+	var base_rects: Array = raw["colliders"] if base_valid else GLF_FALLBACK_BOUNDARIES
+	if not base_valid:
+		push_error("[V161 STREAM] Missing or invalid base boundaries; using authored fallback and retaining old rim")
+	var expansion: Dictionary = _load_northern_expansion() if base_valid else {}
+	if not base_valid:
+		_v1611_expansion_available = false
+	var removed: Array = expansion.get("removePreviousBoundaryIds", [])
 	var boundary := StaticBody2D.new()
 	boundary.name = "GreatForestBoundaries"
 	boundary.collision_layer = 1
 	boundary.collision_mask = 0
 	add_child(boundary)
-	for raw_rect: Variant in data.get("colliders", []):
+	var rects: Array = []
+	for item: Variant in base_rects:
+		if item is Dictionary and not removed.has(str(item.get("id", ""))):
+			rects.append(item)
+	if _v1611_expansion_available:
+		rects.append_array(expansion.get("colliders", []))
+	for raw_rect: Variant in rects:
 		if not (raw_rect is Dictionary):
 			continue
 		var rect: Dictionary = raw_rect
@@ -1057,9 +1123,160 @@ func _build_great_forest_boundaries() -> void:
 		boundary.add_child(shape)
 
 
+func _valid_base_boundaries(raw: Variant) -> bool:
+	if not (raw is Array) or raw.size() != GLF_FALLBACK_BOUNDARIES.size():
+		return false
+	var expected: Dictionary = {}
+	for record: Dictionary in GLF_FALLBACK_BOUNDARIES:
+		expected[record["id"]] = record
+	for value: Variant in raw:
+		if not (value is Dictionary):
+			return false
+		var id: Variant = value.get("id")
+		if not (id is String) or not expected.has(id):
+			return false
+		var reference: Dictionary = expected[id]
+		for key: String in ["x", "y", "w", "h"]:
+			if not GLF_CHUNK_VALIDATION.finite_number(value.get(key)) or float(value[key]) != float(reference[key]):
+				return false
+		if value.get("kind") != reference["kind"]:
+			return false
+		expected.erase(id)
+	return expected.is_empty()
+
+
+# The old northern rim must not be removed for a malformed or partial manifest.
+# This validates the known authored footprint and collider identities, not
+# visual quality or the correctness of the collider shapes in the renderer.
+func _valid_northern_expansion_manifest(data: Dictionary) -> bool:
+	if data.get("version") != "v16.1.1-work-in-progress":
+		return false
+	var coordinates: Variant = data.get("chunkCoordinates")
+	var removed: Variant = data.get("removePreviousBoundaryIds")
+	var colliders: Variant = data.get("colliders")
+	if not (coordinates is Array) or not (removed is Array) or not (colliders is Array):
+		return false
+	if coordinates.size() != 10 or removed.size() != 2 or colliders.size() != 9:
+		return false
+	var seen: Dictionary = {}
+	for pair: Variant in coordinates:
+		if not (pair is Array) or pair.size() != 2 or not _is_whole_number(pair[0]) or not _is_whole_number(pair[1]):
+			return false
+		if float(pair[0]) < -1 or float(pair[0]) > 3 or float(pair[1]) < -5 or float(pair[1]) > -4:
+			return false
+		var coord := Vector2i(int(pair[0]), int(pair[1]))
+		if seen.has(coord):
+			return false
+		seen[coord] = true
+	var expected_removed: Array[String] = ["north_rim_west", "north_rim_east"]
+	for id: Variant in removed:
+		if not (id is String) or not expected_removed.has(id):
+			return false
+		expected_removed.erase(id)
+	if not expected_removed.is_empty():
+		return false
+	# Recorded source geometry is an explicit fail-closed contract. Deliberate
+	# geometry edits require updating this contract and re-running the audit.
+	var expected_colliders: Dictionary = {
+		"north_rise_edge": [Rect2(-512,-2560,2560,100), "boundary_ridge"],
+		"north_west_edge": [Rect2(-512,-2460,86,1084), "cliff"],
+		"north_east_edge": [Rect2(1806,-2460,242,1044), "boundary_ridge"],
+		"upper_channel_1": [Rect2(145,-1800,55,210), "deep_water"],
+		"upper_channel_2": [Rect2(105,-1590,55,54), "deep_water"],
+		"upper_channel_3": [Rect2(128,-1995,50,100), "deep_water"],
+		"upper_channel_4": [Rect2(75,-2090,55,95), "deep_water"],
+		"upper_cascade_pool": [Rect2(-20,-2230,100,140), "waterfall"],
+		"upper_channel_5": [Rect2(0,-2460,54,230), "deep_water"],
+	}
+	for item: Variant in colliders:
+		if not (item is Dictionary):
+			return false
+		var id: Variant = item.get("id")
+		if not (id is String) or not expected_colliders.has(id):
+			return false
+		var expected: Array = expected_colliders[id]
+		for key: String in ["x", "y", "w", "h"]:
+			var value: Variant = item.get(key)
+			if not (value is int or value is float) or not is_finite(float(value)):
+				return false
+		var actual := Rect2(float(item["x"]), float(item["y"]), float(item["w"]), float(item["h"]))
+		if actual != expected[0] or item.get("kind") != expected[1]:
+			return false
+		expected_colliders.erase(id)
+	return expected_colliders.is_empty()
+
+
+func _is_whole_number(value: Variant) -> bool:
+	if not (value is int or value is float):
+		return false
+	var number: float = float(value)
+	return is_finite(number) and number == floor(number)
+
+
+func _load_northern_expansion() -> Dictionary:
+	_v1611_expansion_available = false
+	var path: String = "res://assets/world/great_living_forest/data/v1611_northern_expansion.json"
+	if not FileAccess.file_exists(path):
+		push_error("[V161 STREAM] Northern expansion manifest missing; old boundary retained")
+		return {}
+	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not (raw is Dictionary) or not _valid_northern_expansion_manifest(raw):
+		push_error("[V161 STREAM] Invalid northern expansion manifest; old boundary retained")
+		return {}
+	var data: Dictionary = raw
+	var prop_ids: Dictionary = {}
+	var prop_textures: Dictionary = {}
+	var tuft_atlas: Texture2D = ResourceLoader.load("res://assets/world/great_living_forest/sprites/glf_tufts_meadow_gorge_24x24_6x8.png") as Texture2D
+	if tuft_atlas == null or tuft_atlas.get_width() != 144 or tuft_atlas.get_height() != 192:
+		push_error("[V161 STREAM] Invalid northern tuft atlas; old boundary retained")
+		return {}
+	for pair: Variant in data["chunkCoordinates"]:
+		var key := "%d_%d" % [int(pair[0]), int(pair[1])]
+		var prefix: String = "%s/chunk_%s" % ["res://assets/world/great_living_forest/chunks", key]
+		if not FileAccess.file_exists(prefix + ".json") or not ResourceLoader.exists(prefix + ".png"):
+			push_error("[V161 STREAM] Missing northern chunk " + key + "; old boundary retained")
+			return {}
+		# exists() alone can succeed for an import remap whose target is gone.
+		# Load one floor at a time; exported builds need not contain source PNGs.
+		var floor_texture: Texture2D = ResourceLoader.load(prefix + ".png") as Texture2D
+		if floor_texture == null or floor_texture.get_width() != 512 or floor_texture.get_height() != 512:
+			push_error("[V161 STREAM] Invalid northern floor " + key + "; old boundary retained")
+			return {}
+		var chunk: Variant = JSON.parse_string(FileAccess.get_file_as_string(prefix + ".json"))
+		if not GLF_CHUNK_VALIDATION.validate(chunk, Vector2i(int(pair[0]), int(pair[1]))):
+			push_error("[V161 STREAM] Invalid northern chunk metadata " + key + "; old boundary retained")
+			return {}
+		var expected_subregion: String = "S04_REED_CHIME_GORGE" if int(pair[0]) <= 0 else "S02_CHIME_MEADOWS"
+		if chunk.get("version") != "v16.1.1" or chunk.get("subregion") != expected_subregion or chunk.get("featheredGateway") != false:
+			push_error("[V161 STREAM] Invalid northern chunk identity " + key + "; old boundary retained")
+			return {}
+		for prop: Dictionary in chunk["props"]:
+			var id: String = prop["id"]
+			if prop_ids.has(id):
+				push_error("[V161 STREAM] Duplicate northern prop " + id + "; old boundary retained")
+				return {}
+			prop_ids[id] = true
+			var directory: String = "res://assets/world/living_forest/sprites/" if prop["source"] == "v80" else "res://assets/world/great_living_forest/sprites/"
+			var sprite_path: String = directory + str(prop["sprite"])
+			if not prop_textures.has(sprite_path):
+				prop_textures[sprite_path] = ResourceLoader.load(sprite_path) as Texture2D
+			var sprite_value: Variant = prop_textures[sprite_path]
+			var sprite: Texture2D = sprite_value if sprite_value is Texture2D else null
+			var frames: int = int(prop.get("animFrames", 1))
+			if sprite == null or sprite.get_width() <= 0 or sprite.get_height() <= 0 or sprite.get_width() % frames != 0:
+				push_error("[V161 STREAM] Invalid northern prop texture " + sprite_path + "; old boundary retained")
+				return {}
+			if prop["sprite"] == "full_tree_broad_base.png" and not (ResourceLoader.load("res://assets/world/living_forest/sprites/crown_wide_b_flip.png") is Texture2D):
+				push_error("[V161 STREAM] Missing broad-base crown; old boundary retained")
+				return {}
+	_v1611_expansion_available = true
+	return data
+
+
 func _warp_great_forest(index: int) -> void:
 	var positions: Array[Vector2] = [Vector2(1106, 350), Vector2(1024, -92), Vector2(1180, -542), Vector2(-103, -680), Vector2(250, -1082)]
-	_player.position = positions[posmod(index, positions.size())]
+	if not _try_warp_player(positions[posmod(index, positions.size())]):
+		return
 	_player.reset_physics_interpolation()
 	_world_streamer.update_around_world_pos(_player.global_position)
 	_update_unified_camera_limits(_player.global_position)
@@ -1086,6 +1303,7 @@ func _mount_great_forest_ambience() -> void:
 		emitter.volume_db = -17.0
 		emitter.finished.connect(emitter.play)
 		add_child(emitter)
+		_glf_ambient_players.append(emitter)
 		emitter.play()
 
 

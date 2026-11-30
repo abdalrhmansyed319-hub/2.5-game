@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _capture (res://tests/v161_legacy_stage_equivalence.gd:57)
+         [1] _run (res://tests/v161_legacy_stage_equivalence.gd:134)
+[V161 STAGE EQUIV] baseline={ "(-2, -5)": { "hash": "05f1694937f2275f216b8490a2de2c7bcc6cfa1bfd85a3349c81f1f71831f08f", "nodes": 284 }, "(-2, -4)": { "hash": "5ef4a9d8b923f741c1dfd0955dc262f937bc075f6c1ccce1b4477aaedb8e08d0", "nodes": 329 }, "(-2, -3)": { "hash": "146c39a597e32488c4ba93ed5196518d15a4e5cce8edc98f3536aa4c673abb0a", "nodes": 203 }, "physics_grid": { "hash": "7643550d6ab09164205102ab5fd3867281adf577d92ae95c9122a7c09e1c57c3", "occupied": 3 }, "tree_collisions": { "hash": "0d324fa2991652716bbc91d31c4756a62c961f1283ea65dc8eb871b07d03a304", "count": 59 } } staged={ "(-2, -5)": { "hash": "05f1694937f2275f216b8490a2de2c7bcc6cfa1bfd85a3349c81f1f71831f08f", "nodes": 284 }, "(-2, -4)": { "hash": "5ef4a9d8b923f741c1dfd0955dc262f937bc075f6c1ccce1b4477aaedb8e08d0", "nodes": 329 }, "(-2, -3)": { "hash": "146c39a597e32488c4ba93ed5196518d15a4e5cce8edc98f3536aa4c673abb0a", "nodes": 203 }, "physics_grid": { "hash": "7643550d6ab09164205102ab5fd3867281adf577d92ae95c9122a7c09e1c57c3", "occupied": 3 }, "tree_collisions": { "hash": "0d324fa2991652716bbc91d31c4756a62c961f1283ea65dc8eb871b07d03a304", "count": 59 } } failures=0

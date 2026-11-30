@@ -324,8 +324,12 @@ export function runV161Build(passTag = 'pass1'): void {
   for (const ch of V161_ACTIVE_CHUNKS) chunkPropMap[chunkKey(ch)] = [];
 
   for (const prop of props) {
-    const cx = Math.floor(prop.x / V161_CHUNK_PX);
-    const cy = Math.floor(prop.y / V161_CHUNK_PX);
+    // A separately placed crown must share its trunk's lifetime even when the
+    // canopy anchor lies across a chunk boundary.
+    const base = prop.id.endsWith('_crown') ? props.find(candidate => candidate.id === prop.id.slice(0, -6)) : undefined;
+    const owner = base ?? prop;
+    const cx = Math.floor(owner.x / V161_CHUNK_PX);
+    const cy = Math.floor(owner.y / V161_CHUNK_PX);
     const key = `${cx}_${cy}`;
     if (chunkPropMap[key]) {
       chunkPropMap[key].push(prop);

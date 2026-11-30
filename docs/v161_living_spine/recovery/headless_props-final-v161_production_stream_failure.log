@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/v161_production_stream_failure.gd:25)
+ERROR: [V161 STREAM] Invalid chunk coordinates or contents: res://assets/world/great_living_forest/chunks/chunk_-1_-3.json
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _validate_glf_chunk (res://world/world_chunk_streamer.gd:775)
+       [1] _load_chunk (res://world/world_chunk_streamer.gd:447)
+       [2] _sync_active_chunks (res://world/world_chunk_streamer.gd:304)
+       [3] update_around_world_pos (res://world/world_chunk_streamer.gd:132)
+       [4] _run (res://tests/v161_production_stream_failure.gd:43)
+ERROR: [V161 STREAM] Chunk (-1, -3) not loaded; resources missing or invalid.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _load_chunk (res://world/world_chunk_streamer.gd:448)
+       [1] _sync_active_chunks (res://world/world_chunk_streamer.gd:304)
+       [2] update_around_world_pos (res://world/world_chunk_streamer.gd:132)
+       [3] _run (res://tests/v161_production_stream_failure.gd:43)
+ERROR: [V161 STREAM] Core incomplete at (-1, -3); retaining previous chunks and retrying.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _sync_active_chunks (res://world/world_chunk_streamer.gd:309)
+       [1] update_around_world_pos (res://world/world_chunk_streamer.gd:132)
+       [2] _run (res://tests/v161_production_stream_failure.gd:43)
+[V161 STREAM TEST] failures: 0

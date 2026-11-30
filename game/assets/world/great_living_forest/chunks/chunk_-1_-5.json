@@ -1,0 +1,391 @@
+{
+  "version": "v16.1.1",
+  "cx": -1,
+  "cy": -5,
+  "worldOrigin": [
+    -512,
+    -2560
+  ],
+  "chunkPx": 512,
+  "subregion": "S04_REED_CHIME_GORGE",
+  "featheredGateway": false,
+  "floorTexture": "res://assets/world/great_living_forest/chunks/chunk_-1_-5.png",
+  "props": [
+    {
+      "id": "gorge_west_c",
+      "sprite": "glf_fluted_reedwood_leaning_216x264.png",
+      "source": "v161",
+      "x": -390,
+      "y": -2370,
+      "layer": "ysort",
+      "scale": 1,
+      "flipH": true,
+      "collider": {
+        "ox": 0,
+        "oy": -20,
+        "rx": 38,
+        "ry": 19
+      },
+      "shadow": {
+        "ox": 7,
+        "oy": -4,
+        "rx": 78,
+        "ry": 34,
+        "strength": 0.36
+      }
+    },
+    {
+      "id": "gorge_west_f",
+      "sprite": "glf_fluted_reedwood_sentinel_184x280.png",
+      "source": "v161",
+      "x": -370,
+      "y": -2200,
+      "layer": "ysort",
+      "scale": 0.86,
+      "flipH": false,
+      "collider": {
+        "ox": 0,
+        "oy": -20,
+        "rx": 32.68,
+        "ry": 16.34
+      },
+      "shadow": {
+        "ox": 7,
+        "oy": -4,
+        "rx": 67.08,
+        "ry": 29.24,
+        "strength": 0.36
+      }
+    },
+    {
+      "id": "north_boulder_2",
+      "sprite": "mossy_boulder_cluster_flip.png",
+      "source": "v80",
+      "x": -340,
+      "y": -2280,
+      "layer": "ysort",
+      "collider": {
+        "ox": 0,
+        "oy": -8,
+        "rx": 18,
+        "ry": 10
+      }
+    },
+    {
+      "id": "north_boulder_3",
+      "sprite": "mossy_boulder_small.png",
+      "source": "v80",
+      "x": -155,
+      "y": -2440,
+      "layer": "ysort",
+      "collider": {
+        "ox": 0,
+        "oy": -8,
+        "rx": 18,
+        "ry": 10
+      }
+    },
+    {
+      "id": "north_understory_14",
+      "sprite": "glf_spray_fern_cluster_52x44.png",
+      "source": "v161",
+      "x": -340,
+      "y": -2130,
+      "layer": "ysort",
+      "scale": 1,
+      "flipH": false
+    },
+    {
+      "id": "north_understory_15",
+      "sprite": "glf_mist_berry_sedge_44x40.png",
+      "source": "v161",
+      "x": -170,
+      "y": -2190,
+      "layer": "ysort",
+      "scale": 1,
+      "flipH": true
+    }
+  ],
+  "tufts": [
+    {
+      "x": -293,
+      "y": -2195,
+      "species": 6
+    },
+    {
+      "x": -262,
+      "y": -2253,
+      "species": 3
+    },
+    {
+      "x": -159,
+      "y": -2405,
+      "species": 0
+    },
+    {
+      "x": -54,
+      "y": -2401,
+      "species": 0
+    },
+    {
+      "x": -357,
+      "y": -2184,
+      "species": 3
+    },
+    {
+      "x": -167,
+      "y": -2312,
+      "species": 6
+    },
+    {
+      "x": -120,
+      "y": -2071,
+      "species": 3
+    },
+    {
+      "x": -225,
+      "y": -2140,
+      "species": 0
+    },
+    {
+      "x": -83,
+      "y": -2433,
+      "species": 3
+    },
+    {
+      "x": -355,
+      "y": -2353,
+      "species": 6
+    },
+    {
+      "x": -279,
+      "y": -2138,
+      "species": 3
+    },
+    {
+      "x": -350,
+      "y": -2382,
+      "species": 3
+    },
+    {
+      "x": -124,
+      "y": -2272,
+      "species": 3
+    },
+    {
+      "x": -97,
+      "y": -2252,
+      "species": 6
+    },
+    {
+      "x": -175,
+      "y": -2213,
+      "species": 6
+    },
+    {
+      "x": -403,
+      "y": -2276,
+      "species": 3
+    },
+    {
+      "x": -149,
+      "y": -2208,
+      "species": 7
+    },
+    {
+      "x": -328,
+      "y": -2354,
+      "species": 3
+    },
+    {
+      "x": -310,
+      "y": -2403,
+      "species": 7
+    },
+    {
+      "x": -109,
+      "y": -2373,
+      "species": 3
+    },
+    {
+      "x": -400,
+      "y": -2170,
+      "species": 6
+    },
+    {
+      "x": -328,
+      "y": -2308,
+      "species": 3
+    },
+    {
+      "x": -216,
+      "y": -2365,
+      "species": 7
+    },
+    {
+      "x": -113,
+      "y": -2462,
+      "species": 7
+    },
+    {
+      "x": -56,
+      "y": -2484,
+      "species": 3
+    },
+    {
+      "x": -350,
+      "y": -2300,
+      "species": 6
+    },
+    {
+      "x": -351,
+      "y": -2370,
+      "species": 3
+    },
+    {
+      "x": -154,
+      "y": -2211,
+      "species": 3
+    },
+    {
+      "x": -284,
+      "y": -2303,
+      "species": 3
+    },
+    {
+      "x": -131,
+      "y": -2370,
+      "species": 3
+    },
+    {
+      "x": -154,
+      "y": -2109,
+      "species": 3
+    },
+    {
+      "x": -412,
+      "y": -2311,
+      "species": 3
+    },
+    {
+      "x": -252,
+      "y": -2374,
+      "species": 3
+    },
+    {
+      "x": -153,
+      "y": -2373,
+      "species": 7
+    },
+    {
+      "x": -254,
+      "y": -2253,
+      "species": 6
+    },
+    {
+      "x": -204,
+      "y": -2071,
+      "species": 3
+    },
+    {
+      "x": -113,
+      "y": -2437,
+      "species": 7
+    },
+    {
+      "x": -116,
+      "y": -2111,
+      "species": 3
+    },
+    {
+      "x": -137,
+      "y": -2261,
+      "species": 6
+    },
+    {
+      "x": -153,
+      "y": -2358,
+      "species": 6
+    },
+    {
+      "x": -363,
+      "y": -2416,
+      "species": 7
+    },
+    {
+      "x": -397,
+      "y": -2372,
+      "species": 3
+    },
+    {
+      "x": -319,
+      "y": -2181,
+      "species": 3
+    },
+    {
+      "x": -139,
+      "y": -2440,
+      "species": 6
+    },
+    {
+      "x": -166,
+      "y": -2069,
+      "species": 3
+    },
+    {
+      "x": -307,
+      "y": -2128,
+      "species": 0
+    },
+    {
+      "x": -201,
+      "y": -2106,
+      "species": 3
+    },
+    {
+      "x": -171,
+      "y": -2279,
+      "species": 6
+    },
+    {
+      "x": -34,
+      "y": -2145,
+      "species": 6
+    },
+    {
+      "x": -327,
+      "y": -2107,
+      "species": 3
+    },
+    {
+      "x": -358,
+      "y": -2439,
+      "species": 7
+    },
+    {
+      "x": -118,
+      "y": -2358,
+      "species": 6
+    },
+    {
+      "x": -390,
+      "y": -2440,
+      "species": 7
+    },
+    {
+      "x": -382,
+      "y": -2245,
+      "species": 0
+    },
+    {
+      "x": -333,
+      "y": -2251,
+      "species": 3
+    },
+    {
+      "x": -84,
+      "y": -2252,
+      "species": 3
+    }
+  ]
+}

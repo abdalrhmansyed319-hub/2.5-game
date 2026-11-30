@@ -1,0 +1,34 @@
+PASS valid baseline
+PASS valid imported texture without source
+PASS wrong_manifest_version
+PASS duplicate_coordinate
+PASS missing_coordinate
+PASS fractional_coordinate
+PASS duplicate_removed_rim
+PASS missing_collider
+PASS duplicate_collider
+PASS altered_collider_position
+PASS altered_collider_kind
+PASS zero_collider_size
+PASS bad_chunk_coordinate
+PASS bad_chunk_origin
+PASS wrong_subregion
+PASS wrong_version
+PASS wrong_floor_identity
+PASS duplicate_prop_within_chunk
+PASS duplicate_prop_across_chunks
+PASS invalid_sprite_path
+PASS invalid_animation
+PASS incompatible_animation_width
+PASS invalid_prop_collider
+PASS bad_tuft_species
+PASS bad_tuft_owner
+PASS base_incomplete
+PASS base_geometry_changed
+PASS missing_base
+PASS malformed_manifest
+PASS missing_chunk
+PASS missing_imported_floor
+PASS wrong_imported_floor_size
+PASS missing_imported_prop
+PASS 31 fail-closed injection cases; mutations confined to disposable copy

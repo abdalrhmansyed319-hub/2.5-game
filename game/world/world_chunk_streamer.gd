@@ -6,6 +6,7 @@ extends Node2D
 ## Maintains a core 3x3 and an optional authored Great Forest scenery halo.
 ## Resource and frame-time costs on target hardware have not been measured.
 
+const GLF_CHUNK_VALIDATION: GDScript = preload("res://world/great_living_forest/chunk_validation.gd")
 const CHUNK_TILES: int = 32
 const TILE_PX: int = 16
 const CHUNK_PX: int = CHUNK_TILES * TILE_PX
@@ -57,8 +58,21 @@ var _glf_time: float = 0.0
 const GLF_HALO_RADIUS: int = 2
 var _glf_pending: Array[Vector2i] = []
 var _glf_data_cache: Dictionary = {}
+var _validated_floors: Dictionary = {}
 var _glf_texture_cache: Dictionary = {}
 var _glf_profile: bool = false
+var _glf_halo_enabled: bool = true
+# Opt-in experiment: prepare the three legacy chunks west of the GLF core.
+# This moves work earlier but does not make the individual builds incremental.
+var _legacy_west_prefetch: bool = false
+# Optional experiment: prepare legacy TileMap data off-tree in bounded rows.
+# A stage is never considered a loaded chunk until all its cells are applied.
+var _legacy_stage_enabled: bool = false
+var _legacy_stage_pending: Array[Vector2i] = []
+var _legacy_stages: Dictionary = {}
+const LEGACY_STAGE_ROWS_PER_FRAME: int = 4
+var _stream_retry_seconds: float = 0.0
+var _stream_needs_retry: bool = false
 const GLF_CHUNKS: String = "res://assets/world/great_living_forest/chunks"
 const GLF_SPRITES: String = "res://assets/world/great_living_forest/sprites/"
 const V80_SPRITES: String = "res://assets/world/living_forest/sprites/"
@@ -73,6 +87,9 @@ const V80_SPRITES: String = "res://assets/world/living_forest/sprites/"
 
 func _ready() -> void:
 	_glf_profile = "--v161-profile" in OS.get_cmdline_user_args()
+	_glf_halo_enabled = not ("--v161-no-halo" in OS.get_cmdline_user_args())
+	_legacy_west_prefetch = "--v161-prefetch-west" in OS.get_cmdline_user_args()
+	_legacy_stage_enabled = "--v161-stage-west" in OS.get_cmdline_user_args() and not _legacy_west_prefetch
 	_tileset = RimlandsTileSetBuilder.build_tileset()
 	_water_layer.tile_set = _tileset
 	_ground_layer.tile_set = _tileset
@@ -88,10 +105,19 @@ func configure_great_forest(ysort: Node2D, ground_parent: Node2D) -> void:
 
 func _process(delta: float) -> void:
 	_glf_time += delta
-	if not _glf_pending.is_empty():
+	if _stream_needs_retry:
+		_stream_retry_seconds -= delta
+		if _stream_retry_seconds <= 0.0:
+			_stream_retry_seconds = 2.0
+			_sync_active_chunks(_current_center_chunk)
+	var did_halo_work: bool = not _glf_pending.is_empty()
+	if did_halo_work:
 		var pending_coord: Vector2i = _glf_pending.pop_front()
-		if not _loaded_coords.has(pending_coord):
-			_load_chunk(pending_coord)
+		if not _loaded_coords.has(pending_coord) and not _load_chunk(pending_coord):
+			_stream_needs_retry = true
+			_stream_retry_seconds = 2.0
+	if _legacy_stage_enabled and not did_halo_work and not _stream_needs_retry and not _legacy_stage_pending.is_empty():
+		_advance_legacy_stage()
 	for sprite: Sprite2D in _glf_animations:
 		if is_instance_valid(sprite):
 			var fps: float = float(sprite.get_meta("glf_fps", 3.0))
@@ -113,12 +139,104 @@ func world_to_chunk(world_pos: Vector2) -> Vector2i:
 	)
 
 
+# Conservative swept foot-box test. Missing chunks stop movement before the
+# foot collider reaches the boundary; normal movement is unchanged when loaded.
+# Direct teleports and non-controller position changes must be guarded separately.
+func limit_player_motion(origin: Vector2, motion: Vector2) -> Vector2:
+	if motion.is_zero_approx():
+		return motion
+	const FOOT_MARGIN: float = 12.0
+	var end: Vector2 = origin + motion
+	var min_chunk: Vector2i = world_to_chunk(origin.min(end) - Vector2.ONE * FOOT_MARGIN)
+	var max_chunk: Vector2i = world_to_chunk(origin.max(end) + Vector2.ONE * FOOT_MARGIN)
+	var fraction: float = 1.0
+	for y: int in range(min_chunk.y, max_chunk.y + 1):
+		for x: int in range(min_chunk.x, max_chunk.x + 1):
+			var coord := Vector2i(x, y)
+			if has_active_chunk(coord):
+				continue
+			var rect := Rect2(Vector2(x * CHUNK_PX, y * CHUNK_PX), Vector2.ONE * CHUNK_PX).grow(FOOT_MARGIN)
+			fraction = minf(fraction, _segment_entry_fraction(origin, motion, rect))
+	return motion * fraction
+
+
+func _segment_entry_fraction(origin: Vector2, motion: Vector2, rect: Rect2) -> float:
+	if rect.has_point(origin):
+		# If already in the safety margin, only allow motion toward a nearest
+		# exit face. Distance from the center is insufficient: a large sideways
+		# move can increase it while moving deeper across the nearest boundary.
+		var distances: Array[float] = [
+			origin.x - rect.position.x, rect.end.x - origin.x,
+			origin.y - rect.position.y, rect.end.y - origin.y,
+		]
+		var nearest: float = minf(minf(distances[0], distances[1]), minf(distances[2], distances[3]))
+		const FACE_EPSILON: float = 0.0001
+		if (distances[0] <= nearest + FACE_EPSILON and motion.x < 0.0
+				or distances[1] <= nearest + FACE_EPSILON and motion.x > 0.0
+				or distances[2] <= nearest + FACE_EPSILON and motion.y < 0.0
+				or distances[3] <= nearest + FACE_EPSILON and motion.y > 0.0):
+			return 1.0
+		return 0.0
+	var first: float = 0.0
+	var last: float = 1.0
+	for axis: int in range(2):
+		var start: float = origin[axis]
+		var travel: float = motion[axis]
+		var low: float = rect.position[axis]
+		var high: float = rect.end[axis]
+		if absf(travel) < 0.00001:
+			if start < low or start >= high:
+				return 1.0
+		else:
+			var a: float = (low - start) / travel
+			var b: float = (high - start) / travel
+			first = maxf(first, minf(a, b))
+			last = minf(last, maxf(a, b))
+			if first > last:
+				return 1.0
+	if first < 0.0 or first > 1.0:
+		return 1.0
+	return maxf(0.0, first - 0.001)
+
+
 func get_active_chunk_count() -> int:
 	return _loaded_coords.size()
 
 
 func has_active_chunk(coord: Vector2i) -> bool:
 	return _loaded_coords.has(coord)
+
+
+func get_streamed_node_count() -> int:
+	var count: int = 0
+	for bucket: Node in _loaded_buckets:
+		count += _count_subtree(bucket)
+	for bucket: Node in _glf_ground_buckets.values():
+		count += _count_subtree(bucket)
+	return count
+
+
+func get_streamed_node_breakdown() -> Dictionary:
+	var counts: Dictionary = {}
+	for bucket: Node in _loaded_buckets:
+		_accumulate_node_types(bucket, counts)
+	for bucket: Node in _glf_ground_buckets.values():
+		_accumulate_node_types(bucket, counts)
+	return counts
+
+
+func _accumulate_node_types(node: Node, counts: Dictionary) -> void:
+	var key: String = "GLF tuft Sprite2D" if node.has_meta("glf_tuft") else node.get_class()
+	counts[key] = int(counts.get(key, 0)) + 1
+	for child: Node in node.get_children():
+		_accumulate_node_types(child, counts)
+
+
+func _count_subtree(node: Node) -> int:
+	var count: int = 1
+	for child: Node in node.get_children():
+		count += _count_subtree(child)
+	return count
 
 
 func get_center_chunk() -> Vector2i:
@@ -159,6 +277,8 @@ func get_surface_type_at(world_pos: Vector2) -> String:
 
 
 func _sync_active_chunks(center: Vector2i) -> void:
+	var profile_started: int = Time.get_ticks_usec() if _glf_profile else 0
+	var profile_loaded_before: int = _loaded_coords.size()
 	var desired: Array[Vector2i] = []
 	for dy: int in range(-STREAM_RADIUS, STREAM_RADIUS + 1):
 		for dx: int in range(-STREAM_RADIUS, STREAM_RADIUS + 1):
@@ -169,59 +289,211 @@ func _sync_active_chunks(center: Vector2i) -> void:
 	for dy: int in range(-GLF_HALO_RADIUS, GLF_HALO_RADIUS + 1):
 		for dx: int in range(-GLF_HALO_RADIUS, GLF_HALO_RADIUS + 1):
 			var candidate := Vector2i(center.x + dx, center.y + dy)
-			if _glf_ysort != null and _is_glf_chunk(candidate) and not desired.has(candidate):
+			if _glf_halo_enabled and _glf_ysort != null and _is_glf_chunk(candidate) and not desired.has(candidate):
+				halo.append(candidate)
+			# At the western GLF edge, the next core would synchronously build
+			# three expensive legacy chunks. Experimentally schedule them ahead,
+			# one per process frame, while the player is still in column zero.
+			elif (_legacy_west_prefetch or _legacy_stage_enabled) and center.x == 0 and center.y >= -5 and center.y <= -1 and candidate.x == -2 and absi(dy) <= 1:
 				halo.append(candidate)
 
 	# Essential 3x3 chunks remain synchronous; the halo is prepared ahead of
 	# the boundary on subsequent frames. Do not discard current floor first.
+	var core_ready: bool = true
 	for needed: Vector2i in desired:
-		if not _loaded_coords.has(needed):
-			_load_chunk(needed)
+		if not _loaded_coords.has(needed) and not _load_chunk(needed):
+			core_ready = false
+	_stream_needs_retry = not core_ready
+	if not core_ready:
+		_stream_retry_seconds = 2.0
+		push_error("[V161 STREAM] Core incomplete at %s; retaining previous chunks and retrying." % str(center))
 	halo.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
 		return (a - center).length_squared() < (b - center).length_squared()
 	)
 	_glf_pending.clear()
+	_legacy_stage_pending.clear()
+	for key: Variant in _legacy_stages.keys():
+		var staged_coord: Vector2i = key
+		if not desired.has(staged_coord) and not halo.has(staged_coord):
+			_discard_legacy_stage(staged_coord)
 	for needed: Vector2i in halo:
 		if not _loaded_coords.has(needed):
-			_glf_pending.append(needed)
+			if _legacy_stage_enabled and not _is_glf_chunk(needed):
+				_legacy_stage_pending.append(needed)
+			else:
+				_glf_pending.append(needed)
 
+	# Never discard the old ring while its replacement has failed to load.
+	if _glf_profile and not core_ready:
+		print("[V161 PROFILE] sync frame=%d center=%s ready=false elapsed_ms=%.3f chunks_before=%d chunks_after=%d" % [Engine.get_process_frames(), str(center), float(Time.get_ticks_usec() - profile_started) / 1000.0, profile_loaded_before, _loaded_coords.size()])
+	if not core_ready:
+		return
 	var i: int = _loaded_coords.size() - 1
 	while i >= 0:
 		var existing: Vector2i = _loaded_coords[i]
 		if not desired.has(existing) and not halo.has(existing):
 			_unload_chunk_at(i)
 		i -= 1
+	if _glf_profile:
+		print("[V161 PROFILE] sync frame=%d center=%s ready=true elapsed_ms=%.3f chunks_before=%d chunks_after=%d" % [Engine.get_process_frames(), str(center), float(Time.get_ticks_usec() - profile_started) / 1000.0, profile_loaded_before, _loaded_coords.size()])
 
 
-func _load_chunk(chunk_coord: Vector2i) -> void:
+func _exit_tree() -> void:
+	for key: Variant in _legacy_stages.keys():
+		_discard_legacy_stage(key)
+	_legacy_stage_pending.clear()
+
+
+func _discard_legacy_stage(coord: Vector2i) -> void:
+	var stage: Dictionary = _legacy_stages.get(coord, {})
+	if stage.is_empty():
+		return
+	for layer: TileMapLayer in stage["layers"]:
+		if is_instance_valid(layer):
+			layer.free()
+	var props: Node2D = stage.get("props")
+	if is_instance_valid(props):
+		props.free()
+	_legacy_stages.erase(coord)
+
+
+func _advance_legacy_stage() -> void:
+	var started: int = Time.get_ticks_usec() if _glf_profile else 0
+	var coord: Vector2i = _legacy_stage_pending[0]
+	if _loaded_coords.has(coord):
+		_legacy_stage_pending.pop_front()
+		_discard_legacy_stage(coord)
+		return
+	var stage: Dictionary = _legacy_stages.get(coord, {})
+	if stage.is_empty():
+		var layers: Array[TileMapLayer] = []
+		for index: int in range(5):
+			var layer := TileMapLayer.new()
+			layer.tile_set = _tileset
+			layers.append(layer)
+		stage = {"layers": layers, "row": 0}
+		_legacy_stages[coord] = stage
+	if int(stage["row"]) == CHUNK_TILES and not stage.has("props"):
+		# Build nodes off-tree; _ready, physics and group registration happen
+		# only when the complete bucket is attached during activation.
+		var props := Node2D.new()
+		props.y_sort_enabled = true
+		_populate_chunk_props(coord, coord.x * CHUNK_TILES, coord.y * CHUNK_TILES, props)
+		stage["props"] = props
+		if _glf_profile:
+			print("[V161 PROFILE] legacy_stage_props frame=%d coord=%s ms=%.3f" % [Engine.get_process_frames(), str(coord), float(Time.get_ticks_usec() - started) / 1000.0])
+		return
+	if int(stage["row"]) == CHUNK_TILES:
+		_legacy_stage_pending.pop_front()
+		if not _load_chunk(coord):
+			_stream_needs_retry = true
+			_stream_retry_seconds = 2.0
+		if _glf_profile:
+			print("[V161 PROFILE] legacy_stage_activate frame=%d coord=%s ms=%.3f" % [Engine.get_process_frames(), str(coord), float(Time.get_ticks_usec() - started) / 1000.0])
+		return
+	var layers: Array = stage["layers"]
+	var original: Array[TileMapLayer] = [_water_layer, _ground_layer, _ecotone_layer, _cliff_layer, _decal_layer]
+	_water_layer = layers[0]
+	_ground_layer = layers[1]
+	_ecotone_layer = layers[2]
+	_cliff_layer = layers[3]
+	_decal_layer = layers[4]
+	var first: int = int(stage["row"])
+	var last: int = mini(first + LEGACY_STAGE_ROWS_PER_FRAME, CHUNK_TILES)
+	for ly: int in range(first, last):
+		for lx: int in range(CHUNK_TILES):
+			_populate_tile(coord.x * CHUNK_TILES + lx, coord.y * CHUNK_TILES + ly)
+	_water_layer = original[0]
+	_ground_layer = original[1]
+	_ecotone_layer = original[2]
+	_cliff_layer = original[3]
+	_decal_layer = original[4]
+	stage["row"] = last
+	if _glf_profile:
+		print("[V161 PROFILE] legacy_stage frame=%d coord=%s rows=%d-%d ms=%.3f" % [Engine.get_process_frames(), str(coord), first, last, float(Time.get_ticks_usec() - started) / 1000.0])
+
+
+func _apply_legacy_stage(coord: Vector2i) -> bool:
+	var stage: Dictionary = _legacy_stages.get(coord, {})
+	if stage.is_empty():
+		return false
+	if int(stage["row"]) != CHUNK_TILES:
+		_discard_legacy_stage(coord)
+		return false
+	var source: Array = stage["layers"]
+	var targets: Array[TileMapLayer] = [_water_layer, _ground_layer, _ecotone_layer, _cliff_layer, _decal_layer]
+	for index: int in range(5):
+		var layer: TileMapLayer = source[index]
+		for cell: Vector2i in layer.get_used_cells():
+			targets[index].set_cell(cell, layer.get_cell_source_id(cell), layer.get_cell_atlas_coords(cell), layer.get_cell_alternative_tile(cell))
+	_discard_legacy_stage(coord)
+	return true
+
+
+func _load_chunk(chunk_coord: Vector2i) -> bool:
+	if _loaded_coords.has(chunk_coord):
+		return true
 	var started: int = Time.get_ticks_usec()
-	var prop_bucket := Node2D.new()
+	var is_glf: bool = _is_glf_chunk(chunk_coord)
+	if is_glf and (_glf_ysort == null or _glf_ground_parent == null):
+		push_error("[V161 STREAM] Great Forest parents not configured for %s" % str(chunk_coord))
+		return false
+	# The legacy tile pass otherwise returns without populating anything, which
+	# must not be reported as a successful load.
+	if not is_glf and (_tileset == null or not _tileset.has_source(RimlandsTileSetBuilder.SOURCE_AMBER_COAST) or not _tileset.has_source(RimlandsTileSetBuilder.SOURCE_SINGING_CANOPY)):
+		push_error("[V161 STREAM] TileSet unavailable for chunk %s" % str(chunk_coord))
+		return false
+	# Validate all resources before publishing this coordinate as loaded.
+	if is_glf and not _validate_glf_chunk(chunk_coord):
+		push_error("[V161 STREAM] Chunk %s not loaded; resources missing or invalid." % str(chunk_coord))
+		return false
+	var stage_for_props: Dictionary = _legacy_stages.get(chunk_coord, {}) if _legacy_stage_enabled and not is_glf else {}
+	var prepared_props: Node2D = stage_for_props.get("props")
+	if is_instance_valid(prepared_props):
+		stage_for_props.erase("props")
+		# Mood can change while this detached bucket waits for activation.
+		for child: Node in prepared_props.get_children():
+			if child is FloraProp:
+				(child as FloraProp).set_night_mode(_is_night)
+	var prop_bucket: Node2D = prepared_props if is_instance_valid(prepared_props) else Node2D.new()
 	prop_bucket.name = "ChunkProps_%d_%d" % [chunk_coord.x, chunk_coord.y]
 	prop_bucket.y_sort_enabled = true
-	var is_glf: bool = _is_glf_chunk(chunk_coord) and _glf_ysort != null and _glf_ground_parent != null
 	if is_glf:
 		_glf_ysort.add_child(prop_bucket)
 	else:
 		_ysort_layer.add_child(prop_bucket)
-	_loaded_coords.append(chunk_coord)
-	_loaded_buckets.append(prop_bucket)
-
 	if is_glf:
-		_load_glf_chunk(chunk_coord, prop_bucket)
+		if not _load_glf_chunk(chunk_coord, prop_bucket):
+			_validated_floors.erase(chunk_coord)
+			var failed_ground: Node = _glf_ground_buckets.get(chunk_coord) as Node
+			if failed_ground != null:
+				failed_ground.get_parent().remove_child(failed_ground)
+				failed_ground.queue_free()
+				_glf_ground_buckets.erase(chunk_coord)
+			prop_bucket.get_parent().remove_child(prop_bucket)
+			prop_bucket.queue_free()
+			push_error("[V161 STREAM] Failed to construct chunk %s" % str(chunk_coord))
+			return false
+		_loaded_coords.append(chunk_coord)
+		_loaded_buckets.append(prop_bucket)
 		if _glf_profile:
 			print("[V161 PROFILE] load %s %.3f ms" % [str(chunk_coord), float(Time.get_ticks_usec() - started) / 1000.0])
-		return
+		return true
 
 	var origin_x: int = chunk_coord.x * CHUNK_TILES
 	var origin_y: int = chunk_coord.y * CHUNK_TILES
 
 	# Pass 1: Tiles across Water, Sand Ground, Moss Ecotone, Trails, Cliffs, Decals
-	for ly: int in range(CHUNK_TILES):
-		var ty: int = origin_y + ly
-		for lx: int in range(CHUNK_TILES):
-			var tx: int = origin_x + lx
-			_populate_tile(tx, ty)
+	var tiles_started: int = Time.get_ticks_usec() if _glf_profile else 0
+	var staged: bool = _legacy_stage_enabled and _apply_legacy_stage(chunk_coord)
+	if not staged:
+		for ly: int in range(CHUNK_TILES):
+			var ty: int = origin_y + ly
+			for lx: int in range(CHUNK_TILES):
+				var tx: int = origin_x + lx
+				_populate_tile(tx, ty)
 
+	var tiles_elapsed: int = Time.get_ticks_usec() - tiles_started if _glf_profile else 0
 	# Pass 2: Handcrafted Hero Landmark #1 at Chunk (0, 0)
 	if chunk_coord == Vector2i.ZERO:
 		var landmark: Node2D = DROP_POD_SCENE.instantiate() as Node2D
@@ -230,10 +502,17 @@ func _load_chunk(chunk_coord: Vector2i) -> void:
 			prop_bucket.add_child(landmark)
 
 	# Pass 3: Deterministic Reedwood Groves & Starter Flora
-	_populate_chunk_props(chunk_coord, origin_x, origin_y, prop_bucket)
+	if not is_instance_valid(prepared_props):
+		_populate_chunk_props(chunk_coord, origin_x, origin_y, prop_bucket)
+	_loaded_coords.append(chunk_coord)
+	_loaded_buckets.append(prop_bucket)
+	if _glf_profile:
+		print("[V161 PROFILE] legacy_load frame=%d coord=%s elapsed_ms=%.3f tiles_ms=%.3f" % [Engine.get_process_frames(), str(chunk_coord), float(Time.get_ticks_usec() - started) / 1000.0, float(tiles_elapsed) / 1000.0])
+	return true
 
 
 func _unload_chunk_at(index: int) -> void:
+	var started: int = Time.get_ticks_usec()
 	var chunk_coord: Vector2i = _loaded_coords[index]
 	var bucket: Node2D = _loaded_buckets[index]
 	var origin_x: int = chunk_coord.x * CHUNK_TILES
@@ -243,6 +522,7 @@ func _unload_chunk_at(index: int) -> void:
 		return is_instance_valid(sprite) and not bucket.is_ancestor_of(sprite) and (ground_bucket == null or not ground_bucket.is_ancestor_of(sprite))
 	)
 	if ground_bucket != null:
+		ground_bucket.get_parent().remove_child(ground_bucket)
 		ground_bucket.queue_free()
 		_glf_ground_buckets.erase(chunk_coord)
 
@@ -260,9 +540,12 @@ func _unload_chunk_at(index: int) -> void:
 				_decal_layer.erase_cell(cell)
 
 	if is_instance_valid(bucket):
+		bucket.get_parent().remove_child(bucket)
 		bucket.queue_free()
 	_loaded_coords.remove_at(index)
 	_loaded_buckets.remove_at(index)
+	if _glf_profile:
+		print("[V161 PROFILE] unload %s %.3f ms (deferred free excluded)" % [str(chunk_coord), float(Time.get_ticks_usec() - started) / 1000.0])
 
 
 func _populate_tile(tx: int, ty: int) -> void:
@@ -288,8 +571,10 @@ func _populate_tile(tx: int, ty: int) -> void:
 	var shimmer_col: int = 0 if ((tx + ty) & 1) == 0 else 2
 	_water_layer.set_cell(cell, coast_src, Vector2i(shimmer_col, 6))
 
-	# Curved Wang 4-corner Sand Shoreline on GroundLayer
-	var sand_mask: int = _compute_wang_mask(tx, ty, 0.0)
+	# The sand and moss thresholds sample the same four corners. Compute both
+	# masks together instead of calculating each trigonometric sample twice.
+	var masks: Vector2i = _compute_terrain_masks(tx, ty)
+	var sand_mask: int = masks.x
 	if sand_mask > 0:
 		var sand_coord: Vector2i = _pick_wang_coord(sand_mask, tx, ty)
 		_ground_layer.set_cell(cell, coast_src, sand_coord)
@@ -298,7 +583,7 @@ func _populate_tile(tx: int, ty: int) -> void:
 		_ground_layer.set_cell(cell, coast_src, tidal_coord)
 
 	# Curved Wang 4-corner Singing Reedwood Moss Ecotone on EcotoneOverlayLayer
-	var moss_mask: int = _compute_wang_mask(tx, ty, 0.34)
+	var moss_mask: int = masks.y
 	if moss_mask > 0:
 		var moss_coord: Vector2i = _pick_wang_coord(moss_mask, tx, ty)
 		_ecotone_layer.set_cell(cell, canopy_src, moss_coord)
@@ -386,6 +671,24 @@ func _populate_chunk_props(
 					bucket.add_child(flora)
 
 
+func _compute_terrain_masks(tx: int, ty: int) -> Vector2i:
+	var sand: int = 0
+	var moss: int = 0
+	var tl: float = _sample_corner_elev(tx, ty)
+	var tr: float = _sample_corner_elev(tx + 1, ty)
+	var bl: float = _sample_corner_elev(tx, ty + 1)
+	var br: float = _sample_corner_elev(tx + 1, ty + 1)
+	if tl >= 0.0: sand |= 1
+	if tr >= 0.0: sand |= 2
+	if bl >= 0.0: sand |= 4
+	if br >= 0.0: sand |= 8
+	if tl >= 0.34: moss |= 1
+	if tr >= 0.34: moss |= 2
+	if bl >= 0.34: moss |= 4
+	if br >= 0.34: moss |= 8
+	return Vector2i(sand, moss)
+
+
 func _compute_wang_mask(tx: int, ty: int, threshold: float) -> int:
 	var mask: int = 0
 	if _sample_corner_elev(tx, ty) >= threshold:
@@ -457,14 +760,54 @@ func _hash_2d(x: int, y: int, seed_val: int) -> int:
 
 
 func _is_glf_chunk(coord: Vector2i) -> bool:
-	return (coord.x >= -1 and coord.x <= 3 and coord.y >= -3 and coord.y <= -1) or (coord.x >= 0 and coord.x <= 3 and coord.y == 0)
+	return (coord.x >= -1 and coord.x <= 3 and coord.y >= -5 and coord.y <= -1) or (coord.x >= 0 and coord.x <= 3 and coord.y == 0)
 
 
-func _load_glf_chunk(coord: Vector2i, bucket: Node2D) -> void:
+func _validate_glf_chunk(coord: Vector2i) -> bool:
+	var path: String = "%s/chunk_%d_%d.json" % [GLF_CHUNKS, coord.x, coord.y]
+	if not FileAccess.file_exists(path):
+		push_error("[V161 STREAM] Missing chunk JSON: " + path)
+		return false
+	var raw: Variant = _glf_data_cache.get(coord)
+	if raw == null:
+		raw = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not GLF_CHUNK_VALIDATION.validate(raw, coord):
+		push_error("[V161 STREAM] Invalid chunk coordinates or contents: " + path)
+		return false
+	var data: Dictionary = raw
+	var floor_path: String = str(data.get("floorTexture", ""))
+	var floor_texture: Texture2D = load(floor_path) as Texture2D if not floor_path.is_empty() else null
+	if floor_texture == null or floor_texture.get_width() != CHUNK_PX or floor_texture.get_height() != CHUNK_PX:
+		push_error("[V161 STREAM] Missing or invalid floor texture: " + floor_path)
+		return false
+	var tuft_atlas: Texture2D = _get_glf_texture(GLF_SPRITES + "glf_tufts_meadow_gorge_24x24_6x8.png")
+	if tuft_atlas == null or tuft_atlas.get_width() != 144 or tuft_atlas.get_height() != 192:
+		push_error("[V161 STREAM] Missing or invalid tuft atlas")
+		return false
+	for value: Variant in data["props"]:
+		if not (value is Dictionary):
+			push_error("[V161 STREAM] Invalid prop in " + path)
+			return false
+		var prop: Dictionary = value
+		var sprite_path: String = (V80_SPRITES if str(prop.get("source", "")) == "v80" else GLF_SPRITES) + str(prop.get("sprite", ""))
+		var prop_texture: Texture2D = _get_glf_texture(sprite_path)
+		var frames: int = int(prop.get("animFrames", 1))
+		if prop_texture == null or prop_texture.get_width() <= 0 or prop_texture.get_height() <= 0 or prop_texture.get_width() % frames != 0:
+			push_error("[V161 STREAM] Missing or invalid prop texture: " + sprite_path)
+			return false
+		if str(prop.get("sprite", "")) == "full_tree_broad_base.png" and _get_glf_texture(V80_SPRITES + "crown_wide_b_flip.png") == null:
+			push_error("[V161 STREAM] Missing broad-base crown")
+			return false
+	_glf_data_cache[coord] = data
+	_validated_floors[coord] = floor_texture
+	return true
+
+
+func _load_glf_chunk(coord: Vector2i, bucket: Node2D) -> bool:
 	var json_path: String = "%s/chunk_%d_%d.json" % [GLF_CHUNKS, coord.x, coord.y]
 	if not FileAccess.file_exists(json_path):
 		push_error("Great Forest chunk missing: " + json_path)
-		return
+		return false
 	var raw: Variant = _glf_data_cache.get(coord)
 	if raw == null:
 		raw = JSON.parse_string(FileAccess.get_file_as_string(json_path))
@@ -472,17 +815,18 @@ func _load_glf_chunk(coord: Vector2i, bucket: Node2D) -> void:
 			_glf_data_cache[coord] = raw
 	if not (raw is Dictionary):
 		push_error("Invalid Great Forest chunk: " + json_path)
-		return
+		return false
 	var data: Dictionary = raw
 	var ground := Node2D.new()
 	ground.name = "GreatForestGround_%d_%d" % [coord.x, coord.y]
 	ground.z_index = -1
 	_glf_ground_parent.add_child(ground)
 	_glf_ground_buckets[coord] = ground
-	var floor_texture: Texture2D = _get_glf_texture(str(data.get("floorTexture", "")))
+	var floor_texture: Texture2D = _validated_floors.get(coord) as Texture2D
+	_validated_floors.erase(coord)
 	if floor_texture == null:
 		push_error("Great Forest floor failed to load: " + json_path)
-		return
+		return false
 	var floor_sprite := Sprite2D.new()
 	floor_sprite.centered = false
 	floor_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -499,12 +843,15 @@ func _load_glf_chunk(coord: Vector2i, bucket: Node2D) -> void:
 				continue
 			var tuft: Dictionary = raw_tuft
 			var tuft_sprite := Sprite2D.new()
+			tuft_sprite.set_meta("glf_tuft", true)
 			tuft_sprite.texture = tuft_texture
 			tuft_sprite.hframes = 6
 			tuft_sprite.vframes = 8
 			tuft_sprite.frame = clampi(int(tuft.get("species", 0)), 0, 7) * 6
 			tuft_sprite.position = Vector2(float(tuft.get("x", 0)), float(tuft.get("y", 0)))
 			bucket.add_child(tuft_sprite)
+
+	return true
 
 
 func _add_glf_prop(prop: Dictionary, bucket: Node2D, ground: Node2D) -> void:

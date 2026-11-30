@@ -1,0 +1,261 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/v1611_continuous_route.gd:73)
+[V161 PROFILE] legacy_load frame=0 coord=(0, 3) elapsed_ms=13.188 tiles_ms=12.395
+[V161 PROFILE] legacy_load frame=0 coord=(1, 3) elapsed_ms=13.148 tiles_ms=4.334
+[V161 PROFILE] legacy_load frame=0 coord=(2, 3) elapsed_ms=5.158 tiles_ms=4.468
+[V161 PROFILE] legacy_load frame=0 coord=(0, 4) elapsed_ms=13.193 tiles_ms=12.448
+[V161 PROFILE] legacy_load frame=0 coord=(1, 4) elapsed_ms=13.446 tiles_ms=4.628
+[V161 PROFILE] legacy_load frame=0 coord=(2, 4) elapsed_ms=5.089 tiles_ms=4.355
+[V161 PROFILE] legacy_load frame=0 coord=(0, 5) elapsed_ms=14.027 tiles_ms=13.252
+[V161 PROFILE] legacy_load frame=0 coord=(1, 5) elapsed_ms=6.065 tiles_ms=5.296
+[V161 PROFILE] legacy_load frame=0 coord=(2, 5) elapsed_ms=13.949 tiles_ms=13.164
+[V161 PROFILE] sync frame=0 center=(1, 4) ready=true elapsed_ms=98.092 chunks_before=0 chunks_after=9
+[V161 PROFILE] load (-1, -5) 48.162 ms
+[V161 PROFILE] load (0, -5) 59.444 ms
+[V161 PROFILE] load (1, -5) 37.223 ms
+[V161 PROFILE] load (2, -5) 39.334 ms
+[V161 PROFILE] load (3, -5) 15.016 ms
+[V161 PROFILE] load (-1, -4) 25.537 ms
+[V161 PROFILE] load (0, -4) 52.013 ms
+[V161 PROFILE] load (1, -4) 38.250 ms
+[V161 PROFILE] load (2, -4) 51.913 ms
+[V161 PROFILE] load (3, -4) 36.240 ms
+[V161 PROFILE] load (-1, -3) 46.646 ms
+[V161 PROFILE] load (0, -3) 53.058 ms
+[V161 PROFILE] load (1, -3) 53.549 ms
+[V161 PROFILE] load (2, -3) 34.013 ms
+[V161 PROFILE] load (3, -3) 35.931 ms
+[V161 PROFILE] load (-1, -2) 67.287 ms
+[V161 PROFILE] load (0, -2) 20.309 ms
+[V161 PROFILE] load (1, -2) 27.350 ms
+[V161 PROFILE] load (2, -2) 26.527 ms
+[V161 PROFILE] load (3, -2) 20.822 ms
+[V161 PROFILE] load (-1, -1) 16.422 ms
+[V161 PROFILE] load (0, -1) 15.417 ms
+[V161 PROFILE] load (1, -1) 27.294 ms
+[V161 PROFILE] load (2, -1) 56.645 ms
+[V161 PROFILE] load (3, -1) 40.078 ms
+[V161 PROFILE] load (0, 0) 15.142 ms
+[V161 PROFILE] load (1, 0) 40.668 ms
+[V161 PROFILE] load (2, 0) 22.563 ms
+[V161 PROFILE] load (3, 0) 43.740 ms
+[V161 ROUTE] planned leg (1088.0, 320.0) -> (1024.0, -96.0): 15 cells
+[V161 ROUTE] planned leg (1024.0, -96.0) -> (1024.0, -1600.0): 51 cells
+[V161 ROUTE] planned leg (1024.0, -1600.0) -> (1440.0, -2016.0): 26 cells
+[V161 ROUTE] planned leg (1440.0, -2016.0) -> (352.0, -1824.0): 40 cells
+[V161 ROUTE] planned leg (352.0, -1824.0) -> (-224.0, -1856.0): 19 cells
+[V161 ROUTE] planned leg (-224.0, -1856.0) -> (-96.0, -672.0): 73 cells
+[V161 ROUTE] planned leg (-96.0, -672.0) -> (256.0, -1088.0): 24 cells
+[V161 PROFILE] unload (3, 0) 0.289 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 0) 0.269 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 0) 0.315 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 0) 0.254 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -1) 0.412 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -1) 8.539 ms (deferred free excluded)
+[V161 PROFILE] unload (1, -1) 0.457 ms (deferred free excluded)
+[V161 PROFILE] unload (0, -1) 0.389 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -1) 0.473 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -2) 0.408 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -2) 0.531 ms (deferred free excluded)
+[V161 PROFILE] unload (1, -2) 0.419 ms (deferred free excluded)
+[V161 PROFILE] unload (0, -2) 0.313 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -2) 0.467 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -3) 0.246 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -3) 0.358 ms (deferred free excluded)
+[V161 PROFILE] unload (1, -3) 0.379 ms (deferred free excluded)
+[V161 PROFILE] unload (0, -3) 0.310 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -3) 0.284 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -4) 0.389 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -4) 0.394 ms (deferred free excluded)
+[V161 PROFILE] unload (1, -4) 0.461 ms (deferred free excluded)
+[V161 PROFILE] unload (0, -4) 0.313 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -4) 0.332 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -5) 8.402 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -5) 0.399 ms (deferred free excluded)
+[V161 PROFILE] unload (1, -5) 0.465 ms (deferred free excluded)
+[V161 PROFILE] unload (0, -5) 0.328 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -5) 0.279 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 5) 1.069 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 5) 0.987 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 5) 1.000 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 4) 0.963 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 4) 0.963 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 4) 0.963 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 3) 9.062 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 3) 0.971 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 3) 0.959 ms (deferred free excluded)
+[V161 PROFILE] load (1, -1) 14.595 ms
+[V161 PROFILE] load (2, -1) 3.774 ms
+[V161 PROFILE] load (3, -1) 11.429 ms
+[V161 PROFILE] load (1, 0) 1.723 ms
+[V161 PROFILE] load (2, 0) 1.991 ms
+[V161 PROFILE] load (3, 0) 0.730 ms
+[V161 PROFILE] legacy_load frame=0 coord=(1, 1) elapsed_ms=13.631 tiles_ms=12.952
+[V161 PROFILE] legacy_load frame=0 coord=(2, 1) elapsed_ms=5.121 tiles_ms=4.347
+[V161 PROFILE] legacy_load frame=0 coord=(3, 1) elapsed_ms=5.224 tiles_ms=4.543
+[V161 PROFILE] sync frame=0 center=(2, 0) ready=true elapsed_ms=58.798 chunks_before=0 chunks_after=9
+[V161 ROUTE] BEGIN LIVE STREAMING
+[V161 PROFILE] slow_frame frame=0 delta_ms=141.908 center=(2, 0)
+[V161 PROFILE] load (2, -2) 18.622 ms
+[V161 PROFILE] slow_frame frame=1 delta_ms=130.292 center=(2, 0)
+[V161 PROFILE] load (0, 0) 20.090 ms
+[V161 PROFILE] slow_frame frame=2 delta_ms=63.875 center=(2, 0)
+[V161 PROFILE] load (1, -2) 43.381 ms
+[V161 PROFILE] slow_frame frame=3 delta_ms=78.802 center=(2, 0)
+[V161 PROFILE] load (3, -2) 44.101 ms
+[V161 PROFILE] slow_frame frame=4 delta_ms=88.857 center=(2, 0)
+[V161 PROFILE] load (0, -1) 42.408 ms
+[V161 PROFILE] slow_frame frame=5 delta_ms=110.624 center=(2, 0)
+[V161 PROFILE] load (0, -2) 27.271 ms
+[V161 PROFILE] slow_frame frame=6 delta_ms=78.599 center=(2, 0)
+[V161 PROFILE] slow_frame frame=7 delta_ms=70.080 center=(2, 0)
+[V161 PROFILE] slow_frame frame=8 delta_ms=70.230 center=(2, 0)
+[V161 PROFILE] unload (3, 1) 1.077 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 1) 0.979 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 1) 1.112 ms (deferred free excluded)
+[V161 PROFILE] sync frame=563 center=(2, -1) ready=true elapsed_ms=3.545 chunks_before=15 chunks_after=12
+[V161 PROFILE] load (2, -3) 32.410 ms
+[V161 PROFILE] slow_frame frame=564 delta_ms=54.035 center=(2, -1)
+[V161 PROFILE] load (1, -3) 34.168 ms
+[V161 PROFILE] slow_frame frame=565 delta_ms=65.245 center=(2, -1)
+[V161 PROFILE] load (3, -3) 21.375 ms
+[V161 PROFILE] slow_frame frame=566 delta_ms=67.530 center=(2, -1)
+[V161 PROFILE] load (0, -3) 30.963 ms
+[V161 PROFILE] slow_frame frame=567 delta_ms=81.819 center=(2, -1)
+[V161 PROFILE] frame ms median=6.900 p95=16.952 p99=78.802 max=141.908 (600 frames)
+[V161 PROFILE] chunks=16 streamed_nodes=1259 all_nodes=3458 static_bytes=129754252 video_bytes=0
+[V161 PROFILE] frame ms median=6.899 p95=9.622 p99=15.327 max=43.632 (600 frames)
+[V161 PROFILE] chunks=16 streamed_nodes=1259 all_nodes=3458 static_bytes=129750944 video_bytes=0
+[V161 PROFILE] sync frame=1402 center=(2, -2) ready=true elapsed_ms=0.145 chunks_before=16 chunks_after=16
+[V161 PROFILE] load (2, -4) 15.784 ms
+[V161 PROFILE] load (1, -4) 24.125 ms
+[V161 PROFILE] load (3, -4) 13.661 ms
+[V161 PROFILE] load (0, -4) 14.131 ms
+[V161 PROFILE] frame ms median=6.900 p95=14.387 p99=23.308 max=33.771 (600 frames)
+[V161 PROFILE] chunks=20 streamed_nodes=1656 all_nodes=3855 static_bytes=134981460 video_bytes=0
+[V161 PROFILE] frame ms median=6.896 p95=7.230 p99=13.792 max=14.350 (600 frames)
+[V161 PROFILE] chunks=20 streamed_nodes=1656 all_nodes=3855 static_bytes=134980948 video_bytes=0
+[V161 PROFILE] unload (0, 0) 0.362 ms (deferred free excluded)
+[V161 PROFILE] unload (3, 0) 0.163 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 0) 0.387 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 0) 0.288 ms (deferred free excluded)
+[V161 PROFILE] sync frame=2449 center=(2, -3) ready=true elapsed_ms=1.572 chunks_before=20 chunks_after=16
+[V161 PROFILE] load (2, -5) 15.647 ms
+[V161 PROFILE] load (1, -5) 21.098 ms
+[V161 PROFILE] load (3, -5) 14.202 ms
+[V161 PROFILE] load (0, -5) 16.543 ms
+[V161 PROFILE] frame ms median=6.896 p95=6.915 p99=11.710 max=27.584 (600 frames)
+[V161 PROFILE] chunks=20 streamed_nodes=1902 all_nodes=4101 static_bytes=135626348 video_bytes=0
+[V161 PROFILE] unload (0, -1) 0.578 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -1) 0.506 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -1) 0.531 ms (deferred free excluded)
+[V161 PROFILE] unload (1, -1) 0.536 ms (deferred free excluded)
+[V161 PROFILE] sync frame=3485 center=(2, -4) ready=true elapsed_ms=2.611 chunks_before=20 chunks_after=16
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.896 max=13.792 (600 frames)
+[V161 PROFILE] chunks=16 streamed_nodes=1529 all_nodes=3728 static_bytes=130495836 video_bytes=0
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.896 max=27.584 (600 frames)
+[V161 PROFILE] chunks=16 streamed_nodes=1529 all_nodes=3728 static_bytes=130489376 video_bytes=0
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.896 max=6.896 (600 frames)
+[V161 PROFILE] chunks=16 streamed_nodes=1529 all_nodes=3728 static_bytes=130495556 video_bytes=0
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.896 max=13.792 (600 frames)
+[V161 PROFILE] chunks=16 streamed_nodes=1529 all_nodes=3728 static_bytes=130490000 video_bytes=0
+[V161 PROFILE] sync frame=5905 center=(1, -4) ready=true elapsed_ms=0.172 chunks_before=16 chunks_after=16
+[V161 PROFILE] load (-1, -4) 15.222 ms
+[V161 PROFILE] load (-1, -5) 14.603 ms
+[V161 PROFILE] load (-1, -3) 13.282 ms
+[V161 PROFILE] load (-1, -2) 15.311 ms
+[V161 PROFILE] frame ms median=6.896 p95=6.899 p99=7.032 max=20.688 (600 frames)
+[V161 PROFILE] chunks=20 streamed_nodes=1875 all_nodes=4074 static_bytes=135597428 video_bytes=0
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.915 max=13.792 (600 frames)
+[V161 PROFILE] chunks=20 streamed_nodes=1875 all_nodes=4074 static_bytes=135592832 video_bytes=0
+[V161 PROFILE] unload (3, -5) 0.501 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -4) 0.480 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -3) 0.342 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -2) 0.514 ms (deferred free excluded)
+[V161 PROFILE] sync frame=7016 center=(0, -4) ready=true elapsed_ms=2.154 chunks_before=20 chunks_after=16
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.896 max=6.896 (600 frames)
+[V161 PROFILE] chunks=16 streamed_nodes=1545 all_nodes=3744 static_bytes=130546500 video_bytes=0
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.896 max=13.792 (600 frames)
+[V161 PROFILE] chunks=16 streamed_nodes=1545 all_nodes=3744 static_bytes=130546500 video_bytes=0
+[V161 PROFILE] legacy_load frame=8123 coord=(-2, -5) elapsed_ms=45.136 tiles_ms=33.349
+[V161 PROFILE] legacy_load frame=8123 coord=(-2, -4) elapsed_ms=47.762 tiles_ms=35.716
+[V161 PROFILE] legacy_load frame=8123 coord=(-2, -3) elapsed_ms=36.122 tiles_ms=28.341
+[V161 PROFILE] unload (2, -5) 0.688 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -4) 0.555 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -3) 0.456 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -2) 0.726 ms (deferred free excluded)
+[V161 PROFILE] sync frame=8123 center=(-1, -4) ready=true elapsed_ms=132.020 chunks_before=16 chunks_after=15
+[V161 PROFILE] slow_frame frame=8124 delta_ms=137.339 center=(-1, -4)
+[V161 PROFILE] frame ms median=6.896 p95=6.900 p99=7.720 max=137.339 (600 frames)
+[V161 PROFILE] chunks=15 streamed_nodes=1914 all_nodes=4113 static_bytes=131457356 video_bytes=0
+[V161 PROFILE] unload (-2, -3) 2.612 ms (deferred free excluded)
+[V161 PROFILE] unload (-2, -4) 3.112 ms (deferred free excluded)
+[V161 PROFILE] unload (-2, -5) 3.183 ms (deferred free excluded)
+[V161 PROFILE] sync frame=8968 center=(0, -4) ready=true elapsed_ms=9.561 chunks_before=15 chunks_after=12
+[V161 PROFILE] load (2, -4) 17.441 ms
+[V161 PROFILE] load (2, -5) 16.312 ms
+[V161 PROFILE] load (2, -3) 15.307 ms
+[V161 PROFILE] load (2, -2) 18.815 ms
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.896 max=48.272 (600 frames)
+[V161 PROFILE] chunks=16 streamed_nodes=1545 all_nodes=3744 static_bytes=130782464 video_bytes=0
+[V161 PROFILE] frame ms median=6.896 p95=6.911 p99=9.932 max=24.977 (600 frames)
+[V161 PROFILE] chunks=16 streamed_nodes=1545 all_nodes=3744 static_bytes=130788572 video_bytes=0
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.896 max=13.792 (600 frames)
+[V161 PROFILE] chunks=16 streamed_nodes=1545 all_nodes=3744 static_bytes=130781840 video_bytes=0
+[V161 PROFILE] sync frame=10304 center=(0, -3) ready=true elapsed_ms=0.159 chunks_before=16 chunks_after=16
+[V161 PROFILE] load (0, -1) 14.892 ms
+[V161 PROFILE] load (-1, -1) 19.287 ms
+[V161 PROFILE] load (1, -1) 16.948 ms
+[V161 PROFILE] load (2, -1) 15.065 ms
+[V161 PROFILE] frame ms median=6.896 p95=6.906 p99=13.792 max=27.584 (600 frames)
+[V161 PROFILE] chunks=20 streamed_nodes=1938 all_nodes=4137 static_bytes=135985636 video_bytes=0
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.896 max=13.792 (600 frames)
+[V161 PROFILE] chunks=20 streamed_nodes=1938 all_nodes=4137 static_bytes=135985388 video_bytes=0
+[V161 PROFILE] unload (2, -5) 0.799 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -5) 0.478 ms (deferred free excluded)
+[V161 PROFILE] unload (0, -5) 0.540 ms (deferred free excluded)
+[V161 PROFILE] unload (1, -5) 0.563 ms (deferred free excluded)
+[V161 PROFILE] sync frame=11924 center=(0, -2) ready=true elapsed_ms=2.862 chunks_before=20 chunks_after=16
+[V161 PROFILE] load (0, 0) 12.758 ms
+[V161 PROFILE] load (1, 0) 12.208 ms
+[V161 PROFILE] load (2, 0) 13.428 ms
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=8.037 max=20.688 (600 frames)
+[V161 PROFILE] chunks=19 streamed_nodes=1672 all_nodes=3871 static_bytes=134250624 video_bytes=0
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.939 max=9.923 (600 frames)
+[V161 PROFILE] chunks=19 streamed_nodes=1672 all_nodes=3871 static_bytes=134244788 video_bytes=0
+[V161 PROFILE] legacy_load frame=12619 coord=(-2, -3) elapsed_ms=39.277 tiles_ms=29.611
+[V161 PROFILE] legacy_load frame=12619 coord=(-2, -2) elapsed_ms=17.614 tiles_ms=14.931
+[V161 PROFILE] legacy_load frame=12619 coord=(-2, -1) elapsed_ms=7.748 tiles_ms=6.808
+[V161 PROFILE] unload (2, 0) 0.406 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -1) 0.569 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -2) 0.784 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -3) 0.500 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -4) 0.594 ms (deferred free excluded)
+[V161 PROFILE] sync frame=12619 center=(-1, -2) ready=true elapsed_ms=68.097 chunks_before=19 chunks_after=17
+[V161 PROFILE] slow_frame frame=12620 delta_ms=137.920 center=(-1, -2)
+[V161 PROFILE] unload (-2, -1) 2.279 ms (deferred free excluded)
+[V161 PROFILE] unload (-2, -2) 2.663 ms (deferred free excluded)
+[V161 PROFILE] unload (-2, -3) 3.284 ms (deferred free excluded)
+[V161 PROFILE] sync frame=13007 center=(0, -2) ready=true elapsed_ms=8.884 chunks_before=17 chunks_after=14
+[V161 PROFILE] load (2, -2) 19.486 ms
+[V161 PROFILE] load (2, -3) 16.621 ms
+[V161 PROFILE] load (2, -1) 14.960 ms
+[V161 PROFILE] load (2, -4) 15.902 ms
+[V161 PROFILE] load (2, 0) 13.451 ms
+[V161 PROFILE] frame ms median=6.896 p95=6.938 p99=20.688 max=137.920 (600 frames)
+[V161 PROFILE] chunks=19 streamed_nodes=1672 all_nodes=3871 static_bytes=134250596 video_bytes=0
+[V161 PROFILE] frame ms median=6.896 p95=6.896 p99=6.896 max=13.792 (600 frames)
+[V161 PROFILE] chunks=19 streamed_nodes=1672 all_nodes=3871 static_bytes=134256944 video_bytes=0
+[V161 PROFILE] unload (2, 0) 0.507 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 0) 0.334 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 0) 0.308 ms (deferred free excluded)
+[V161 PROFILE] sync frame=14064 center=(0, -3) ready=true elapsed_ms=1.489 chunks_before=19 chunks_after=16
+[V161 PROFILE] load (0, -5) 14.589 ms
+[V161 PROFILE] load (-1, -5) 13.640 ms
+[V161 PROFILE] load (1, -5) 15.498 ms
+[V161 PROFILE] load (2, -5) 15.852 ms
+[V161 ROUTE] PASS waypoints=248 ticks=5800 distance=7910.1 elapsed_s=100.72 worst_controller_step_ms=12.222 peak_streamed_nodes=1938 peak_static_bytes=135990768

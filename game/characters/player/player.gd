@@ -73,6 +73,8 @@ var _frame_col: int = 0
 var _lens_pulse_timer: float = 0.0
 var _water_ripple_timer: float = 0.0
 var _terrain_speed_mul: float = 1.0
+# Optional production-world guard; absent in standalone controller scenes/tests.
+var stream_motion_guard: Callable
 
 @onready var _body_sprite: Sprite2D = $BodySprite
 @onready var _peek_sprite: Sprite2D = $OcclusionPeekSprite
@@ -147,7 +149,21 @@ func simulate_cardinal_physics_step(
 	var prev_pos: Vector2 = global_position
 	var target_speed: float = _resolve_move_speed()
 	velocity = _compute_strict_cardinal_velocity(velocity, resolved_dir, target_speed, delta)
+	if stream_motion_guard.is_valid() and delta > 0.0:
+		var allowed_motion: Vector2 = stream_motion_guard.call(global_position, velocity * delta)
+		velocity = allowed_motion / delta
 	move_and_slide()
+
+	# Collision sliding or penetration recovery can move off the intended axis.
+	# Recheck the actual displacement and reject the whole step if it enters an
+	# unloaded chunk's margin. Returning to the prior position avoids placing
+	# the body on a straight-line intermediate point inside an angled collider.
+	if stream_motion_guard.is_valid():
+		var actual_motion: Vector2 = global_position - prev_pos
+		var allowed_actual: Vector2 = stream_motion_guard.call(prev_pos, actual_motion)
+		if actual_motion.distance_squared_to(allowed_actual) > 0.000001:
+			global_position = prev_pos
+			velocity = Vector2.ZERO
 
 	# Strictly strip any off-axis or reversed velocity induced by collision sliding on angled walls.
 	velocity = clamp_velocity_to_cardinal(velocity, resolved_dir)

@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/v161_stream_west_transition.gd:15)
+[V161 PROFILE] legacy_load frame=0 coord=(0, 3) elapsed_ms=5.210
+[V161 PROFILE] legacy_load frame=0 coord=(1, 3) elapsed_ms=5.041
+[V161 PROFILE] legacy_load frame=0 coord=(2, 3) elapsed_ms=5.059
+[V161 PROFILE] legacy_load frame=0 coord=(0, 4) elapsed_ms=4.998
+[V161 PROFILE] legacy_load frame=0 coord=(1, 4) elapsed_ms=5.168
+[V161 PROFILE] legacy_load frame=0 coord=(2, 4) elapsed_ms=5.134
+[V161 PROFILE] legacy_load frame=0 coord=(0, 5) elapsed_ms=5.820
+[V161 PROFILE] legacy_load frame=0 coord=(1, 5) elapsed_ms=5.974
+[V161 PROFILE] legacy_load frame=0 coord=(2, 5) elapsed_ms=5.814
+[V161 PROFILE] sync frame=0 center=(1, 4) ready=true elapsed_ms=48.865 chunks_before=0 chunks_after=9
+[V161 PROFILE] load (-1, -5) 21.592 ms
+[V161 PROFILE] load (0, -5) 22.364 ms
+[V161 PROFILE] load (1, -5) 18.164 ms
+[V161 PROFILE] load (-1, -4) 13.888 ms
+[V161 PROFILE] load (0, -4) 14.500 ms
+[V161 PROFILE] load (1, -4) 15.446 ms
+[V161 PROFILE] load (-1, -3) 14.300 ms
+[V161 PROFILE] load (0, -3) 14.279 ms
+[V161 PROFILE] load (1, -3) 14.464 ms
+[V161 PROFILE] unload (2, 5) 1.086 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 5) 0.983 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 5) 0.965 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 4) 0.961 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 4) 1.157 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 4) 0.970 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 3) 0.952 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 3) 0.950 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 3) 0.987 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(0, -4) ready=true elapsed_ms=159.084 chunks_before=9 chunks_after=9
+[V161 PROFILE] load (2, -4) 18.166 ms
+[V161 PROFILE] load (0, -2) 14.435 ms
+[V161 PROFILE] load (2, -5) 14.874 ms
+[V161 PROFILE] load (2, -3) 14.231 ms
+[V161 PROFILE] load (-1, -2) 15.981 ms
+[V161 PROFILE] load (1, -2) 17.459 ms
+[V161 PROFILE] load (2, -2) 18.219 ms
+[V161 WEST] prepared_west=0 pending_total_ms=114.090 pending_max_ms=18.343 nodes=1545 static_bytes=128573957
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -5) elapsed_ms=48.030
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -4) elapsed_ms=47.933
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -3) elapsed_ms=50.254
+[V161 PROFILE] unload (2, -2) 0.829 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -3) 0.592 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -5) 0.669 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -4) 0.540 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(-1, -4) ready=true elapsed_ms=149.474 chunks_before=16 chunks_after=15
+[V161 WEST] terrain_cells=8673 sha256=4cf2349727f15d85734a55f916a01743dba3b4abcd11abf9e1975c52ac5814f8
+[V161 WEST] core_ready=true synchronous_ms=149.599 failures=0 (headless)
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

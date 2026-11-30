@@ -52,7 +52,7 @@
       "cy": -3,
       "subregion": "S02_CHIME_MEADOWS",
       "featheredGateway": false,
-      "propCount": 2,
+      "propCount": 1,
       "tuftCount": 58
     },
     {
@@ -70,7 +70,7 @@
       "cy": -2,
       "subregion": "S04_REED_CHIME_GORGE",
       "featheredGateway": false,
-      "propCount": 10,
+      "propCount": 9,
       "tuftCount": 56
     },
     {
@@ -97,7 +97,7 @@
       "cy": -2,
       "subregion": "S02_CHIME_MEADOWS",
       "featheredGateway": false,
-      "propCount": 3,
+      "propCount": 4,
       "tuftCount": 76
     },
     {
@@ -115,7 +115,7 @@
       "cy": -1,
       "subregion": "S04_REED_CHIME_GORGE",
       "featheredGateway": false,
-      "propCount": 6,
+      "propCount": 7,
       "tuftCount": 56
     },
     {
@@ -124,7 +124,7 @@
       "cy": -1,
       "subregion": "S02_CHIME_MEADOWS",
       "featheredGateway": false,
-      "propCount": 9,
+      "propCount": 8,
       "tuftCount": 76
     },
     {
@@ -160,7 +160,7 @@
       "cy": 0,
       "subregion": "S01_NORTHERN_GATEWAY",
       "featheredGateway": true,
-      "propCount": 5,
+      "propCount": 6,
       "tuftCount": 21
     },
     {

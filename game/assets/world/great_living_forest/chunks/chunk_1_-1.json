@@ -44,18 +44,6 @@
       "flipH": true
     },
     {
-      "id": "gw_titan_w_crown",
-      "sprite": "crown_dome_a.png",
-      "source": "v80",
-      "x": 856,
-      "y": -3,
-      "layer": "canopy",
-      "swayGroup": "tall_canopy",
-      "flipH": false,
-      "scale": 0.9984,
-      "zOffset": 10
-    },
-    {
       "id": "s02_tree_cross_w",
       "sprite": "glf_fluted_reedwood_sentinel_184x280.png",
       "source": "v161",

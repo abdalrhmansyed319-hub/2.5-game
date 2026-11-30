@@ -98,6 +98,18 @@
         "ry": 20,
         "strength": 0.34
       }
+    },
+    {
+      "id": "gw_titan_w_crown",
+      "sprite": "crown_dome_a.png",
+      "source": "v80",
+      "x": 856,
+      "y": -3,
+      "layer": "canopy",
+      "swayGroup": "tall_canopy",
+      "flipH": false,
+      "scale": 0.9984,
+      "zOffset": 10
     }
   ],
   "tufts": [

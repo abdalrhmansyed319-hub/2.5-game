@@ -1,0 +1,430 @@
+{
+  "version": "v16.1.1",
+  "cx": 0,
+  "cy": -4,
+  "worldOrigin": [
+    0,
+    -2048
+  ],
+  "chunkPx": 512,
+  "subregion": "S04_REED_CHIME_GORGE",
+  "featheredGateway": false,
+  "floorTexture": "res://assets/world/great_living_forest/chunks/chunk_0_-4.png",
+  "props": [
+    {
+      "id": "gorge_gate_e",
+      "sprite": "glf_fluted_reedwood_sentinel_184x280.png",
+      "source": "v161",
+      "x": 470,
+      "y": -1570,
+      "layer": "ysort",
+      "scale": 1,
+      "flipH": true,
+      "collider": {
+        "ox": 0,
+        "oy": -20,
+        "rx": 38,
+        "ry": 19
+      },
+      "shadow": {
+        "ox": 7,
+        "oy": -4,
+        "rx": 78,
+        "ry": 34,
+        "strength": 0.36
+      }
+    },
+    {
+      "id": "gorge_east_a",
+      "sprite": "glf_fluted_reedwood_leaning_216x264.png",
+      "source": "v161",
+      "x": 470,
+      "y": -1940,
+      "layer": "ysort",
+      "scale": 0.94,
+      "flipH": false,
+      "collider": {
+        "ox": 0,
+        "oy": -20,
+        "rx": 35.72,
+        "ry": 17.86
+      },
+      "shadow": {
+        "ox": 7,
+        "oy": -4,
+        "rx": 73.32,
+        "ry": 31.959999999999997,
+        "strength": 0.36
+      }
+    },
+    {
+      "id": "gorge_east_d",
+      "sprite": "glf_fluted_reedwood_leaning_216x264.png",
+      "source": "v161",
+      "x": 430,
+      "y": -1710,
+      "layer": "ysort",
+      "scale": 0.85,
+      "flipH": true,
+      "collider": {
+        "ox": 0,
+        "oy": -20,
+        "rx": 32.3,
+        "ry": 16.15
+      },
+      "shadow": {
+        "ox": 7,
+        "oy": -4,
+        "rx": 66.3,
+        "ry": 28.9,
+        "strength": 0.36
+      }
+    },
+    {
+      "id": "north_boulder_6",
+      "sprite": "mossy_boulder_small.png",
+      "source": "v80",
+      "x": 425,
+      "y": -1840,
+      "layer": "ysort",
+      "collider": {
+        "ox": 0,
+        "oy": -8,
+        "rx": 18,
+        "ry": 10
+      }
+    },
+    {
+      "id": "upper_ford_w",
+      "sprite": "glf_river_stepping_stones_64x44.png",
+      "source": "v161",
+      "x": 140,
+      "y": -1840,
+      "layer": "ground_overlay",
+      "scale": 1,
+      "flipH": false
+    },
+    {
+      "id": "upper_ford_e",
+      "sprite": "glf_river_stepping_stones_64x44.png",
+      "source": "v161",
+      "x": 205,
+      "y": -1840,
+      "layer": "ground_overlay",
+      "scale": 1,
+      "flipH": false
+    },
+    {
+      "id": "north_understory_16",
+      "sprite": "glf_spray_fern_cluster_52x44.png",
+      "source": "v161",
+      "x": 230,
+      "y": -1570,
+      "layer": "ysort",
+      "scale": 1,
+      "flipH": false
+    },
+    {
+      "id": "north_understory_17",
+      "sprite": "glf_mist_berry_sedge_44x40.png",
+      "source": "v161",
+      "x": 250,
+      "y": -1720,
+      "layer": "ysort",
+      "scale": 1,
+      "flipH": true
+    },
+    {
+      "id": "north_understory_18",
+      "sprite": "glf_spray_fern_cluster_52x44.png",
+      "source": "v161",
+      "x": 260,
+      "y": -1990,
+      "layer": "ysort",
+      "scale": 1,
+      "flipH": false
+    }
+  ],
+  "tufts": [
+    {
+      "x": 473,
+      "y": -1613,
+      "species": 6
+    },
+    {
+      "x": 51,
+      "y": -2010,
+      "species": 3
+    },
+    {
+      "x": 470,
+      "y": -1713,
+      "species": 0
+    },
+    {
+      "x": 77,
+      "y": -1881,
+      "species": 3
+    },
+    {
+      "x": 448,
+      "y": -1635,
+      "species": 7
+    },
+    {
+      "x": 71,
+      "y": -1821,
+      "species": 6
+    },
+    {
+      "x": 293,
+      "y": -1921,
+      "species": 3
+    },
+    {
+      "x": 301,
+      "y": -1802,
+      "species": 7
+    },
+    {
+      "x": 413,
+      "y": -1646,
+      "species": 3
+    },
+    {
+      "x": 426,
+      "y": -1982,
+      "species": 7
+    },
+    {
+      "x": 282,
+      "y": -1942,
+      "species": 7
+    },
+    {
+      "x": 402,
+      "y": -1740,
+      "species": 7
+    },
+    {
+      "x": 348,
+      "y": -1776,
+      "species": 7
+    },
+    {
+      "x": 192,
+      "y": -2023,
+      "species": 6
+    },
+    {
+      "x": 102,
+      "y": -1704,
+      "species": 6
+    },
+    {
+      "x": 38,
+      "y": -1870,
+      "species": 3
+    },
+    {
+      "x": 59,
+      "y": -1594,
+      "species": 7
+    },
+    {
+      "x": 301,
+      "y": -1931,
+      "species": 6
+    },
+    {
+      "x": 450,
+      "y": -1714,
+      "species": 7
+    },
+    {
+      "x": 460,
+      "y": -1643,
+      "species": 3
+    },
+    {
+      "x": 35,
+      "y": -1802,
+      "species": 6
+    },
+    {
+      "x": 69,
+      "y": -1950,
+      "species": 7
+    },
+    {
+      "x": 293,
+      "y": -1808,
+      "species": 6
+    },
+    {
+      "x": 293,
+      "y": -1724,
+      "species": 0
+    },
+    {
+      "x": 86,
+      "y": -1808,
+      "species": 3
+    },
+    {
+      "x": 442,
+      "y": -1849,
+      "species": 3
+    },
+    {
+      "x": 463,
+      "y": -1765,
+      "species": 7
+    },
+    {
+      "x": 464,
+      "y": -2025,
+      "species": 3
+    },
+    {
+      "x": 407,
+      "y": -1833,
+      "species": 6
+    },
+    {
+      "x": 331,
+      "y": -1583,
+      "species": 3
+    },
+    {
+      "x": 427,
+      "y": -1629,
+      "species": 0
+    },
+    {
+      "x": 423,
+      "y": -1857,
+      "species": 3
+    },
+    {
+      "x": 481,
+      "y": -1796,
+      "species": 3
+    },
+    {
+      "x": 301,
+      "y": -1939,
+      "species": 0
+    },
+    {
+      "x": 273,
+      "y": -1877,
+      "species": 7
+    },
+    {
+      "x": 271,
+      "y": -1633,
+      "species": 3
+    },
+    {
+      "x": 381,
+      "y": -1556,
+      "species": 6
+    },
+    {
+      "x": 440,
+      "y": -1614,
+      "species": 6
+    },
+    {
+      "x": 293,
+      "y": -1859,
+      "species": 3
+    },
+    {
+      "x": 457,
+      "y": -2003,
+      "species": 3
+    },
+    {
+      "x": 368,
+      "y": -1680,
+      "species": 6
+    },
+    {
+      "x": 398,
+      "y": -1747,
+      "species": 6
+    },
+    {
+      "x": 416,
+      "y": -1852,
+      "species": 3
+    },
+    {
+      "x": 465,
+      "y": -2028,
+      "species": 6
+    },
+    {
+      "x": 32,
+      "y": -1958,
+      "species": 7
+    },
+    {
+      "x": 78,
+      "y": -1600,
+      "species": 3
+    },
+    {
+      "x": 476,
+      "y": -2022,
+      "species": 3
+    },
+    {
+      "x": 36,
+      "y": -1821,
+      "species": 3
+    },
+    {
+      "x": 422,
+      "y": -1749,
+      "species": 3
+    },
+    {
+      "x": 428,
+      "y": -1554,
+      "species": 3
+    },
+    {
+      "x": 452,
+      "y": -1641,
+      "species": 6
+    },
+    {
+      "x": 432,
+      "y": -1956,
+      "species": 6
+    },
+    {
+      "x": 22,
+      "y": -1868,
+      "species": 3
+    },
+    {
+      "x": 440,
+      "y": -1690,
+      "species": 0
+    },
+    {
+      "x": 356,
+      "y": -1637,
+      "species": 0
+    },
+    {
+      "x": 102,
+      "y": -1764,
+      "species": 3
+    }
+  ]
+}

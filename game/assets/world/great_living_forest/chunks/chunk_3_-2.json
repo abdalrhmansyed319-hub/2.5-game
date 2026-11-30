@@ -78,6 +78,18 @@
         "ry": 20,
         "strength": 0.34
       }
+    },
+    {
+      "id": "s02_titan_east_1_crown",
+      "sprite": "crown_dome_a.png",
+      "source": "v80",
+      "x": 1668,
+      "y": -1171,
+      "layer": "canopy",
+      "swayGroup": "tall_canopy",
+      "flipH": true,
+      "scale": 0.9984,
+      "zOffset": 10
     }
   ],
   "tufts": [

@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/v161_stream_west_transition.gd:15)
+[V161 WEST] prepared_west=3 stages=0 pending_total_ms=271.952 pending_max_ms=20.412 nodes=2361 static_bytes=134068901 peak_all_nodes=4560 peak_static_bytes=134068981
+[V161 WEST] terrain_cells=8673 sha256=4cf2349727f15d85734a55f916a01743dba3b4abcd11abf9e1975c52ac5814f8
+[V161 WEST] core_ready=true synchronous_ms=2.070 failures=0 (headless)

@@ -423,6 +423,9 @@ func _finish_smoke_run() -> void:
 	# 4. Verify V13.0 Dedicated Magical World Lighting Showcase scene + Low/Med/High tiers
 	_verify_v130_lighting_showcase()
 
+	# Let queued scene frees and audio-server playback cleanup run before exit.
+	_stop_audio_tree(get_tree().root)
+	await get_tree().create_timer(0.1).timeout
 	if _failures.is_empty():
 		print("[SMOKE] RESULT: PASS (0 smoke assertion failures)")
 		get_tree().quit(0)
@@ -490,6 +493,10 @@ func _verify_v130_lighting_showcase() -> void:
 
 
 func _verify_four_direction_movement(p: PlayerController) -> void:
+	# This is an isolated controller matrix at synthetic positions, not a
+	# streaming test. Boundary readiness is exercised separately.
+	var saved_guard: Callable = p.stream_motion_guard
+	p.stream_motion_guard = Callable()
 	var dt: float = 0.05
 	var orig_pos: Vector2 = p.global_position
 	var dirs: PackedInt32Array = PackedInt32Array([
@@ -615,6 +622,7 @@ func _verify_four_direction_movement(p: PlayerController) -> void:
 	p.reset_movement_input_state()
 	p.global_position = orig_pos
 	p.reset_physics_interpolation()
+	p.stream_motion_guard = saved_guard
 	print(
 		"[SMOKE] V13.0 LAST-PRESSED 4-dir matrix PASSED (%d/4 singles, %d/12 transitions, nested=%s, mid=%s, rapid=%s, %d/16 masks)"
 		% [singles_ok, transitions_ok, str(nested_ok), str(mid_ok and fallback_ok), str(rapid_ok), masks_ok]
@@ -683,3 +691,14 @@ func _assert_strict_cardinal(p: PlayerController, vel: Vector2, exp_dir: int, ta
 		)
 		return false
 	return true
+
+
+func _stop_audio_tree(node: Node) -> void:
+	if node is AudioStreamPlayer:
+		(node as AudioStreamPlayer).stop()
+	elif node is AudioStreamPlayer2D:
+		(node as AudioStreamPlayer2D).stop()
+	elif node is AudioStreamPlayer3D:
+		(node as AudioStreamPlayer3D).stop()
+	for child: Node in node.get_children():
+		_stop_audio_tree(child)

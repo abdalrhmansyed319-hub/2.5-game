@@ -12,18 +12,6 @@
   "floorTexture": "res://assets/world/great_living_forest/chunks/chunk_3_-3.png",
   "props": [
     {
-      "id": "s02_titan_east_1_crown",
-      "sprite": "crown_dome_a.png",
-      "source": "v80",
-      "x": 1668,
-      "y": -1171,
-      "layer": "canopy",
-      "swayGroup": "tall_canopy",
-      "flipH": true,
-      "scale": 0.9984,
-      "zOffset": 10
-    },
-    {
       "id": "s02_tree_ridge_ne",
       "sprite": "glf_ancient_meadow_canopy_240x290.png",
       "source": "v161",

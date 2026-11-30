@@ -1,0 +1,85 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/v161_stream_west_transition.gd:15)
+[V161 PROFILE] legacy_load frame=0 coord=(0, 3) elapsed_ms=5.383 tiles_ms=4.586
+[V161 PROFILE] legacy_load frame=0 coord=(1, 3) elapsed_ms=5.294 tiles_ms=4.499
+[V161 PROFILE] legacy_load frame=0 coord=(2, 3) elapsed_ms=5.066 tiles_ms=4.394
+[V161 PROFILE] legacy_load frame=0 coord=(0, 4) elapsed_ms=5.044 tiles_ms=4.311
+[V161 PROFILE] legacy_load frame=0 coord=(1, 4) elapsed_ms=5.186 tiles_ms=4.483
+[V161 PROFILE] legacy_load frame=0 coord=(2, 4) elapsed_ms=5.020 tiles_ms=4.317
+[V161 PROFILE] legacy_load frame=0 coord=(0, 5) elapsed_ms=5.887 tiles_ms=5.083
+[V161 PROFILE] legacy_load frame=0 coord=(1, 5) elapsed_ms=5.884 tiles_ms=5.042
+[V161 PROFILE] legacy_load frame=0 coord=(2, 5) elapsed_ms=5.827 tiles_ms=5.058
+[V161 PROFILE] sync frame=0 center=(1, 4) ready=true elapsed_ms=49.054 chunks_before=0 chunks_after=9
+[V161 PROFILE] load (-1, -5) 23.779 ms
+[V161 PROFILE] load (0, -5) 22.480 ms
+[V161 PROFILE] load (1, -5) 19.260 ms
+[V161 PROFILE] load (-1, -4) 14.338 ms
+[V161 PROFILE] load (0, -4) 14.996 ms
+[V161 PROFILE] load (1, -4) 17.472 ms
+[V161 PROFILE] load (-1, -3) 14.743 ms
+[V161 PROFILE] load (0, -3) 14.811 ms
+[V161 PROFILE] load (1, -3) 16.670 ms
+[V161 PROFILE] unload (2, 5) 1.117 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 5) 1.057 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 5) 0.980 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 4) 0.970 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 4) 0.963 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 4) 1.036 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 3) 0.969 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 3) 0.958 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 3) 0.961 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(0, -4) ready=true elapsed_ms=168.537 chunks_before=9 chunks_after=9
+[V161 PROFILE] load (2, -4) 19.159 ms
+[V161 PROFILE] load (0, -2) 16.682 ms
+[V161 PROFILE] load (2, -5) 15.159 ms
+[V161 PROFILE] load (2, -3) 14.970 ms
+[V161 PROFILE] load (-1, -2) 16.349 ms
+[V161 PROFILE] load (1, -2) 18.084 ms
+[V161 PROFILE] load (2, -2) 18.801 ms
+[V161 WEST] prepared_west=0 pending_total_ms=119.721 pending_max_ms=19.224 nodes=1545 static_bytes=128723830
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -5) elapsed_ms=47.091 tiles_ms=35.445
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -4) elapsed_ms=45.701 tiles_ms=33.490
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -3) elapsed_ms=38.360 tiles_ms=30.291
+[V161 PROFILE] unload (2, -2) 0.582 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -3) 0.417 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -5) 0.420 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -4) 0.488 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(-1, -4) ready=true elapsed_ms=133.519 chunks_before=16 chunks_after=15
+[V161 WEST] terrain_cells=8673 sha256=4cf2349727f15d85734a55f916a01743dba3b4abcd11abf9e1975c52ac5814f8
+[V161 PROFILE] load (2, -5) 4.034 ms
+[V161 PROFILE] load (3, -5) 15.865 ms
+[V161 PROFILE] load (2, -4) 3.619 ms
+[V161 PROFILE] load (3, -4) 14.358 ms
+[V161 PROFILE] load (2, -3) 3.285 ms
+[V161 PROFILE] load (3, -3) 12.019 ms
+[V161 PROFILE] unload (-2, -3) 2.506 ms (deferred free excluded)
+[V161 PROFILE] unload (-2, -4) 2.921 ms (deferred free excluded)
+[V161 PROFILE] unload (-2, -5) 2.599 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -2) 0.447 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -3) 0.311 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -4) 0.475 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -5) 0.325 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(2, -4) ready=true elapsed_ms=63.511 chunks_before=15 chunks_after=14
+[V161 PROFILE] load (-1, -5) 2.795 ms
+[V161 PROFILE] load (-1, -4) 3.289 ms
+[V161 PROFILE] load (-1, -3) 2.687 ms
+[V161 PROFILE] unload (3, -3) 0.253 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -4) 0.411 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -5) 0.305 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(0, -4) ready=true elapsed_ms=10.032 chunks_before=14 chunks_after=14
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -5) elapsed_ms=43.580 tiles_ms=32.745
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -4) elapsed_ms=42.886 tiles_ms=30.724
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -3) elapsed_ms=35.476 tiles_ms=26.416
+[V161 PROFILE] unload (2, -3) 0.475 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -4) 0.436 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -5) 0.497 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(-1, -4) ready=true elapsed_ms=123.832 chunks_before=14 chunks_after=14
+[V161 WEST] core_ready=true synchronous_ms=133.561 failures=0 (headless)
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

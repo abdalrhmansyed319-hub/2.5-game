@@ -102,6 +102,21 @@ func is_interior_reverb_active() -> bool:
 	return _interior_reverb_active
 
 
+# Scene-owned ambience must not continue over the boot/menu scene. The global
+# director persists, so stop these looping voices explicitly when leaving the
+# world; the next world update starts them again with the appropriate mix.
+func stop_world_ambience() -> void:
+	for player: AudioStreamPlayer in [_coast_player, _forest_player, _resonance_player]:
+		if is_instance_valid(player):
+			player.stop()
+
+
+func stop_world_effects() -> void:
+	for player: AudioStreamPlayer in [_step_player, _chime_player, _feedback_player, _wildlife_player, _insight_player]:
+		if is_instance_valid(player):
+			player.stop()
+
+
 func update_biome_ambience(world_y: float, wind_gust: float, in_interior: bool) -> void:
 	if not _ambience_ready:
 		return

@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/v161_chunk_schema.gd:16)
+ERROR: [V161 STREAM] Invalid chunk coordinates or contents: res://assets/world/great_living_forest/chunks/chunk_-1_-5.json
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _validate_glf_chunk (res://world/world_chunk_streamer.gd:775)
+       [1] _run (res://tests/v161_chunk_schema.gd:67)
+[V161 CHUNK SCHEMA] production_chunks=29 failures=0

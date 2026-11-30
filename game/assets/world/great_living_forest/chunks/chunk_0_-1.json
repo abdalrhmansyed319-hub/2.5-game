@@ -121,6 +121,18 @@
         "ry": 14,
         "strength": 0.34
       }
+    },
+    {
+      "id": "s04_titan_gorge_e2_crown",
+      "sprite": "crown_wide_b.png",
+      "source": "v80",
+      "x": 388,
+      "y": -617,
+      "layer": "canopy",
+      "swayGroup": "tall_canopy",
+      "flipH": true,
+      "scale": 0.9776,
+      "zOffset": 10
     }
   ],
   "tufts": [

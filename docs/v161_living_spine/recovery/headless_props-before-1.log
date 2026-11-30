@@ -1,0 +1,129 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+WARNING: Camera2D overridden to physics process mode due to use of physics interpolation.
+     at: _update_process_callback (scene/2d/camera_2d.cpp:88)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/v161_stream_west_transition.gd:15)
+[V161 PROFILE] legacy_load frame=0 coord=(0, 3) elapsed_ms=5.150 tiles_ms=4.444
+[V161 PROFILE] legacy_load frame=0 coord=(1, 3) elapsed_ms=5.116 tiles_ms=4.393
+[V161 PROFILE] legacy_load frame=0 coord=(2, 3) elapsed_ms=5.078 tiles_ms=4.419
+[V161 PROFILE] legacy_load frame=0 coord=(0, 4) elapsed_ms=5.112 tiles_ms=4.402
+[V161 PROFILE] legacy_load frame=0 coord=(1, 4) elapsed_ms=5.265 tiles_ms=4.580
+[V161 PROFILE] legacy_load frame=0 coord=(2, 4) elapsed_ms=5.084 tiles_ms=4.398
+[V161 PROFILE] legacy_load frame=0 coord=(0, 5) elapsed_ms=5.839 tiles_ms=5.091
+[V161 PROFILE] legacy_load frame=0 coord=(1, 5) elapsed_ms=5.972 tiles_ms=5.248
+[V161 PROFILE] legacy_load frame=0 coord=(2, 5) elapsed_ms=5.995 tiles_ms=5.244
+[V161 PROFILE] sync frame=0 center=(1, 4) ready=true elapsed_ms=49.123 chunks_before=0 chunks_after=9
+[V161 PROFILE] load (-1, -5) 22.670 ms
+[V161 PROFILE] load (0, -5) 23.188 ms
+[V161 PROFILE] load (1, -5) 19.734 ms
+[V161 PROFILE] load (-1, -4) 14.591 ms
+[V161 PROFILE] load (0, -4) 16.172 ms
+[V161 PROFILE] load (1, -4) 21.615 ms
+[V161 PROFILE] load (-1, -3) 19.421 ms
+[V161 PROFILE] load (0, -3) 19.468 ms
+[V161 PROFILE] load (1, -3) 22.704 ms
+[V161 PROFILE] unload (2, 5) 1.238 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 5) 1.239 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 5) 1.040 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 4) 1.365 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 4) 1.079 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 4) 1.010 ms (deferred free excluded)
+[V161 PROFILE] unload (2, 3) 0.978 ms (deferred free excluded)
+[V161 PROFILE] unload (1, 3) 0.975 ms (deferred free excluded)
+[V161 PROFILE] unload (0, 3) 1.349 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(0, -4) ready=true elapsed_ms=191.090 chunks_before=9 chunks_after=9
+[V161 PROFILE] load (2, -4) 19.778 ms
+[V161 PROFILE] load (0, -2) 16.079 ms
+[V161 PROFILE] load (2, -5) 17.406 ms
+[V161 PROFILE] load (2, -3) 15.557 ms
+[V161 PROFILE] load (-1, -2) 20.764 ms
+[V161 PROFILE] load (1, -2) 21.215 ms
+[V161 PROFILE] load (2, -2) 21.047 ms
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -4) rows=0-4 ms=4.372
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -4) rows=4-8 ms=4.160
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -4) rows=8-12 ms=4.515
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -4) rows=12-16 ms=4.181
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -4) rows=16-20 ms=4.345
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -4) rows=20-24 ms=4.249
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -4) rows=24-28 ms=4.169
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -4) rows=28-32 ms=4.669
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -4) elapsed_ms=20.346 tiles_ms=7.120
+[V161 PROFILE] legacy_stage_activate frame=0 coord=(-2, -4) ms=20.398
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -5) rows=0-4 ms=4.445
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -5) rows=4-8 ms=4.221
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -5) rows=8-12 ms=4.667
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -5) rows=12-16 ms=4.272
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -5) rows=16-20 ms=4.414
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -5) rows=20-24 ms=4.249
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -5) rows=24-28 ms=4.203
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -5) rows=28-32 ms=4.209
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -5) elapsed_ms=17.302 tiles_ms=6.895
+[V161 PROFILE] legacy_stage_activate frame=0 coord=(-2, -5) ms=17.358
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -3) rows=0-4 ms=4.311
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -3) rows=4-8 ms=4.065
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -3) rows=8-12 ms=4.171
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -3) rows=12-16 ms=3.925
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -3) rows=16-20 ms=3.837
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -3) rows=20-24 ms=3.480
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -3) rows=24-28 ms=2.994
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -3) rows=28-32 ms=2.814
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -3) elapsed_ms=14.207 tiles_ms=5.645
+[V161 PROFILE] legacy_stage_activate frame=0 coord=(-2, -3) ms=14.289
+[V161 WEST] prepared_west=3 stages=0 pending_total_ms=285.621 pending_max_ms=21.333 nodes=2361 static_bytes=134058025 peak_all_nodes=4560 peak_static_bytes=134058105
+[V161 PROFILE] unload (2, -2) 0.688 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -3) 0.398 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -5) 0.481 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -4) 0.432 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(-1, -4) ready=true elapsed_ms=2.249 chunks_before=19 chunks_after=15
+[V161 WEST] terrain_cells=8673 sha256=4cf2349727f15d85734a55f916a01743dba3b4abcd11abf9e1975c52ac5814f8
+[V161 PROFILE] load (2, -5) 4.283 ms
+[V161 PROFILE] load (3, -5) 14.904 ms
+[V161 PROFILE] load (2, -4) 3.685 ms
+[V161 PROFILE] load (3, -4) 14.914 ms
+[V161 PROFILE] load (2, -3) 3.639 ms
+[V161 PROFILE] load (3, -3) 12.489 ms
+[V161 PROFILE] unload (-2, -3) 2.695 ms (deferred free excluded)
+[V161 PROFILE] unload (-2, -5) 3.123 ms (deferred free excluded)
+[V161 PROFILE] unload (-2, -4) 3.540 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -2) 0.504 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -3) 0.341 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -4) 0.515 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -5) 0.566 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(2, -4) ready=true elapsed_ms=66.052 chunks_before=15 chunks_after=14
+[V161 PROFILE] load (-1, -5) 5.232 ms
+[V161 PROFILE] load (-1, -4) 8.719 ms
+[V161 PROFILE] load (-1, -3) 3.540 ms
+[V161 PROFILE] unload (3, -3) 0.305 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -4) 0.535 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -5) 0.334 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(0, -4) ready=true elapsed_ms=19.214 chunks_before=14 chunks_after=14
+[V161 PROFILE] load (-1, -2) 4.157 ms
+[V161 PROFILE] load (2, -2) 5.056 ms
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -4) rows=0-4 ms=4.472
+[V161 PROFILE] load (3, -5) 3.026 ms
+[V161 PROFILE] load (3, -4) 3.608 ms
+[V161 PROFILE] load (3, -3) 2.304 ms
+[V161 PROFILE] unload (-1, -2) 0.472 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -3) 0.328 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -4) 0.423 ms (deferred free excluded)
+[V161 PROFILE] unload (-1, -5) 0.368 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(2, -4) ready=true elapsed_ms=11.195 chunks_before=16 chunks_after=15
+[V161 PROFILE] load (-1, -5) 3.176 ms
+[V161 PROFILE] load (-1, -4) 3.529 ms
+[V161 PROFILE] load (-1, -3) 3.078 ms
+[V161 PROFILE] unload (3, -3) 0.421 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -4) 0.405 ms (deferred free excluded)
+[V161 PROFILE] unload (3, -5) 0.372 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(0, -4) ready=true elapsed_ms=11.358 chunks_before=15 chunks_after=15
+[V161 PROFILE] load (-1, -2) 3.907 ms
+[V161 PROFILE] legacy_stage frame=0 coord=(-2, -4) rows=0-4 ms=4.414
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -5) elapsed_ms=43.920 tiles_ms=32.639
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -4) elapsed_ms=45.708 tiles_ms=32.564
+[V161 PROFILE] legacy_load frame=0 coord=(-2, -3) elapsed_ms=35.408 tiles_ms=27.134
+[V161 PROFILE] unload (2, -2) 0.609 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -3) 0.423 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -4) 0.428 ms (deferred free excluded)
+[V161 PROFILE] unload (2, -5) 0.498 ms (deferred free excluded)
+[V161 PROFILE] sync frame=0 center=(-1, -4) ready=true elapsed_ms=127.516 chunks_before=16 chunks_after=15
+[V161 WEST] core_ready=true synchronous_ms=2.290 failures=0 (headless)
